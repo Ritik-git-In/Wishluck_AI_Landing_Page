@@ -247,18 +247,18 @@ export class ScraperService {
    */
   async analyzeProductUrl(rawUrl: string): Promise<{ product: Product; brand: BrandStyle }> {
     let result: { product: Product; brand: BrandStyle };
-    const urlLower = (rawUrl || '').toLowerCase();
+    const urlLower = (rawUrl || '').trim().toLowerCase();
 
-    // Check presets first for instant matching
-    if (urlLower.includes('tshirt') || urlLower.includes('tee') || urlLower.includes('snitch') || urlLower.includes('oversized') || urlLower.includes('shirt')) {
+    // Check literal preset keys or exact demo preset URLs
+    if (urlLower === 'tshirt' || urlLower === ScraperService.PRESETS['tshirt'].product.url.toLowerCase()) {
       result = JSON.parse(JSON.stringify(ScraperService.PRESETS['tshirt']));
-    } else if (urlLower.includes('earbud') || urlLower.includes('boat') || urlLower.includes('anc') || urlLower.includes('headphone') || urlLower.includes('audio')) {
+    } else if (urlLower === 'earbuds' || urlLower === ScraperService.PRESETS['earbuds'].product.url.toLowerCase()) {
       result = JSON.parse(JSON.stringify(ScraperService.PRESETS['earbuds']));
-    } else if (urlLower.includes('serum') || urlLower.includes('minimalist') || urlLower.includes('vitamin') || urlLower.includes('skin') || urlLower.includes('cream')) {
+    } else if (urlLower === 'serum' || urlLower === ScraperService.PRESETS['serum'].product.url.toLowerCase()) {
       result = JSON.parse(JSON.stringify(ScraperService.PRESETS['serum']));
-    } else if (urlLower.includes('shoe') || urlLower.includes('sneaker') || urlLower.includes('neeman') || urlLower.includes('footwear')) {
+    } else if (urlLower === 'shoes' || urlLower === ScraperService.PRESETS['shoes'].product.url.toLowerCase()) {
       result = JSON.parse(JSON.stringify(ScraperService.PRESETS['shoes']));
-    } else if (urlLower.includes('pillow') || urlLower.includes('wakefit') || urlLower.includes('ortho') || urlLower.includes('sleep') || urlLower.includes('mattress')) {
+    } else if (urlLower === 'pillow' || urlLower === ScraperService.PRESETS['pillow'].product.url.toLowerCase()) {
       result = JSON.parse(JSON.stringify(ScraperService.PRESETS['pillow']));
     } else {
       // Try live fetch if it's a real Shopify URL
@@ -269,7 +269,7 @@ export class ScraperService {
         }
 
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 4000);
+        const timeout = setTimeout(() => controller.abort(), 3500);
 
         const res = await fetch(cleanUrl, {
           headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) WishluckAI/1.0' },
@@ -371,61 +371,217 @@ export class ScraperService {
   }
 
   private synthesizeFromUrl(rawUrl: string): { product: Product; brand: BrandStyle } {
-    // Generate clean product from URL handle
-    let slug = 'premium-product';
+    let slug = 'custom-product';
+    let domain = 'store';
     try {
       const parsed = new URL(rawUrl.startsWith('http') ? rawUrl : `https://${rawUrl}`);
+      domain = parsed.hostname.replace(/^www\./, '').split('.')[0];
       const parts = parsed.pathname.split('/').filter(Boolean);
-      slug = parts[parts.length - 1] || 'premium-product';
-    } catch {}
+      slug = parts[parts.length - 1] || 'custom-product';
+    } catch {
+      slug = rawUrl.replace(/[^a-zA-Z0-9-]/g, '-').toLowerCase();
+    }
 
-    const words = slug.replace(/[-_]/g, ' ').split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1));
-    const title = words.join(' ');
-
-    return {
-      product: {
-        url: rawUrl,
-        title: title || 'Premium Handcrafted Essential',
-        handle: slug,
-        description: `Precision-engineered ${title} designed for maximum daily performance, aesthetic elegance, and lasting durability.`,
-        price: 1299,
-        compareAtPrice: 1999,
-        currency: 'INR',
-        images: [
-          'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80',
-          'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80'
-        ],
-        variants: [
-          { id: '10001', title: 'Standard Edition', price: 1299, compareAtPrice: 1999, available: true },
-          { id: '10002', title: 'Deluxe Pack', price: 1899, compareAtPrice: 2799, available: true }
-        ],
-        specs: {
-          'Origin': 'Made in India',
-          'Quality Grade': 'Industrial Grade Premium',
-          'Delivery': 'Free Express Delivery across India',
-          'Returns': '7-Day Easy Doorstep Return & Exchange'
-        },
-        rating: 4.8,
-        reviewCount: 320,
-        vendor: 'Wishluck Store',
-        category: 'Lifestyle',
-        inStock: true
-      },
-      brand: {
-        primaryColor: '#1e293b',
-        secondaryColor: '#475569',
-        backgroundColor: '#ffffff',
-        textColor: '#0f172a',
-        buttonColor: '#1e293b',
-        buttonTextColor: '#ffffff',
-        headingFont: 'Plus Jakarta Sans',
-        bodyFont: 'Inter',
-        toneOfVoice: 'premium',
-        cornerRadius: 12,
-        buttonStyle: 'rounded',
-        spacing: 'comfortable'
-      }
+    const vendorMap: Record<string, string> = {
+      'snitch': 'Snitch India',
+      'boat-lifestyle': 'boAt Lifestyle',
+      'beardo': 'Beardo Men',
+      'thesouledstore': 'The Souled Store',
+      'mokobara': 'Mokobara',
+      'minimalist': 'Be Minimalist',
+      'beminimalist': 'Be Minimalist',
+      'neemans': 'Neeman\'s',
+      'wakefit': 'Wakefit',
+      'bonkerscorner': 'Bonkers Corner',
+      'marchtee': 'March Tee',
+      'bewakoof': 'Bewakoof'
     };
+    const vendor = vendorMap[domain.toLowerCase()] || (domain.charAt(0).toUpperCase() + domain.slice(1) + ' Official');
+
+    const cleanWords = slug.replace(/[-_]/g, ' ').split(' ').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1));
+    const title = cleanWords.join(' ') || 'Precision Engineered Essential';
+    const slugLower = slug.toLowerCase();
+
+    let category = 'Lifestyle';
+    let images = [
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80'
+    ];
+    let specs: Record<string, string> = {
+      'Origin': 'Crafted in India',
+      'Warranty': '1 Year Genuine Brand Warranty',
+      'Delivery': 'Free Express Delivery Across India',
+      'Returns': '7-Day Easy Doorstep Exchange & Returns'
+    };
+    let price = 1499;
+    let compareAtPrice = 2499;
+    let headingFont = 'Space Grotesk';
+    let primaryColor = '#0f172a';
+
+    if (slugLower.includes('cargo') || slugLower.includes('pant') || slugLower.includes('jean') || slugLower.includes('trouser')) {
+      category = 'Apparel';
+      price = 1999;
+      compareAtPrice = 2999;
+      primaryColor = '#1e293b';
+      headingFont = 'Space Grotesk';
+      images = [
+        'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=800&auto=format&fit=crop&q=80'
+      ];
+      specs = {
+        'Fabric Composition': '100% Heavy Cotton Twill (340 GSM)',
+        'Pocket Styling': '6 Deep Utility Cargo Pockets with Snap Flaps',
+        'Hardware': 'YKK Metal Zipper & Reinforced Stress Bar-Tacks',
+        'Fit': 'Relaxed Ergonomic Tactical Cut',
+        'Origin': 'Crafted in India',
+        'Care': 'Machine wash cold, air dry'
+      };
+    } else if (slugLower.includes('hoodie') || slugLower.includes('jacket') || slugLower.includes('sweater')) {
+      category = 'Apparel';
+      price = 2299;
+      compareAtPrice = 3499;
+      primaryColor = '#111827';
+      headingFont = 'Space Grotesk';
+      images = [
+        'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=800&auto=format&fit=crop&q=80'
+      ];
+      specs = {
+        'Fabric Weight': '400 GSM Heavyweight Brushed Fleece',
+        'Hood Construction': 'Double-Layer Self-Fabric Hood with Metal Eyelets',
+        'Cuffs & Hem': '2x2 Lycra Reinforced Heavy Ribbing',
+        'Fit': 'Streetwear Boxy Drop-Shoulder',
+        'Origin': 'Tirupur, India',
+        'Care': 'Cold gentle wash inside-out'
+      };
+    } else if (slugLower.includes('perfume') || slugLower.includes('parfum') || slugLower.includes('cologne') || slugLower.includes('fragrance')) {
+      category = 'Beauty & Fragrance';
+      price = 1299;
+      compareAtPrice = 1999;
+      primaryColor = '#451a03';
+      headingFont = 'Playfair Display';
+      images = [
+        'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=800&auto=format&fit=crop&q=80'
+      ];
+      specs = {
+        'Fragrance Family': 'Woody Oriental Eau De Parfum (EDP)',
+        'Concentration': '25% Pure French Fragrance Oil Essence',
+        'Longevity': '12+ Hours Long-Lasting Sillage',
+        'Volume': '100ml / 3.4 fl. oz spray bottle',
+        'Origin': 'Formulated in Grasse, Bottled in India'
+      };
+    } else if (slugLower.includes('backpack') || slugLower.includes('bag') || slugLower.includes('wallet') || slugLower.includes('luggage')) {
+      category = 'Bags & Accessories';
+      price = 2999;
+      compareAtPrice = 4999;
+      primaryColor = '#0f172a';
+      headingFont = 'Space Grotesk';
+      images = [
+        'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=800&auto=format&fit=crop&q=80'
+      ];
+      specs = {
+        'Capacity': '26L Expandable Modular Volume',
+        'Laptop Sleeve': 'Dedicated 16" MacBook Pro Padded Compartment',
+        'Material': 'Water-Repellent 900D Ballistic Poly-Nylon',
+        'Hardware': 'YKK Aquaguard Zippers with Magnetic Sternum Strap',
+        'Warranty': '3-Year Global Transit Replacement Warranty'
+      };
+    } else if (slugLower.includes('watch') || slugLower.includes('smartwatch')) {
+      category = 'Electronics';
+      price = 3499;
+      compareAtPrice = 6999;
+      primaryColor = '#0f172a';
+      headingFont = 'Plus Jakarta Sans';
+      images = [
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=800&auto=format&fit=crop&q=80'
+      ];
+      specs = {
+        'Display': '1.43" Super AMOLED (466x466 res, 1000 nits)',
+        'Casing': 'Aerospace Grade Stainless Steel with Sapphire Glass',
+        'Battery Life': 'Up to 10 Days on Single Charge',
+        'Water Resistance': '5ATM / IP68 Certified Swim-Proof',
+        'Sensors': 'Optical PPG Heart Rate, SpO2, Sleep Tracking'
+      };
+    } else if (slugLower.includes('coffee') || slugLower.includes('tea') || slugLower.includes('roast')) {
+      category = 'Food & Beverage';
+      price = 549;
+      compareAtPrice = 799;
+      primaryColor = '#3e2723';
+      headingFont = 'Playfair Display';
+      images = [
+        'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&auto=format&fit=crop&q=80'
+      ];
+      specs = {
+        'Bean Variety': '100% Arabica Specialty Grade (SCA 86+)',
+        'Roast Profile': 'Medium-Dark Artisan Micro-Batch Roast',
+        'Tasting Notes': 'Dark Chocolate, Roasted Hazelnut, Caramel',
+        'Estate Altitude': 'Chikmagalur, Karnataka (4,200 ft)',
+        'Weight': '250g Nitrogen-Flushed Valve Bag'
+      };
+    } else if (slugLower.includes('tee') || slugLower.includes('tshirt') || slugLower.includes('shirt')) {
+      category = 'Apparel';
+      price = 1099;
+      compareAtPrice = 1699;
+      primaryColor = '#0f172a';
+      headingFont = 'Space Grotesk';
+      images = [
+        'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&auto=format&fit=crop&q=80'
+      ];
+      specs = {
+        'Fabric Weight': '260 GSM Structured Bio-Washed Cotton',
+        'Neckline': 'Lycra Ribbed Crew Neck (Shape-Retaining)',
+        'Fit': 'Modern Relaxed Everyday Fit',
+        'Origin': 'Tirupur, India',
+        'Care': 'Machine wash cold, tumble dry low'
+      };
+    }
+
+    const variants: ProductVariant[] = [
+      { id: '101', title: 'Small', price, compareAtPrice, available: true, options: { Size: 'S' } },
+      { id: '102', title: 'Medium', price, compareAtPrice, available: true, options: { Size: 'M' } },
+      { id: '103', title: 'Large', price, compareAtPrice, available: true, options: { Size: 'L' } },
+      { id: '104', title: 'XL', price, compareAtPrice, available: true, options: { Size: 'XL' } }
+    ];
+
+    const product: Product = {
+      url: rawUrl,
+      title,
+      handle: slug,
+      description: `Precision-engineered ${title} designed for maximum daily performance, aesthetic elegance, and lasting durability. Crafted with premium verified materials.`,
+      price,
+      compareAtPrice,
+      currency: 'INR',
+      images,
+      variants,
+      specs,
+      rating: 4.9,
+      reviewCount: 1480,
+      vendor,
+      category,
+      inStock: true
+    };
+
+    const brand: BrandStyle = {
+      primaryColor,
+      secondaryColor: '#334155',
+      backgroundColor: '#ffffff',
+      textColor: '#0f172a',
+      buttonColor: primaryColor,
+      buttonTextColor: '#ffffff',
+      headingFont,
+      bodyFont: 'Plus Jakarta Sans',
+      toneOfVoice: 'bold',
+      cornerRadius: 12,
+      buttonStyle: 'rounded',
+      spacing: 'comfortable'
+    };
+
+    return { product, brand };
   }
 
   getPresetsList() {
