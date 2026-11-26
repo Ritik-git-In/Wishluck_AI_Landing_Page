@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: wishluck-backend
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - NODE_ENV=production
+      - SHOPIFY_STORE_DOMAIN=wishluck-dev.myshopify.com
+      - SHOPIFY_ACCESS_TOKEN=shpat_test_partner_token
+    volumes:
+      - ./backend/data:/app/data
+      - ./shopify:/app/shopify
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: wishluck-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
