@@ -1,9 +1,25 @@
 import http from 'node:http';
 import path from 'node:path';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { ApiController } from './controllers/api.controller.ts';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const PORT = parseInt(process.env.PORT || '4000', 10);
+
+function getCandidateHtmlPaths(): string[] {
+  return [
+    path.resolve(__dirname, '..', 'standalone-preview.html'),
+    path.resolve(__dirname, '..', '..', 'frontend', 'standalone-preview.html'),
+    path.resolve(__dirname, '..', '..', 'frontend', 'dist', 'index.html'),
+    path.resolve(__dirname, '..', 'dist', 'index.html'),
+    path.resolve(process.cwd(), 'standalone-preview.html'),
+    path.resolve(process.cwd(), 'frontend', 'standalone-preview.html'),
+    path.resolve(process.cwd(), '..', 'frontend', 'standalone-preview.html'),
+    path.resolve(process.cwd(), 'backend', 'standalone-preview.html'),
+  ];
+}
 
 function parseJsonBody(req: http.IncomingMessage): Promise<any> {
   return new Promise((resolve) => {
@@ -19,7 +35,8 @@ function parseJsonBody(req: http.IncomingMessage): Promise<any> {
   });
 }
 
-export async function startServer() {
+export async function startServer(portOverride?: number) {
+  const PORT = portOverride || parseInt(process.env.PORT || '4000', 10);
   // Check if express is available
   let expressModule: any = null;
   let corsModule: any = null;
@@ -49,15 +66,8 @@ export async function startServer() {
     app.post('/api/banner', ApiController.generateBanner);
     app.post('/api/ab-test', ApiController.generateAbTest);
 
-    const candidateHtmlPaths = [
-      path.join(process.cwd(), '..', 'frontend', 'standalone-preview.html'),
-      path.join(process.cwd(), 'frontend', 'standalone-preview.html'),
-      path.join(process.cwd(), '..', 'frontend', 'dist', 'index.html'),
-      path.join(process.cwd(), 'frontend', 'dist', 'index.html')
-    ];
-
     app.get(['/', '/dashboard'], (req: any, res: any) => {
-      for (const p of candidateHtmlPaths) {
+      for (const p of getCandidateHtmlPaths()) {
         if (fs.existsSync(p)) return res.sendFile(p);
       }
       res.json({ status: 'ok', service: 'Wishluck AI Landing Page Builder' });
@@ -112,13 +122,7 @@ export async function startServer() {
 
     try {
       if (pathname === '/' || pathname === '/dashboard' || pathname === '/index.html') {
-        const candidateHtmlPaths = [
-          path.join(process.cwd(), '..', 'frontend', 'standalone-preview.html'),
-          path.join(process.cwd(), 'frontend', 'standalone-preview.html'),
-          path.join(process.cwd(), 'standalone-preview.html'),
-          path.join(process.cwd(), '..', 'frontend', 'dist', 'index.html'),
-          path.join(process.cwd(), 'frontend', 'dist', 'index.html')
-        ];
+        const candidateHtmlPaths = getCandidateHtmlPaths();
         let served = false;
         for (const htmlPath of candidateHtmlPaths) {
           if (fs.existsSync(htmlPath)) {

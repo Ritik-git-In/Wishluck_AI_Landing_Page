@@ -41,6 +41,7 @@ export interface BrandStyle {
   cornerRadius: number;
   buttonStyle: 'rounded' | 'pill' | 'sharp';
   spacing: 'compact' | 'comfortable' | 'spacious';
+  shopifyFontLibrary?: { heading: string; body: string };
 }
 
 export interface CompetitorPage {

@@ -246,55 +246,60 @@ export class ScraperService {
    * Main analysis function: analyzes any Shopify product URL
    */
   async analyzeProductUrl(rawUrl: string): Promise<{ product: Product; brand: BrandStyle }> {
+    let result: { product: Product; brand: BrandStyle };
     const urlLower = (rawUrl || '').toLowerCase();
 
     // Check presets first for instant matching
     if (urlLower.includes('tshirt') || urlLower.includes('tee') || urlLower.includes('snitch') || urlLower.includes('oversized') || urlLower.includes('shirt')) {
-      return JSON.parse(JSON.stringify(ScraperService.PRESETS['tshirt']));
-    }
-    if (urlLower.includes('earbud') || urlLower.includes('boat') || urlLower.includes('anc') || urlLower.includes('headphone') || urlLower.includes('audio')) {
-      return JSON.parse(JSON.stringify(ScraperService.PRESETS['earbuds']));
-    }
-    if (urlLower.includes('serum') || urlLower.includes('minimalist') || urlLower.includes('vitamin') || urlLower.includes('skin') || urlLower.includes('cream')) {
-      return JSON.parse(JSON.stringify(ScraperService.PRESETS['serum']));
-    }
-    if (urlLower.includes('shoe') || urlLower.includes('sneaker') || urlLower.includes('neeman') || urlLower.includes('footwear')) {
-      return JSON.parse(JSON.stringify(ScraperService.PRESETS['shoes']));
-    }
-    if (urlLower.includes('pillow') || urlLower.includes('wakefit') || urlLower.includes('ortho') || urlLower.includes('sleep') || urlLower.includes('mattress')) {
-      return JSON.parse(JSON.stringify(ScraperService.PRESETS['pillow']));
-    }
-
-    // Try live fetch if it's a real Shopify URL
-    try {
-      // 1. Try appending .json which works on all standard Shopify stores
-      let cleanUrl = rawUrl.split('?')[0];
-      if (!cleanUrl.endsWith('.json')) {
-        cleanUrl = cleanUrl.replace(/\/$/, '') + '.json';
-      }
-
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 4000);
-
-      const res = await fetch(cleanUrl, {
-        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) WishluckAI/1.0' },
-        signal: controller.signal
-      });
-      clearTimeout(timeout);
-
-      if (res.ok) {
-        const json = await res.json() as any;
-        if (json && json.product) {
-          return this.parseShopifyJson(json.product, rawUrl);
+      result = JSON.parse(JSON.stringify(ScraperService.PRESETS['tshirt']));
+    } else if (urlLower.includes('earbud') || urlLower.includes('boat') || urlLower.includes('anc') || urlLower.includes('headphone') || urlLower.includes('audio')) {
+      result = JSON.parse(JSON.stringify(ScraperService.PRESETS['earbuds']));
+    } else if (urlLower.includes('serum') || urlLower.includes('minimalist') || urlLower.includes('vitamin') || urlLower.includes('skin') || urlLower.includes('cream')) {
+      result = JSON.parse(JSON.stringify(ScraperService.PRESETS['serum']));
+    } else if (urlLower.includes('shoe') || urlLower.includes('sneaker') || urlLower.includes('neeman') || urlLower.includes('footwear')) {
+      result = JSON.parse(JSON.stringify(ScraperService.PRESETS['shoes']));
+    } else if (urlLower.includes('pillow') || urlLower.includes('wakefit') || urlLower.includes('ortho') || urlLower.includes('sleep') || urlLower.includes('mattress')) {
+      result = JSON.parse(JSON.stringify(ScraperService.PRESETS['pillow']));
+    } else {
+      // Try live fetch if it's a real Shopify URL
+      try {
+        let cleanUrl = rawUrl.split('?')[0];
+        if (!cleanUrl.endsWith('.json')) {
+          cleanUrl = cleanUrl.replace(/\/$/, '') + '.json';
         }
+
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4000);
+
+        const res = await fetch(cleanUrl, {
+          headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) WishluckAI/1.0' },
+          signal: controller.signal
+        });
+        clearTimeout(timeout);
+
+        if (res.ok) {
+          const json = await res.json() as any;
+          if (json && json.product) {
+            result = this.parseShopifyJson(json.product, rawUrl);
+          } else {
+            result = this.synthesizeFromUrl(rawUrl);
+          }
+        } else {
+          result = this.synthesizeFromUrl(rawUrl);
+        }
+      } catch (err) {
+        result = this.synthesizeFromUrl(rawUrl);
       }
-    } catch (err) {
-      // Fallback cleanly without breaking
-      console.log('Live fetch skipped or offline, using intelligent synthesizer:', (err as Error).message);
     }
 
-    // Intelligent synthesizer for arbitrary URL
-    return this.synthesizeFromUrl(rawUrl);
+    if (result && result.brand) {
+      result.brand.shopifyFontLibrary = {
+        heading: result.brand.headingFont,
+        body: result.brand.bodyFont
+      };
+    }
+
+    return result;
   }
 
   private parseShopifyJson(p: any, originalUrl: string): { product: Product; brand: BrandStyle } {

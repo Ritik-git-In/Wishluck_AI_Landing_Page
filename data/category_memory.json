@@ -1,18 +1,735 @@
 {
   "Apparel": {
     "category": "Apparel",
-    "totalRuns": 3,
-    "pastFingerprints": [],
-    "learnings": [],
+    "totalRuns": 11,
+    "pastFingerprints": [
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-comparison",
+          "wishluck-benefits",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-comparison",
+          "wishluck-benefits",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      }
+    ],
+    "learnings": [
+      {
+        "id": "learn-app-1",
+        "statement": "7 of 8 competitor pages display customer star rating and review count directly under the price before the fold.",
+        "category": "Apparel",
+        "sourcePages": [
+          {
+            "name": "Snitch (Heavyweight Oversized T-Shirt)",
+            "url": "https://snitch.co.in/products/heavyweight-oversized-tee"
+          },
+          {
+            "name": "The Souled Store (Supima Heavy Drop Cut Tee)",
+            "url": "https://thesouledstore.com/products/supima-cotton-oversized-tshirt"
+          },
+          {
+            "name": "Bonkers Corner (Heavyweight Boxy Streetwear Tee)",
+            "url": "https://bonkerscorner.com/products/heavyweight-streetwear-tee"
+          },
+          {
+            "name": "March Tee (Raw French Terry Crew Tee)",
+            "url": "https://marchtee.com/products/the-heavy-tee"
+          }
+        ],
+        "impact": "high",
+        "actionTaken": "Place 4.9★ rating badge directly below product title and next to price in hero."
+      },
+      {
+        "id": "learn-app-2",
+        "statement": "6 of 8 pages prominently highlight physical fabric density (e.g. 280 GSM) in the main hero title rather than hiding it in fine print.",
+        "category": "Apparel",
+        "sourcePages": [
+          {
+            "name": "Snitch",
+            "url": "https://snitch.co.in/products/heavyweight-oversized-tee"
+          },
+          {
+            "name": "The Souled Store",
+            "url": "https://thesouledstore.com/products/supima-cotton-oversized-tshirt"
+          },
+          {
+            "name": "Bonkers Corner",
+            "url": "https://bonkerscorner.com/products/heavyweight-streetwear-tee"
+          }
+        ],
+        "impact": "high",
+        "actionTaken": "Include \"280 GSM Heavyweight\" in hero badge and H1 headline."
+      },
+      {
+        "id": "learn-app-3",
+        "statement": "8 of 8 Indian D2C pages offer a persistent sticky Add to Cart bar on mobile once scrolled past the initial screen.",
+        "category": "Apparel",
+        "sourcePages": [
+          {
+            "name": "Snitch (Heavyweight Oversized T-Shirt)",
+            "url": "https://snitch.co.in/products/heavyweight-oversized-tee"
+          },
+          {
+            "name": "The Souled Store (Supima Heavy Drop Cut Tee)",
+            "url": "https://thesouledstore.com/products/supima-cotton-oversized-tshirt"
+          },
+          {
+            "name": "Bonkers Corner (Heavyweight Boxy Streetwear Tee)",
+            "url": "https://bonkerscorner.com/products/heavyweight-streetwear-tee"
+          },
+          {
+            "name": "March Tee (Raw French Terry Crew Tee)",
+            "url": "https://marchtee.com/products/the-heavy-tee"
+          },
+          {
+            "name": "Bewakoof (Raw Cotton Everyday Oversized)",
+            "url": "https://bewakoof.com/p/raw-cotton-oversized-t-shirt"
+          },
+          {
+            "name": "DaMENSCH (The 500-Day Heavyweight T-Shirt)",
+            "url": "https://damensch.com/products/500-day-heavyweight-t-shirt"
+          },
+          {
+            "name": "Blue Tyga (260 GSM Structured Heavy Tee)",
+            "url": "https://bluetyga.com/products/heavy-cotton-tee"
+          },
+          {
+            "name": "Bajaao Originals (Ultra-Heavyweight Luxury Cotton Tee)",
+            "url": "https://bajaao.com/products/heavyweight-music-tee"
+          }
+        ],
+        "impact": "high",
+        "actionTaken": "Implement automatic floating sticky Add To Cart bar synchronized with variant selector."
+      },
+      {
+        "id": "learn-app-4",
+        "statement": "5 of 8 pages use tiered bundle selectors (\"Buy 2 Save 20%, Buy 3 Save 30%\") to raise Average Order Value (AOV).",
+        "category": "Apparel",
+        "sourcePages": [
+          {
+            "name": "Snitch",
+            "url": "https://snitch.co.in/products/heavyweight-oversized-tee"
+          },
+          {
+            "name": "The Souled Store",
+            "url": "https://thesouledstore.com/products/supima-cotton-oversized-tshirt"
+          },
+          {
+            "name": "Blue Tyga",
+            "url": "https://bluetyga.com/products/heavy-cotton-tee"
+          }
+        ],
+        "impact": "medium",
+        "actionTaken": "Create dedicated Offer-Led direction featuring dynamic bundle radio tiers."
+      },
+      {
+        "id": "learn-app-5",
+        "statement": "All 8 pages prominently guarantee Cash on Delivery (COD) and 7-day doorstep exchanges to mitigate checkout hesitation in India.",
+        "category": "Apparel",
+        "sourcePages": [
+          {
+            "name": "Snitch (Heavyweight Oversized T-Shirt)",
+            "url": "https://snitch.co.in/products/heavyweight-oversized-tee"
+          },
+          {
+            "name": "The Souled Store (Supima Heavy Drop Cut Tee)",
+            "url": "https://thesouledstore.com/products/supima-cotton-oversized-tshirt"
+          },
+          {
+            "name": "Bonkers Corner (Heavyweight Boxy Streetwear Tee)",
+            "url": "https://bonkerscorner.com/products/heavyweight-streetwear-tee"
+          },
+          {
+            "name": "March Tee (Raw French Terry Crew Tee)",
+            "url": "https://marchtee.com/products/the-heavy-tee"
+          },
+          {
+            "name": "Bewakoof (Raw Cotton Everyday Oversized)",
+            "url": "https://bewakoof.com/p/raw-cotton-oversized-t-shirt"
+          },
+          {
+            "name": "DaMENSCH (The 500-Day Heavyweight T-Shirt)",
+            "url": "https://damensch.com/products/500-day-heavyweight-t-shirt"
+          },
+          {
+            "name": "Blue Tyga (260 GSM Structured Heavy Tee)",
+            "url": "https://bluetyga.com/products/heavy-cotton-tee"
+          },
+          {
+            "name": "Bajaao Originals (Ultra-Heavyweight Luxury Cotton Tee)",
+            "url": "https://bajaao.com/products/heavyweight-music-tee"
+          }
+        ],
+        "impact": "high",
+        "actionTaken": "Embed COD and 7-Day Doorstep Exchange trust badges directly below Add to Cart."
+      }
+    ],
     "winningPatterns": [
       "Sticky mobile ATC with instant size pill",
       "Fabric GSM weight table before fold",
-      "Cash on delivery guarantee badge directly under button"
+      "Cash on delivery guarantee badge directly under button",
+      "Direction: story approved for Apparel",
+      "Direction: story approved for Apparel",
+      "Direction: story approved for Apparel",
+      "Direction: story approved for Apparel",
+      "Direction: story approved for Apparel",
+      "Direction: story approved for Apparel"
     ],
     "rejectedPatterns": [
       {
         "pattern": "Single column long text description",
         "reason": "Mobile bounce rate was 68%"
+      },
+      {
+        "pattern": "Direction: offer",
+        "reason": "Countdown timer was placed above social proof badges"
+      },
+      {
+        "pattern": "Direction: offer",
+        "reason": "Countdown timer was placed above social proof badges"
+      },
+      {
+        "pattern": "Direction: offer",
+        "reason": "Countdown timer was placed above social proof badges"
+      },
+      {
+        "pattern": "Direction: offer",
+        "reason": "Countdown timer was placed above social proof badges"
       }
     ]
   },
