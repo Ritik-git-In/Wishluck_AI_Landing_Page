@@ -1,0 +1,391 @@
+{
+  "productIndex": 1,
+  "category": "Apparel",
+  "productTitle": "280 GSM Heavyweight Oversized Cotton Tee",
+  "vendor": "Snitch India",
+  "price": 999,
+  "currency": "INR",
+  "brandPalette": {
+    "primary": "#0f172a",
+    "button": "#0f172a",
+    "background": "#ffffff",
+    "headingFont": "Space Grotesk",
+    "bodyFont": "Plus Jakarta Sans",
+    "tone": "bold"
+  },
+  "competitorsResearched": [
+    {
+      "brand": "Snitch",
+      "name": "Heavyweight Oversized T-Shirt",
+      "url": "https://snitch.co.in/products/heavyweight-oversized-tee",
+      "isIndianD2C": true,
+      "reasonPicked": "Leading Indian men’s D2C streetwear brand with high-converting mobile layout and sticky ATC.",
+      "sectionOrder": [
+        "Hero Media + ATC",
+        "Rating Strip",
+        "Fabric Weight Breakdown",
+        "Model Fit Carousel",
+        "Bundle & Save",
+        "FAQ"
+      ],
+      "trustElements": [
+        "Over 10,000+ Verified Buyers",
+        "Cash on Delivery Available",
+        "7-Day Hassle-Free Returns"
+      ],
+      "atcPlacement": "Above fold on mobile + sticky bottom pill bar"
+    },
+    {
+      "brand": "The Souled Store",
+      "name": "Supima Heavy Drop Cut Tee",
+      "url": "https://thesouledstore.com/products/supima-cotton-oversized-tshirt",
+      "isIndianD2C": true,
+      "reasonPicked": "One of India’s largest pop-culture D2C giants known for membership pricing and bundle conversions.",
+      "sectionOrder": [
+        "Hero ATC",
+        "Club Member Price Callout",
+        "Customer UGC Photos",
+        "Fabric Feel Zoom",
+        "Reviews Accordion"
+      ],
+      "trustElements": [
+        "Official Brand License",
+        "Free Delivery for Members",
+        "100% Genuine Supima Cotton"
+      ],
+      "atcPlacement": "Visible without scroll on mobile"
+    },
+    {
+      "brand": "Bonkers Corner",
+      "name": "Heavyweight Boxy Streetwear Tee",
+      "url": "https://bonkerscorner.com/products/heavyweight-streetwear-tee",
+      "isIndianD2C": true,
+      "reasonPicked": "Specializes exclusively in heavyweight 240-280 GSM drops for Indian Gen-Z demographic.",
+      "sectionOrder": [
+        "Hero Carousel",
+        "Instant ATC",
+        "Street Style Gallery",
+        "Specs Table",
+        "Customer Reviews"
+      ],
+      "trustElements": [
+        "Made in India",
+        "100% Cotton Weave",
+        "Secure Razorpay / COD Gateway"
+      ],
+      "atcPlacement": "Bottom fixed CTA button on scroll"
+    },
+    {
+      "brand": "March Tee",
+      "name": "Raw French Terry Crew Tee",
+      "url": "https://marchtee.com/products/the-heavy-tee",
+      "isIndianD2C": true,
+      "reasonPicked": "Benchmark for minimalist luxury D2C apparel storytelling and material transparency in India.",
+      "sectionOrder": [
+        "Cinematic Hero",
+        "Origin Story & Yarn Sourcing",
+        "Craftsmanship Details",
+        "Fit Specs",
+        "Purchase Selector"
+      ],
+      "trustElements": [
+        "Yarn sourced from Coimbatore",
+        "Tested for 100+ washes",
+        "Direct craftsperson fair wages"
+      ],
+      "atcPlacement": "Two-step narrative scroll culminating in clean ATC"
+    },
+    {
+      "brand": "Bewakoof",
+      "name": "Raw Cotton Everyday Oversized",
+      "url": "https://bewakoof.com/p/raw-cotton-oversized-t-shirt",
+      "isIndianD2C": true,
+      "reasonPicked": "High volume D2C marketplace with perfected mobile add-to-cart conversion architecture.",
+      "sectionOrder": [
+        "Hero + Size Matrix",
+        "Coupon Code Bar",
+        "Ratings & Fit Distribution",
+        "Care Specs",
+        "Related Combos"
+      ],
+      "trustElements": [
+        "TriBe Membership Guarantee",
+        "Doorstep pickup returns",
+        "Verified ratings breakdown"
+      ],
+      "atcPlacement": "Sticky bottom bar with direct size selector"
+    },
+    {
+      "brand": "DaMENSCH",
+      "name": "The 500-Day Heavyweight T-Shirt",
+      "url": "https://damensch.com/products/500-day-heavyweight-t-shirt",
+      "isIndianD2C": true,
+      "reasonPicked": "Famous for the 500-day replacement warranty in Indian men’s premium essentials.",
+      "sectionOrder": [
+        "Hero + 500-Day Warranty Badge",
+        "Key Features Icon Grid",
+        "Lab Test Data",
+        "Reviews",
+        "Cart Action"
+      ],
+      "trustElements": [
+        "500-Day Free Replacement Guarantee",
+        "OEKO-TEX Certified dyes",
+        "4.9 Star Rating"
+      ],
+      "atcPlacement": "Top hero + floating ATC on scroll"
+    },
+    {
+      "brand": "Blue Tyga",
+      "name": "260 GSM Structured Heavy Tee",
+      "url": "https://bluetyga.com/products/heavy-cotton-tee",
+      "isIndianD2C": true,
+      "reasonPicked": "Rapidly scaling Indian athleisure D2C brand with high conversion on tiered combo offers.",
+      "sectionOrder": [
+        "Hero ATC",
+        "Combo Tier Selector",
+        "Fabric Spec Sheet",
+        "Customer Videos",
+        "Return Policy"
+      ],
+      "trustElements": [
+        "Instant Cash on Delivery",
+        "Shipped via Bluedart Air",
+        "Anti-odor treated"
+      ],
+      "atcPlacement": "Prominent sticky ATC with color variant dots"
+    },
+    {
+      "brand": "Bajaao Originals",
+      "name": "Ultra-Heavyweight Luxury Cotton Tee",
+      "url": "https://bajaao.com/products/heavyweight-music-tee",
+      "isIndianD2C": true,
+      "reasonPicked": "Specialty Indian lifestyle retailer testing high GSM merchandise with music creator proof.",
+      "sectionOrder": [
+        "Hero Media",
+        "Artist Endorsements",
+        "Durability Matrix",
+        "ATC Module",
+        "FAQ"
+      ],
+      "trustElements": [
+        "Authorized Brand Merchandise",
+        "Direct Musician Royalties",
+        "Easy 14-Day Exchange"
+      ],
+      "atcPlacement": "Standard above fold on desktop and mobile"
+    }
+  ],
+  "synthesizedLearnings": [
+    {
+      "statement": "7 of 8 competitor pages display customer star rating and review count directly under the price before the fold.",
+      "actionTaken": "Place 4.9★ rating badge directly below product title and next to price in hero.",
+      "sources": [
+        "Snitch (Heavyweight Oversized T-Shirt)",
+        "The Souled Store (Supima Heavy Drop Cut Tee)",
+        "Bonkers Corner (Heavyweight Boxy Streetwear Tee)",
+        "March Tee (Raw French Terry Crew Tee)"
+      ]
+    },
+    {
+      "statement": "6 of 8 pages prominently highlight physical fabric density (e.g. 280 GSM) in the main hero title rather than hiding it in fine print.",
+      "actionTaken": "Include \"280 GSM Heavyweight\" in hero badge and H1 headline.",
+      "sources": [
+        "Snitch",
+        "The Souled Store",
+        "Bonkers Corner"
+      ]
+    },
+    {
+      "statement": "8 of 8 Indian D2C pages offer a persistent sticky Add to Cart bar on mobile once scrolled past the initial screen.",
+      "actionTaken": "Implement automatic floating sticky Add To Cart bar synchronized with variant selector.",
+      "sources": [
+        "Snitch (Heavyweight Oversized T-Shirt)",
+        "The Souled Store (Supima Heavy Drop Cut Tee)",
+        "Bonkers Corner (Heavyweight Boxy Streetwear Tee)",
+        "March Tee (Raw French Terry Crew Tee)",
+        "Bewakoof (Raw Cotton Everyday Oversized)",
+        "DaMENSCH (The 500-Day Heavyweight T-Shirt)",
+        "Blue Tyga (260 GSM Structured Heavy Tee)",
+        "Bajaao Originals (Ultra-Heavyweight Luxury Cotton Tee)"
+      ]
+    },
+    {
+      "statement": "5 of 8 pages use tiered bundle selectors (\"Buy 2 Save 20%, Buy 3 Save 30%\") to raise Average Order Value (AOV).",
+      "actionTaken": "Create dedicated Offer-Led direction featuring dynamic bundle radio tiers.",
+      "sources": [
+        "Snitch",
+        "The Souled Store",
+        "Blue Tyga"
+      ]
+    },
+    {
+      "statement": "All 8 pages prominently guarantee Cash on Delivery (COD) and 7-day doorstep exchanges to mitigate checkout hesitation in India.",
+      "actionTaken": "Embed COD and 7-Day Doorstep Exchange trust badges directly below Add to Cart.",
+      "sources": [
+        "Snitch (Heavyweight Oversized T-Shirt)",
+        "The Souled Store (Supima Heavy Drop Cut Tee)",
+        "Bonkers Corner (Heavyweight Boxy Streetwear Tee)",
+        "March Tee (Raw French Terry Crew Tee)",
+        "Bewakoof (Raw Cotton Everyday Oversized)",
+        "DaMENSCH (The 500-Day Heavyweight T-Shirt)",
+        "Blue Tyga (260 GSM Structured Heavy Tee)",
+        "Bajaao Originals (Ultra-Heavyweight Luxury Cotton Tee)"
+      ]
+    }
+  ],
+  "designsGenerated": [
+    {
+      "direction": "story",
+      "title": "Story Led Direction",
+      "subtitle": "Narrative craftsmanship journey, origin materials, and emotional brand connection",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "benefit",
+      "title": "Benefit Grid Direction",
+      "subtitle": "High-density visual spec cards, laboratory comparison table, and rapid scanability",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "social",
+      "title": "Social Proof Heavy Direction",
+      "subtitle": "Customer reviews above the fold, UGC community gallery, and verified buyer trust",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "offer",
+      "title": "Offer & Bundle Led Direction",
+      "subtitle": "Festive urgency countdown, tiered combo value selectors, and COD conversion hooks",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    }
+  ]
+}

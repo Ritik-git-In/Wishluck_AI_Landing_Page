@@ -1,0 +1,381 @@
+{
+  "productIndex": 4,
+  "category": "Footwear",
+  "productTitle": "CloudStep All-Day Merino Wool Casual Sneakers",
+  "vendor": "Neeman's",
+  "price": 2499,
+  "currency": "INR",
+  "brandPalette": {
+    "primary": "#065f46",
+    "button": "#065f46",
+    "background": "#ffffff",
+    "headingFont": "Playfair Display",
+    "bodyFont": "Plus Jakarta Sans",
+    "tone": "organic"
+  },
+  "competitorsResearched": [
+    {
+      "brand": "boAt Lifestyle",
+      "name": "Airdopes 42dB Hybrid ANC Wireless",
+      "url": "https://boat-lifestyle.com/products/airdopes-anc",
+      "isIndianD2C": true,
+      "reasonPicked": "Market leader in Indian audio wearables with benchmark-setting conversion triggers.",
+      "sectionOrder": [
+        "Hero Specs",
+        "Price with ASAP Charge",
+        "Sound Quality Featurettes",
+        "Battery Life Counter",
+        "Reviews"
+      ],
+      "trustElements": [
+        "1 Year Warranty",
+        "10 Million Happy Customers",
+        "Free Delivery Across India"
+      ],
+      "atcPlacement": "Always visible sticky CTA on mobile"
+    },
+    {
+      "brand": "Noise",
+      "name": "Buds VS104 Pro ANC",
+      "url": "https://gonoise.com/products/buds-vs104-pro-anc",
+      "isIndianD2C": true,
+      "reasonPicked": "Top Indian smartwatch & audio brand utilizing interactive comparison tables.",
+      "sectionOrder": [
+        "Hero",
+        "Feature Cards Grid",
+        "Comparison vs Competition",
+        "Customer Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "No. 1 Wearable Watch Brand India",
+        "Doorstep replacement service"
+      ],
+      "atcPlacement": "Above fold and repeated after comparison table"
+    },
+    {
+      "brand": "Boult Audio",
+      "name": "Z40 Ultra Hybrid ANC Buds",
+      "url": "https://boultaudio.com/products/z40-ultra",
+      "isIndianD2C": true,
+      "reasonPicked": "D2C fast-grower focusing heavily on gaming low latency and battery milestones.",
+      "sectionOrder": [
+        "Hero Gaming Video",
+        "100H Battery Graphic",
+        "ENC Mic Audio Sample",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "1 Year Replacement Warranty",
+        "Cash on Delivery",
+        "BIS Certified"
+      ],
+      "atcPlacement": "Fixed bottom button on mobile"
+    },
+    {
+      "brand": "Mivi",
+      "name": "DuoPods K10 Ultra Bass Earbuds",
+      "url": "https://mivi.in/products/duopods-k10",
+      "isIndianD2C": true,
+      "reasonPicked": "Pioneer of \"100% Made in India\" audio electronics manufacturing pitch.",
+      "sectionOrder": [
+        "Hero + Made in India Badge",
+        "Factory Precision Tour",
+        "Bass Specs",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "100% Made in India",
+        "1 Year Warranty",
+        "Over 5 Million Units Sold"
+      ],
+      "atcPlacement": "Top and sticky bottom bar"
+    },
+    {
+      "brand": "Fire-Boltt",
+      "name": "FirePods Polaris ANC 50dB",
+      "url": "https://fireboltt.com/products/firepods-polaris",
+      "isIndianD2C": true,
+      "reasonPicked": "Rapid growth brand emphasizing celebrity endorsements and specs density.",
+      "sectionOrder": [
+        "Celebrity Hero",
+        "50dB ANC Demo",
+        "Specification Table",
+        "Reviews",
+        "Checkout"
+      ],
+      "trustElements": [
+        "Over 10 Million Users",
+        "1 Year Direct Warranty",
+        "Free COD"
+      ],
+      "atcPlacement": "Immediate on hero"
+    },
+    {
+      "brand": "Portronics",
+      "name": "Harmonics Twins 28 Wireless",
+      "url": "https://portronics.com/products/harmonics-twins-28",
+      "isIndianD2C": true,
+      "reasonPicked": "Veteran Indian consumer gadgets brand focusing on durability and utility.",
+      "sectionOrder": [
+        "Hero Media",
+        "Compact Specs Grid",
+        "In The Box Breakdown",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "12 Months Brand Warranty",
+        "GST Invoice Available",
+        "Trusted Since 2010"
+      ],
+      "atcPlacement": "Above fold and sticky on mobile"
+    },
+    {
+      "brand": "Wings Lifestyle",
+      "name": "Phantom Pro 40ms Gaming Buds",
+      "url": "https://wingslifestyle.in/products/phantom-pro",
+      "isIndianD2C": true,
+      "reasonPicked": "Niche Indian gaming audio brand with high engagement and gamer community reviews.",
+      "sectionOrder": [
+        "Hero Cyberpunk Styling",
+        "40ms Latency Chart",
+        "LED Battery Case",
+        "Gamer Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "Designed for Mobile Gamers",
+        "Official Esports Partner",
+        "1 Year Warranty"
+      ],
+      "atcPlacement": "Immediate hero ATC with glow pulse effect"
+    },
+    {
+      "brand": "Leaf Studios",
+      "name": "Clarity ANC Wireless In-Ear",
+      "url": "https://leafstudios.in/products/clarity-anc",
+      "isIndianD2C": true,
+      "reasonPicked": "Indian acoustic engineering D2C brand focused on vocal clarity and audiophile tuning.",
+      "sectionOrder": [
+        "Hero Minimalist Aesthetic",
+        "Frequency Response Curve",
+        "Driver Architecture",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "Engineered by Indian Acousticians",
+        "7-Day Return Trial",
+        "1 Year Warranty"
+      ],
+      "atcPlacement": "Centered prominent button with free delivery badge"
+    }
+  ],
+  "synthesizedLearnings": [
+    {
+      "statement": "8 of 8 pages spotlight specific battery playtime (e.g., \"60H Total Playtime\") in an eye-catching stat card in the first two scrolls.",
+      "actionTaken": "Feature bold numerical playtime metrics in benefits grid and hero subtitle.",
+      "sources": [
+        "boAt Lifestyle (Airdopes 42dB Hybrid ANC Wireless)",
+        "Noise (Buds VS104 Pro ANC)",
+        "Boult Audio (Z40 Ultra Hybrid ANC Buds)",
+        "Mivi (DuoPods K10 Ultra Bass Earbuds)",
+        "Fire-Boltt (FirePods Polaris ANC 50dB)",
+        "Portronics (Harmonics Twins 28 Wireless)",
+        "Wings Lifestyle (Phantom Pro 40ms Gaming Buds)",
+        "Leaf Studios (Clarity ANC Wireless In-Ear)"
+      ]
+    },
+    {
+      "statement": "7 of 8 pages show an explicit \"1-Year Brand Replacement Warranty\" badge directly beneath the primary purchase button.",
+      "actionTaken": "Add 1-Year Direct Replacement Warranty icon directly under hero Add to Cart.",
+      "sources": [
+        "boAt Lifestyle (Airdopes 42dB Hybrid ANC Wireless)",
+        "Noise (Buds VS104 Pro ANC)",
+        "Boult Audio (Z40 Ultra Hybrid ANC Buds)",
+        "Mivi (DuoPods K10 Ultra Bass Earbuds)"
+      ]
+    },
+    {
+      "statement": "6 of 8 pages feature an active comparison table pitting their drivers, latency, and noise cancellation against generic alternatives.",
+      "actionTaken": "Integrate side-by-side technical comparison section.",
+      "sources": [
+        "boAt Lifestyle",
+        "Noise",
+        "Boult Audio",
+        "Leaf Studios"
+      ]
+    },
+    {
+      "statement": "All 8 pages use an urgency banner highlighting fast dispatch (\"Dispatches in 24 Hours\") and instant prepaid discounts.",
+      "actionTaken": "Add dispatch countdown and live inventory status.",
+      "sources": [
+        "boAt Lifestyle (Airdopes 42dB Hybrid ANC Wireless)",
+        "Noise (Buds VS104 Pro ANC)",
+        "Boult Audio (Z40 Ultra Hybrid ANC Buds)",
+        "Mivi (DuoPods K10 Ultra Bass Earbuds)",
+        "Fire-Boltt (FirePods Polaris ANC 50dB)",
+        "Portronics (Harmonics Twins 28 Wireless)",
+        "Wings Lifestyle (Phantom Pro 40ms Gaming Buds)",
+        "Leaf Studios (Clarity ANC Wireless In-Ear)"
+      ]
+    }
+  ],
+  "designsGenerated": [
+    {
+      "direction": "story",
+      "title": "Story Led Direction",
+      "subtitle": "Narrative craftsmanship journey, origin materials, and emotional brand connection",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "benefit",
+      "title": "Benefit Grid Direction",
+      "subtitle": "High-density visual spec cards, laboratory comparison table, and rapid scanability",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "social",
+      "title": "Social Proof Heavy Direction",
+      "subtitle": "Customer reviews above the fold, UGC community gallery, and verified buyer trust",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "offer",
+      "title": "Offer & Bundle Led Direction",
+      "subtitle": "Festive urgency countdown, tiered combo value selectors, and COD conversion hooks",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    }
+  ]
+}

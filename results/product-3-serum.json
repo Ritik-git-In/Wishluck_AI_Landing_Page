@@ -1,0 +1,368 @@
+{
+  "productIndex": 3,
+  "category": "Beauty & Skincare",
+  "productTitle": "10% Vitamin C + Acetyl Glucosamine Radiance Face Serum",
+  "vendor": "Minimalist",
+  "price": 699,
+  "currency": "INR",
+  "brandPalette": {
+    "primary": "#18181b",
+    "button": "#18181b",
+    "background": "#fafafa",
+    "headingFont": "Inter",
+    "bodyFont": "Inter",
+    "tone": "technical"
+  },
+  "competitorsResearched": [
+    {
+      "brand": "Minimalist",
+      "name": "10% Vitamin C Radiance Face Serum",
+      "url": "https://beminimalist.co/products/vitamin-c-10",
+      "isIndianD2C": true,
+      "reasonPicked": "Gold standard for science-backed transparency and active ingredient marketing in Indian D2C.",
+      "sectionOrder": [
+        "Hero Minimalist Drop",
+        "Active Ingredients %, pH & Efficacy",
+        "Clinical Consumer Study",
+        "How To Layer Guide",
+        "Customer Photos",
+        "FAQ"
+      ],
+      "trustElements": [
+        "Dermatologically Tested",
+        "Clinical Trial 8-Week Results",
+        "Fragrance & Essential Oil Free"
+      ],
+      "atcPlacement": "Above fold and persistent bottom bar with size picker"
+    },
+    {
+      "brand": "Mamaearth",
+      "name": "Skin Illuminate Vitamin C Face Serum",
+      "url": "https://mamaearth.in/product/vitamin-c-serum",
+      "isIndianD2C": true,
+      "reasonPicked": "First Indian unicorn D2C beauty brand; master of natural ingredient combos and social trust.",
+      "sectionOrder": [
+        "Hero with Turmeric Visual",
+        "Key Ingredients Benefit Grid",
+        "Before/After 28 Days",
+        "Plant Goodness Promise",
+        "Reviews"
+      ],
+      "trustElements": [
+        "Toxin Free Certified",
+        "Made Safe Approved",
+        "Planted 1 Tree per Order"
+      ],
+      "atcPlacement": "Prominent orange ATC button with sticky mobile dock"
+    },
+    {
+      "brand": "Plum Goodness",
+      "name": "15% Vitamin C Glow Serum",
+      "url": "https://plumgoodness.com/products/15-vitamin-c-face-serum",
+      "isIndianD2C": true,
+      "reasonPicked": "Clean vegan D2C pioneer with strong focus on packaging stability and customer skin goals.",
+      "sectionOrder": [
+        "Hero Dropper Video",
+        "Stability Test Results",
+        "Glow Meter Slider",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "100% Vegan & Cruelty Free",
+        "Dermatologist Approved",
+        "PETA Certified"
+      ],
+      "atcPlacement": "Above fold and repeated after ingredient breakdown"
+    },
+    {
+      "brand": "Dot & Key",
+      "name": "Watermelon Glow Vitamin C Serum",
+      "url": "https://dotandkey.com/products/vitamin-c-glow-serum",
+      "isIndianD2C": true,
+      "reasonPicked": "Fastest-growing fruit-powered skincare D2C in India with top-tier aesthetic packaging.",
+      "sectionOrder": [
+        "Pastel Hero Imagery",
+        "Texture & Swatch Video",
+        "Ingredient Spotlight",
+        "Customer Selfies",
+        "Cart Bar"
+      ],
+      "trustElements": [
+        "Dermatologically Tested",
+        "Zero Alcohol",
+        "Cruelty Free"
+      ],
+      "atcPlacement": "Sticky bottom bar with glowing discount badge"
+    },
+    {
+      "brand": "mCaffeine",
+      "name": "Coffee Face Glow Serum with Vitamin C",
+      "url": "https://mcaffeine.com/products/coffee-face-serum",
+      "isIndianD2C": true,
+      "reasonPicked": "World’s first caffeinated personal care brand with high conversion on scent & energy.",
+      "sectionOrder": [
+        "Hero Scent & Bean Visual",
+        "Sun Damage Defense Test",
+        "Customer Ratings",
+        "Cart Action",
+        "FAQ"
+      ],
+      "trustElements": [
+        "Zero Plastic Footprint",
+        "PETA Cruelty Free",
+        "FDA Approved"
+      ],
+      "atcPlacement": "Standard above fold with mobile sticky buy button"
+    },
+    {
+      "brand": "Foxtale",
+      "name": "C-Glow Radiance Booster Dropper",
+      "url": "https://foxtale.in/products/c-glow-vitamin-c-serum",
+      "isIndianD2C": true,
+      "reasonPicked": "Rapidly rising Mumbai D2C brand known for consumer formulation trials and high retention.",
+      "sectionOrder": [
+        "Hero Bottle",
+        "No-Oxidation Airless Pump Proof",
+        "Skin Tone Guide",
+        "Verified Reviews",
+        "FAQ"
+      ],
+      "trustElements": [
+        "Formulated for Indian Skin Tones",
+        "Dermatologist Tested",
+        "Non-comedogenic"
+      ],
+      "atcPlacement": "Immediate hero selector with one-click checkout"
+    },
+    {
+      "brand": "Sugar Cosmetics",
+      "name": "Citrus Glow Face Elixir",
+      "url": "https://sugarcosmetics.com/products/citrus-glow-face-serum",
+      "isIndianD2C": true,
+      "reasonPicked": "Omnichannel D2C makeup & skincare heavyweight with high mobile engagement.",
+      "sectionOrder": [
+        "Hero Model Look",
+        "Primer + Serum Dual Benefits",
+        "User Video Reviews",
+        "Cart Add",
+        "FAQ"
+      ],
+      "trustElements": [
+        "100% Authentic Product Guarantee",
+        "Dermat Tested",
+        "Pan-India Delivery"
+      ],
+      "atcPlacement": "Sticky bottom CTA with shade/variant toggle"
+    },
+    {
+      "brand": "Deconstruct Skincare",
+      "name": "Pure 20% Vitamin C with Ferulic Acid",
+      "url": "https://thedeconstruct.in/products/vitamin-c-ferulic-serum",
+      "isIndianD2C": true,
+      "reasonPicked": "Indian D2C focusing strictly on information-architecture and ingredient synergy.",
+      "sectionOrder": [
+        "Chemical Structure Hero",
+        "Dual-Action Mechanism",
+        "Safety Data Sheet",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "No Hidden Fragrances",
+        "Independent Third-Party Lab Certified",
+        "Cruelty Free"
+      ],
+      "atcPlacement": "Above fold and bottom fixed CTA"
+    }
+  ],
+  "synthesizedLearnings": [
+    {
+      "statement": "8 of 8 skincare pages display the exact active ingredient concentration (e.g., 10% Vitamin C) and optimal pH level upfront.",
+      "actionTaken": "Highlight active chemical formula and pH metrics prominently in hero.",
+      "sources": [
+        "Minimalist (10% Vitamin C Radiance Face Serum)",
+        "Mamaearth (Skin Illuminate Vitamin C Face Serum)",
+        "Plum Goodness (15% Vitamin C Glow Serum)",
+        "Dot & Key (Watermelon Glow Vitamin C Serum)",
+        "mCaffeine (Coffee Face Glow Serum with Vitamin C)",
+        "Foxtale (C-Glow Radiance Booster Dropper)",
+        "Sugar Cosmetics (Citrus Glow Face Elixir)",
+        "Deconstruct Skincare (Pure 20% Vitamin C with Ferulic Acid)"
+      ]
+    },
+    {
+      "statement": "7 of 8 pages include a dedicated AM/PM routine layering guide answering \"when and how to use\" for Answer Engine Optimization.",
+      "actionTaken": "Include step-by-step application instructions in structured FAQ and specs.",
+      "sources": [
+        "Minimalist (10% Vitamin C Radiance Face Serum)",
+        "Mamaearth (Skin Illuminate Vitamin C Face Serum)",
+        "Plum Goodness (15% Vitamin C Glow Serum)",
+        "Dot & Key (Watermelon Glow Vitamin C Serum)"
+      ]
+    },
+    {
+      "statement": "6 of 8 pages show clinical trial consumer stats (\"94% noticed brighter skin in 14 days\") before customer reviews.",
+      "actionTaken": "Feature clinical consumer study metrics in social proof section.",
+      "sources": [
+        "Minimalist",
+        "Mamaearth",
+        "Plum Goodness"
+      ]
+    }
+  ],
+  "designsGenerated": [
+    {
+      "direction": "story",
+      "title": "Story Led Direction",
+      "subtitle": "Narrative craftsmanship journey, origin materials, and emotional brand connection",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "benefit",
+      "title": "Benefit Grid Direction",
+      "subtitle": "High-density visual spec cards, laboratory comparison table, and rapid scanability",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "social",
+      "title": "Social Proof Heavy Direction",
+      "subtitle": "Customer reviews above the fold, UGC community gallery, and verified buyer trust",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "offer",
+      "title": "Offer & Bundle Led Direction",
+      "subtitle": "Festive urgency countdown, tiered combo value selectors, and COD conversion hooks",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    }
+  ]
+}

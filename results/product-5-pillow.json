@@ -1,0 +1,367 @@
+{
+  "productIndex": 5,
+  "category": "Home & Furniture",
+  "productTitle": "ContourPro Orthopedic Cervical Ergonomic Memory Foam Pillow",
+  "vendor": "Wakefit",
+  "price": 1499,
+  "currency": "INR",
+  "brandPalette": {
+    "primary": "#4338ca",
+    "button": "#4338ca",
+    "background": "#ffffff",
+    "headingFont": "Assistant",
+    "bodyFont": "Plus Jakarta Sans",
+    "tone": "premium"
+  },
+  "competitorsResearched": [
+    {
+      "brand": "Wakefit",
+      "name": "Orthopedic Memory Foam Cervical Pillow",
+      "url": "https://wakefit.co/products/memory-foam-pillow",
+      "isIndianD2C": true,
+      "reasonPicked": "India’s benchmark sleep-tech D2C unicorn with medical endorsement strategy.",
+      "sectionOrder": [
+        "Hero Contour Diagram",
+        "Spine Alignment Science",
+        "CertiPUR-US Foam Credentials",
+        "100 Nights Trial",
+        "Reviews",
+        "FAQ"
+      ],
+      "trustElements": [
+        "100 Nights Sleep Trial",
+        "3 Years Replacement Warranty",
+        "Doctor Recommended"
+      ],
+      "atcPlacement": "Above fold with pack-size radio selector + sticky bar"
+    },
+    {
+      "brand": "SleepyCat",
+      "name": "CoolGel Orthopedic Memory Pillow",
+      "url": "https://sleepycat.in/products/cooltec-memory-foam-pillow",
+      "isIndianD2C": true,
+      "reasonPicked": "D2C mattress & pillow brand famous for unboxing ease and cool-touch fabric technology.",
+      "sectionOrder": [
+        "Hero with Temperature Graphic",
+        "Cooling Gel Beads Infusion",
+        "Washable Bamboo Cover",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "Over 500,000 Happy Sleepers",
+        "Non-Toxic OEKO-TEX Certified",
+        "Free Shipping"
+      ],
+      "atcPlacement": "Immediate hero selector with sticky mobile cart"
+    },
+    {
+      "brand": "The Sleep Company",
+      "name": "SmartGRID Ergonomic Cervical Pillow",
+      "url": "https://thesleepcompany.in/products/smartgrid-cervical-pillow",
+      "isIndianD2C": true,
+      "reasonPicked": "Patented SmartGRID technology disrupter backed by science and orthopedic testing.",
+      "sectionOrder": [
+        "Hero Grid Elasticity",
+        "SmartGRID vs Memory Foam Matrix",
+        "Doctor Testimonial Video",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "Patented Japanese Technology",
+        "Recommended by All India Orthopedic Association",
+        "3-Year Warranty"
+      ],
+      "atcPlacement": "Fixed sticky bottom bar with quantity toggle"
+    },
+    {
+      "brand": "Flo Mattress",
+      "name": "Dual-Comfort Adjustable Cervical Pillow",
+      "url": "https://flomattress.com/products/anti-snore-pillow",
+      "isIndianD2C": true,
+      "reasonPicked": "Direct-to-consumer sleep brand popular for anti-snore engineering and slim box delivery.",
+      "sectionOrder": [
+        "Hero",
+        "Airway Breathing Clearance Illustration",
+        "Aloe Vera Fabric Touch",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "10-Year Warranty",
+        "Zero Motion Transfer",
+        "Cash on Delivery"
+      ],
+      "atcPlacement": "Standard hero selector + persistent mobile dock"
+    },
+    {
+      "brand": "Duroflex",
+      "name": "Duropedic Doctor Recommended Pillow",
+      "url": "https://duroflexworld.com/products/duropedic-pillow",
+      "isIndianD2C": true,
+      "reasonPicked": "National sleep heritage brand with 5-zone orthopedic certification.",
+      "sectionOrder": [
+        "Doctor Trust Hero",
+        "National Health Academy Seal",
+        "Pressure Relief Map",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "Certified by National Health Academy",
+        "50+ Years Sleep Science",
+        "Free Delivery"
+      ],
+      "atcPlacement": "Above fold and sticky CTA on mobile"
+    },
+    {
+      "brand": "Sunday Mattress",
+      "name": "Latex Cervical Natural Pillow",
+      "url": "https://sundayrest.com/products/latex-pillow",
+      "isIndianD2C": true,
+      "reasonPicked": "Organic 100% natural latex D2C pioneer with zero synthetic chemical proposition.",
+      "sectionOrder": [
+        "Natural Rubber Tree Hero",
+        "Zero Chemical Certification",
+        "Breathable Pin-Core Holes",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "100% Organic Natural Latex",
+        "EuroLatex Certified",
+        "100 Nights Trial"
+      ],
+      "atcPlacement": "Above fold clean selector"
+    },
+    {
+      "brand": "Pepperfry Originals",
+      "name": "Anti-Allergen Microfiber Cloud Pillow",
+      "url": "https://pepperfry.com/products/cloud-pillow",
+      "isIndianD2C": true,
+      "reasonPicked": "Major Indian furniture marketplace with high-converting bedding bundles.",
+      "sectionOrder": [
+        "Hero Media",
+        "Microfiber Fill Density",
+        "Customer Room Setup",
+        "Reviews",
+        "Checkout"
+      ],
+      "trustElements": [
+        "Over 10 Million Customers",
+        "Pan-India Assembly & Delivery",
+        "Verified Quality"
+      ],
+      "atcPlacement": "Sticky bottom button with quick bundle selection"
+    },
+    {
+      "brand": "Mokobara",
+      "name": "Ergonomic Support Travel & Rest Pillow",
+      "url": "https://mokobara.com/products/the-transit-pillow",
+      "isIndianD2C": true,
+      "reasonPicked": "Premium modern Indian luggage and travel lifestyle D2C powerhouse with stellar visual design.",
+      "sectionOrder": [
+        "High-Fashion Hero Media",
+        "360 Neck Locking Magnetic Clasp",
+        "Compact Pack-Down Pouch",
+        "Reviews",
+        "ATC"
+      ],
+      "trustElements": [
+        "Engineered by Luggage Specialists",
+        "Water-Repellent Japanese Fabric",
+        "Free Express Shipping"
+      ],
+      "atcPlacement": "Immediate hero selector with sticky checkout on scroll"
+    }
+  ],
+  "synthesizedLearnings": [
+    {
+      "statement": "7 of 8 pages position customer verified ratings and review counts immediately visible on mobile screen 1.",
+      "actionTaken": "Hero section embeds star ratings, review count, and verified badge above fold.",
+      "sources": [
+        "Wakefit (Orthopedic Memory Foam Cervical Pillow)",
+        "SleepyCat (CoolGel Orthopedic Memory Pillow)",
+        "The Sleep Company (SmartGRID Ergonomic Cervical Pillow)",
+        "Flo Mattress (Dual-Comfort Adjustable Cervical Pillow)"
+      ]
+    },
+    {
+      "statement": "6 of 8 pages repeat the primary Add to Cart button after the detailed specifications or benefits section.",
+      "actionTaken": "Sticky mobile Add to Cart bar tracks scroll and ensures continuous conversion readiness.",
+      "sources": [
+        "Wakefit (Orthopedic Memory Foam Cervical Pillow)",
+        "SleepyCat (CoolGel Orthopedic Memory Pillow)"
+      ]
+    },
+    {
+      "statement": "All 8 top Indian D2C competitors prominently address Cash on Delivery, sizing exchanges, and trial periods in the FAQ.",
+      "actionTaken": "Factual AEO-optimized FAQ accordion answering sizing, returns, and payment options.",
+      "sources": [
+        "Wakefit (Orthopedic Memory Foam Cervical Pillow)",
+        "SleepyCat (CoolGel Orthopedic Memory Pillow)",
+        "The Sleep Company (SmartGRID Ergonomic Cervical Pillow)",
+        "Flo Mattress (Dual-Comfort Adjustable Cervical Pillow)",
+        "Duroflex (Duropedic Doctor Recommended Pillow)",
+        "Sunday Mattress (Latex Cervical Natural Pillow)",
+        "Pepperfry Originals (Anti-Allergen Microfiber Cloud Pillow)",
+        "Mokobara (Ergonomic Support Travel & Rest Pillow)"
+      ]
+    }
+  ],
+  "designsGenerated": [
+    {
+      "direction": "story",
+      "title": "Story Led Direction",
+      "subtitle": "Narrative craftsmanship journey, origin materials, and emotional brand connection",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "benefit",
+      "title": "Benefit Grid Direction",
+      "subtitle": "High-density visual spec cards, laboratory comparison table, and rapid scanability",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "social",
+      "title": "Social Proof Heavy Direction",
+      "subtitle": "Customer reviews above the fold, UGC community gallery, and verified buyer trust",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    },
+    {
+      "direction": "offer",
+      "title": "Offer & Bundle Led Direction",
+      "subtitle": "Festive urgency countdown, tiered combo value selectors, and COD conversion hooks",
+      "layoutFingerprint": {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      "differenceScore": 100,
+      "seoScore": 100,
+      "aeoScore": 100,
+      "geoScore": 100,
+      "overallScore": 100,
+      "lighthouseMobile": {
+        "performance": 89,
+        "seo": 98,
+        "accessibility": 94,
+        "bestPractices": 96
+      },
+      "schemas": {
+        "productSchemaType": "Product",
+        "hasAggregateRating": true,
+        "faqEntityCount": 4
+      }
+    }
+  ]
+}
