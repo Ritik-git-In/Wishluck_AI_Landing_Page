@@ -49,6 +49,20 @@ export async function startServer() {
     app.post('/api/banner', ApiController.generateBanner);
     app.post('/api/ab-test', ApiController.generateAbTest);
 
+    const candidateHtmlPaths = [
+      path.join(process.cwd(), '..', 'frontend', 'standalone-preview.html'),
+      path.join(process.cwd(), 'frontend', 'standalone-preview.html'),
+      path.join(process.cwd(), '..', 'frontend', 'dist', 'index.html'),
+      path.join(process.cwd(), 'frontend', 'dist', 'index.html')
+    ];
+
+    app.get(['/', '/dashboard'], (req: any, res: any) => {
+      for (const p of candidateHtmlPaths) {
+        if (fs.existsSync(p)) return res.sendFile(p);
+      }
+      res.json({ status: 'ok', service: 'Wishluck AI Landing Page Builder' });
+    });
+
     const frontendDist = path.join(process.cwd(), '..', 'frontend', 'dist');
     if (fs.existsSync(frontendDist)) {
       app.use(expressModule.static(frontendDist));
@@ -97,6 +111,29 @@ export async function startServer() {
     };
 
     try {
+      if (pathname === '/' || pathname === '/dashboard' || pathname === '/index.html') {
+        const candidateHtmlPaths = [
+          path.join(process.cwd(), '..', 'frontend', 'standalone-preview.html'),
+          path.join(process.cwd(), 'frontend', 'standalone-preview.html'),
+          path.join(process.cwd(), 'standalone-preview.html'),
+          path.join(process.cwd(), '..', 'frontend', 'dist', 'index.html'),
+          path.join(process.cwd(), 'frontend', 'dist', 'index.html')
+        ];
+        let served = false;
+        for (const htmlPath of candidateHtmlPaths) {
+          if (fs.existsSync(htmlPath)) {
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            fs.createReadStream(htmlPath).pipe(res);
+            served = true;
+            break;
+          }
+        }
+        if (!served) {
+          mockRes.json({ status: 'ok', message: 'Wishluck AI Backend running! API endpoints available at /api/...', endpoints: ['/api/health', '/api/presets', '/api/analyze', '/api/competitors', '/api/generate'] });
+        }
+        return;
+      }
+
       if (pathname === '/api/health' && req.method === 'GET') {
         mockRes.json({ status: 'ok', service: 'Wishluck AI Landing Page Builder', timestamp: new Date().toISOString() });
       } else if (pathname === '/api/analyze' && req.method === 'POST') {
