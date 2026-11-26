@@ -1,0 +1,21 @@
+{
+  "name": "wishluck-ai-landing-page-builder",
+  "version": "1.0.0",
+  "description": "Wishluck AI - Automated Shopify OS 2.0 Landing Page Builder with Competitor Intelligence",
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types backend/src/index.ts",
+    "dev": "node --experimental-strip-types backend/src/index.ts",
+    "server": "node --experimental-strip-types backend/src/index.ts",
+    "test": "node --experimental-strip-types test-e2e-all.js"
+  },
+  "keywords": [
+    "shopify",
+    "landing-page-builder",
+    "ai",
+    "competitor-intelligence",
+    "dawn-theme"
+  ],
+  "author": "Wishluck AI",
+  "license": "MIT"
+}
