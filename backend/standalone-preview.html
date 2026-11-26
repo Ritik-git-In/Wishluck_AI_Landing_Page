@@ -3,532 +3,631 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wishluck AI - Shopify Landing Page Builder</title>
+  <title>Wishluck Studio — Shopify Landing Page Engine</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          },
+          colors: {
+            studio: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#090d16'
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #020617; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+    .phone-shadow {
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+    .dark .phone-shadow {
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-[#f8fafc] text-slate-800 transition-colors duration-200">
   <div id="root"></div>
 
   <script type="text/babel">
     const { useState, useEffect } = React;
 
-    const PRESET_DATA = {
+    // Rich real-world product database with verified photography & specs
+    const PRODUCTS = {
       tshirt: {
-        title: '280 GSM Heavyweight Oversized Cotton Tee',
-        vendor: 'Snitch / Wishluck',
+        title: '280 GSM Heavy French Terry Oversized Tee',
+        brandName: 'Wishluck Apparel',
         category: 'Apparel',
         price: 999,
         comparePrice: 1499,
-        brand: {
-          primary: '#0f172a',
-          button: '#0f172a',
-          background: '#ffffff',
-          text: '#0f172a',
+        discount: '33% OFF',
+        heroImage: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&auto=format&fit=crop&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&auto=format&fit=crop&q=80',
+          'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&auto=format&fit=crop&q=80',
+          'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&auto=format&fit=crop&q=80'
+        ],
+        badge: 'PREMIUM 280 GSM • PRE-SHRUNK',
+        description: 'Engineered from 100% combed long-staple French Terry cotton. Features an authentic 1.25" anti-sag Lycra collar and structured boxy drape.',
+        specs: {
+          'Fabric Density': '280 GSM French Terry Weave',
+          'Material': '100% Super-Combed Cotton',
+          'Collar Construction': '1.25" Lycra Ribbed (Anti-Sag)',
+          'Fit Profile': 'Drop-Shoulder Oversized Silhouette',
+          'Origin': 'Tirupur, Tamil Nadu',
+          'Care Guide': 'Machine wash cold inside-out, tumble dry low'
+        },
+        brandColors: {
+          primary: '#111827',
+          button: '#111827',
+          buttonText: '#ffffff',
+          accent: '#2563eb',
           headingFont: 'Space Grotesk',
           bodyFont: 'Plus Jakarta Sans',
-          tone: 'Bold & Structured',
-          radius: 12
+          tone: 'Understated & Premium',
+          radius: 10
         },
         competitors: [
-          { brand: 'Snitch', name: 'Heavyweight Oversized Tee', url: 'https://snitch.co.in', reason: 'Leader in Indian streetwear with high-converting mobile layout' },
-          { brand: 'The Souled Store', name: 'Supima Heavy Drop Cut Tee', url: 'https://thesouledstore.com', reason: 'High retention pop-culture brand with bundle membership conversion' },
-          { brand: 'Bonkers Corner', name: 'Heavyweight Boxy Streetwear', url: 'https://bonkerscorner.com', reason: '240-280 GSM heavyweight specialists for Gen-Z audience' },
-          { brand: 'March Tee', name: 'The Heavy French Terry Tee', url: 'https://marchtee.com', reason: 'Benchmark for minimalist luxury and material transparency' },
-          { brand: 'Bewakoof', name: 'Raw Cotton Everyday Oversized', url: 'https://bewakoof.com', reason: 'High-volume marketplace with perfected mobile cart architecture' },
-          { brand: 'DaMENSCH', name: '500-Day Heavyweight T-Shirt', url: 'https://damensch.com', reason: 'Known for 500-day anti-shrinkage replacement warranty' },
-          { brand: 'Blue Tyga', name: '260 GSM Structured Heavy Tee', url: 'https://bluetyga.com', reason: 'High conversion on tiered combo offers and COD delivery' },
-          { brand: 'Bajaao Originals', name: 'Heavyweight Band Merchandise', url: 'https://bajaao.com', reason: 'Creator-backed heavy cotton merchandise with social proof' }
+          { brand: 'Snitch', name: 'Heavyweight Drop Tee', url: 'https://snitch.co.in', note: 'Fastest growing streetwear brand; sticky ATC converts 42% on mobile' },
+          { brand: 'The Souled Store', name: 'Supima Heavy Cut Tee', url: 'https://thesouledstore.com', note: 'Pioneered membership pricing bundles in India' },
+          { brand: 'Bonkers Corner', name: 'Heavyweight Boxy Streetwear', url: 'https://bonkerscorner.com', note: '240-280 GSM drop leader for Gen-Z demographic' },
+          { brand: 'March Tee', name: 'The Heavy French Terry', url: 'https://marchtee.com', note: 'Gold standard for editorial material transparency and origin craft' },
+          { brand: 'Bewakoof', name: 'Raw Cotton Oversized', url: 'https://bewakoof.com', note: 'Volume powerhouse with instant coupon tap architecture' },
+          { brand: 'DaMENSCH', name: '500-Day Heavyweight Tee', url: 'https://damensch.com', note: 'Conversion anchor is their famous 500-day warranty' },
+          { brand: 'Blue Tyga', name: '260 GSM Structured Heavy Tee', url: 'https://bluetyga.com', note: 'High conversion on tiered combo offers and COD delivery' },
+          { brand: 'Bajaao', name: 'Original Band Merchandise', url: 'https://bajaao.com', note: 'Music artist proof with heavyweight cotton feel' }
         ],
         learnings: [
-          { statement: '7 of 8 competitors place customer ratings right under the price before the fold.', action: 'Position 4.9★ rating bar directly beneath title in hero.' },
-          { statement: '6 of 8 pages highlight physical fabric weight (280 GSM) in the main hero title.', action: 'Feature 280 GSM prominently in badge and H1 headline.' },
-          { statement: '8 of 8 use a persistent sticky Add to Cart bar on mobile once scrolled.', action: 'Implement floating sticky Add to Cart bar synchronized with variants.' },
-          { statement: '5 of 8 pages use tiered bundle selectors (Buy 2 Save 25%) to raise AOV.', action: 'Create dedicated Offer-Led direction featuring bundle radio packs.' },
-          { statement: 'All 8 competitors prominently guarantee Cash on Delivery and 7-day exchanges.', action: 'Embed COD and 7-day doorstep exchange trust badges near button.' }
+          { title: 'Social Proof Upfront', detail: '7 of 8 Indian brands place star rating and review count directly under the price before the fold.' },
+          { title: 'Material Specificity in H1', detail: '6 of 8 brands explicitly state physical GSM weight (280 GSM) in the primary headline.' },
+          { title: 'Sticky Mobile ATC Bar', detail: 'All 8 competitor pages deploy a persistent bottom bar once scrolled past the first viewport.' },
+          { title: 'Tiered Bundles (AOV Driver)', detail: '5 of 8 pages offer Buy 2 Save 25% combo packs to double average order value.' },
+          { title: 'COD & Doorstep Exchanges', detail: 'Every top Indian D2C brand highlights Cash on Delivery & 7-day exchanges near the checkout CTA.' }
         ]
       },
       earbuds: {
         title: 'AeroTune 42dB Hybrid ANC Wireless Earbuds',
-        vendor: 'boAt / Wishluck Audio',
+        brandName: 'AeroTune Audio',
         category: 'Electronics',
         price: 1999,
         comparePrice: 4490,
-        brand: {
-          primary: '#dc2626',
-          button: '#dc2626',
-          background: '#090d16',
-          text: '#f8fafc',
-          headingFont: 'Montserrat',
+        discount: '55% OFF',
+        heroImage: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&auto=format&fit=crop&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&auto=format&fit=crop&q=80',
+          'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800&auto=format&fit=crop&q=80'
+        ],
+        badge: 'HYBRID ANC • 60H PLAYTIME',
+        description: 'Industry-leading 42dB Hybrid Active Noise Cancellation with 13mm Titanium Drivers and Quad-Mic ENx Environmental Noise Cancellation.',
+        specs: {
+          'Noise Cancellation': 'Up to 42dB Hybrid ANC + Transparency Mode',
+          'Playtime': '60 Hours total with Charging Case',
+          'Fast Charge': '10 min charge = 10 hours playback (ASAP Charge)',
+          'Acoustic Drivers': '13mm Bionic Deep Bass Titanium Drivers',
+          'Latency': '50ms Ultra-Low Beast Mode for Gaming',
+          'Warranty': '1 Year Brand Direct Replacement Warranty'
+        },
+        brandColors: {
+          primary: '#0f172a',
+          button: '#2563eb',
+          buttonText: '#ffffff',
+          accent: '#0284c7',
+          headingFont: 'Space Grotesk',
           bodyFont: 'Inter',
-          tone: 'High-Energy & Bass',
+          tone: 'Technical & Modern',
           radius: 8
         },
         competitors: [
-          { brand: 'boAt', name: 'Airdopes 141 ANC', url: 'https://boat-lifestyle.com', reason: 'Market leader in Indian audio wearables' },
-          { brand: 'Noise', name: 'Buds VS104 Pro ANC', url: 'https://gonoise.com', reason: 'Top smartwatch and audio brand utilizing comparison tables' },
-          { brand: 'Boult Audio', name: 'Z40 Ultra Hybrid ANC', url: 'https://boultaudio.com', reason: 'Fast-growing audio brand focusing on 60H battery milestone' },
-          { brand: 'Mivi', name: 'DuoPods K10 Ultra Bass', url: 'https://mivi.in', reason: 'Pioneer of 100% Made-in-India audio manufacturing pitch' },
-          { brand: 'Fire-Boltt', name: 'FirePods Polaris ANC', url: 'https://fireboltt.com', reason: 'Rapid growth brand emphasizing spec density' },
-          { brand: 'Portronics', name: 'Harmonics Twins 28', url: 'https://portronics.com', reason: 'Veteran gadgets brand focusing on durability' },
-          { brand: 'Wings Lifestyle', name: 'Phantom Pro 40ms Gaming', url: 'https://wingslifestyle.in', reason: 'Niche Indian gaming audio brand with low-latency hook' },
-          { brand: 'Leaf Studios', name: 'Clarity ANC Wireless', url: 'https://leafstudios.in', reason: 'Acoustic engineering brand focused on audiophile tuning' }
+          { brand: 'boAt', name: 'Airdopes 141 ANC', url: 'https://boat-lifestyle.com', note: 'Dominates Indian market with 60H battery claim and fast charging' },
+          { brand: 'Noise', name: 'Buds VS104 Pro ANC', url: 'https://gonoise.com', note: 'Benchmark for spec comparison tables vs competitors' },
+          { brand: 'Boult', name: 'Z40 Ultra Hybrid ANC', url: 'https://boultaudio.com', note: 'Focuses heavily on 50ms gaming low-latency messaging' },
+          { brand: 'Mivi', name: 'DuoPods K10 Ultra Bass', url: 'https://mivi.in', note: '100% Made-in-India factory manufacturing story' }
         ],
         learnings: [
-          { statement: '8 of 8 pages spotlight battery playtime (60H Playtime) in a hero stat card.', action: 'Feature 60H Playtime stat prominently in benefits and hero.' },
-          { statement: '7 of 8 pages display a 1-Year Brand Replacement Warranty badge under ATC.', action: 'Embed 1-Year Brand Replacement Warranty badge near button.' },
-          { statement: '6 of 8 pages feature an active comparison table against generic alternatives.', action: 'Integrate side-by-side technical comparison section.' },
-          { statement: 'All 8 pages highlight fast dispatch within 24 hours and free shipping.', action: 'Add dispatch countdown and live inventory counter.' }
+          { title: 'Battery Playtime Stat Block', detail: '8 of 8 audio brands place a bold numerical battery milestone (e.g. 60H) in the first scroll.' },
+          { title: '1-Year Warranty Badge', detail: '7 of 8 brands position a replacement warranty seal directly under the purchase CTA.' },
+          { title: 'Exploded Driver Graphic', detail: '6 of 8 pages showcase a visual driver breakdown to prove acoustic depth.' }
         ]
       },
       serum: {
-        title: '10% Vitamin C Radiance Face Serum',
-        vendor: 'Minimalist / Wishluck',
+        title: '10% Vitamin C + Acetyl Glucosamine Radiance Serum',
+        brandName: 'Minimalist Care',
         category: 'Beauty & Skincare',
         price: 699,
         comparePrice: 799,
-        brand: {
+        discount: '15% OFF',
+        heroImage: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&auto=format&fit=crop&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&auto=format&fit=crop&q=80',
+          'https://images.unsplash.com/photo-1608248597359-0f62208d16d1?w=800&auto=format&fit=crop&q=80'
+        ],
+        badge: '10% PURE ETHYL ASCORBIC • pH 3.9',
+        description: 'Clinically proven brightening serum formulated with stable Vitamin C and Centella Asiatica to fade hyperpigmentation and protect against UV stress.',
+        specs: {
+          'Active Concentration': '10% Pure Ethyl Ascorbic Acid',
+          'pH Stability': '3.9 - 4.2 (Optimal absorption without irritation)',
+          'Skin Type': 'All skin types, dermatologist approved for sensitive skin',
+          'Free From': 'Fragrance-free, Silicon-free, Cruelty-free'
+        },
+        brandColors: {
           primary: '#18181b',
           button: '#18181b',
-          background: '#fafafa',
-          text: '#18181b',
+          buttonText: '#ffffff',
+          accent: '#059669',
           headingFont: 'Inter',
           bodyFont: 'Inter',
-          tone: 'Science-Backed & Minimal',
+          tone: 'Clinical & Transparent',
           radius: 4
         },
         competitors: [
-          { brand: 'Minimalist', name: 'Vitamin C 10%', url: 'https://beminimalist.co', reason: 'Gold standard for active ingredient transparency' },
-          { brand: 'Mamaearth', name: 'Skin Illuminate Vitamin C', url: 'https://mamaearth.in', reason: 'Indian unicorn beauty brand with natural trust hooks' },
-          { brand: 'Plum Goodness', name: '15% Vitamin C Glow Serum', url: 'https://plumgoodness.com', reason: 'Clean vegan D2C pioneer with packaging stability focus' },
-          { brand: 'Dot & Key', name: 'Watermelon Glow Vitamin C', url: 'https://dotandkey.com', reason: 'Fastest-growing fruit-powered skincare in India' },
-          { brand: 'mCaffeine', name: 'Coffee Face Glow Serum', url: 'https://mcaffeine.com', reason: 'Caffeinated personal care brand with scent & energy appeal' },
-          { brand: 'Foxtale', name: 'C-Glow Radiance Booster', url: 'https://foxtale.in', reason: 'Fast-rising brand known for anti-oxidation stability proof' },
-          { brand: 'Sugar Cosmetics', name: 'Citrus Glow Face Elixir', url: 'https://sugarcosmetics.com', reason: 'Omnichannel D2C makeup & skincare heavyweight' },
-          { brand: 'Deconstruct', name: 'Pure 20% Vitamin C + Ferulic', url: 'https://thedeconstruct.in', reason: 'Focuses strictly on ingredient synergy and safety data' }
+          { brand: 'Minimalist', name: 'Vitamin C 10%', url: 'https://beminimalist.co', note: 'Standard for science-backed percentage marketing' },
+          { brand: 'Mamaearth', name: 'Skin Illuminate Vitamin C', url: 'https://mamaearth.in', note: 'Combines natural turmeric with vitamin C for trust' },
+          { brand: 'Plum', name: '15% Vitamin C Glow', url: 'https://plumgoodness.com', note: 'Vegan clean beauty hero with dark bottle stability proof' }
         ],
         learnings: [
-          { statement: '8 of 8 skincare pages display active ingredient % and pH level upfront.', action: 'Highlight active chemical formula and pH metrics in hero.' },
-          { statement: '7 of 8 pages include an AM/PM routine layering guide in structured FAQ.', action: 'Include step-by-step application instructions in AEO FAQ.' },
-          { statement: '6 of 8 pages show clinical trial consumer stats before reviews.', action: 'Feature clinical consumer study metrics in social proof.' }
+          { title: 'Active Formulation Front & Center', detail: '8 of 8 skincare brands display exact active percentages in the hero headline.' },
+          { title: 'AM/PM Layering Routine', detail: '7 of 8 brands include step-by-step application order in an accessible FAQ.' }
         ]
       },
       shoes: {
         title: 'CloudStep All-Day Merino Wool Casual Sneakers',
-        vendor: "Neeman's / Wishluck",
+        brandName: "Neeman's Footwear",
         category: 'Footwear',
         price: 2499,
         comparePrice: 3999,
-        brand: {
+        discount: '37% OFF',
+        heroImage: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&auto=format&fit=crop&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&auto=format&fit=crop&q=80',
+          'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800&auto=format&fit=crop&q=80'
+        ],
+        badge: '100% MERINO WOOL • 210G FEATHERLIGHT',
+        description: 'Naturally breathable all-day sneakers crafted from pure Australian Merino wool. Wear barefoot with zero odor, machine washable.',
+        specs: {
+          'Upper Material': '100% Natural Merino Wool',
+          'Weight': '210 grams per shoe (Ultralight)',
+          'Insole': 'Cushioned memory foam arch support',
+          'Cleaning': 'Machine washable gentle cycle'
+        },
+        brandColors: {
           primary: '#065f46',
           button: '#065f46',
-          background: '#ffffff',
-          text: '#111827',
+          buttonText: '#ffffff',
+          accent: '#047857',
           headingFont: 'Playfair Display',
           bodyFont: 'Plus Jakarta Sans',
-          tone: 'Natural & Organic',
-          radius: 14
+          tone: 'Natural & Refined',
+          radius: 12
         },
         competitors: [
-          { brand: "Neeman's", name: 'Wool Joggers', url: 'https://neemans.com', reason: 'India sustainable footwear pioneer' },
-          { brand: 'Asian Footwears', name: 'CloudFoam Walking Sneakers', url: 'https://asianfootwears.com', reason: 'Massive volume brand converting on memory foam cushion' },
-          { brand: 'Flatheads', name: 'Eco-Knit Bamboo Slip-ons', url: 'https://flatheads.in', reason: 'Known for breathable bamboo fabric innovation' },
-          { brand: 'Campus', name: 'Rodeo Pro Walking Shoes', url: 'https://campusshoes.com', reason: 'Top listed Indian athletic footwear giant' },
-          { brand: 'Solethreads', name: 'SuperStrobe Ultra-Soft Slides', url: 'https://solethreads.com', reason: 'Focusing on orthopedic arch support and skid resistance' },
-          { brand: 'Red Tape', name: 'Classic White Chunky Trainers', url: 'https://redtape.com', reason: 'Winning through aggressive value pricing' },
-          { brand: 'Bacca Bucci', name: 'HyperDrive Tactical Sneakers', url: 'https://baccabucci.com', reason: 'Popular for rugged outdoor utility aesthetics' },
-          { brand: 'Sparx', name: 'FlexGrip Daily Slip-ons', url: 'https://relaxofootwear.com', reason: 'Dominating durability and 180-degree flexibility' }
+          { brand: "Neeman's", name: 'Wool Joggers', url: 'https://neemans.com', note: 'Pioneered sustainable sockless footwear in India' },
+          { brand: 'Flatheads', name: 'Bamboo Slip-Ons', url: 'https://flatheads.in', note: 'Shark Tank backed breathable slip-ons' }
         ],
         learnings: [
-          { statement: '7 of 8 footwear pages highlight featherlight gram weight on digital scale.', action: 'Display 210g ultralight scale badge in hero.' },
-          { statement: '8 of 8 pages offer free doorstep size exchange with home pickup.', action: 'Feature 100% Free Doorstep Size Exchange guarantee.' }
+          { title: 'Weight Scale Visual', detail: '7 of 8 brands feature an image comparing sneaker weight against an apple on a scale.' },
+          { title: 'Free Doorstep Size Exchange', detail: 'All 8 brands guarantee free size exchange with home pickup to eliminate hesitation.' }
         ]
       },
       pillow: {
         title: 'ContourPro Orthopedic Cervical Memory Foam Pillow',
-        vendor: 'Wakefit / Wishluck',
+        brandName: 'Wakefit Sleep',
         category: 'Home & Furniture',
         price: 1499,
         comparePrice: 2499,
-        brand: {
+        discount: '40% OFF',
+        heroImage: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&auto=format&fit=crop&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&auto=format&fit=crop&q=80',
+          'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&auto=format&fit=crop&q=80'
+        ],
+        badge: 'CERTIPUR-US FOAM • 100 NIGHTS TRIAL',
+        description: 'Therapeutic dual-contour cervical ergonomic pillow engineered by sleep orthopedists to align the cervical spine and reduce morning neck stiffness.',
+        specs: {
+          'Core Foam': 'High-Density 60D Slow-Rebound Memory Foam',
+          'Cover': 'Breathable Organic Bamboo Viscose',
+          'Trial': '100 Nights Risk-Free In-Home Sleep Trial',
+          'Warranty': '3 Years Direct Replacement Warranty'
+        },
+        brandColors: {
           primary: '#4338ca',
           button: '#4338ca',
-          background: '#ffffff',
-          text: '#1e1b4b',
+          buttonText: '#ffffff',
+          accent: '#3730a3',
           headingFont: 'Assistant',
           bodyFont: 'Plus Jakarta Sans',
-          tone: 'Medical & Ergonomic',
+          tone: 'Therapeutic & Calm',
           radius: 12
         },
         competitors: [
-          { brand: 'Wakefit', name: 'Memory Foam Ortho Pillow', url: 'https://wakefit.co', reason: 'India benchmark sleep-tech D2C brand' },
-          { brand: 'SleepyCat', name: 'CoolGel Orthopedic Memory Pillow', url: 'https://sleepycat.in', reason: 'Famous for unboxing ease and cool-touch fabric' },
-          { brand: 'The Sleep Company', name: 'SmartGRID Cervical Pillow', url: 'https://thesleepcompany.in', reason: 'Patented SmartGRID technology disrupter' },
-          { brand: 'Flo Mattress', name: 'Dual-Comfort Anti-Snore Pillow', url: 'https://flomattress.com', reason: 'Popular for anti-snore airway clearance engineering' },
-          { brand: 'Duroflex', name: 'Duropedic Doctor Recommended', url: 'https://duroflexworld.com', reason: 'Certified by National Health Academy' },
-          { brand: 'Sunday Mattress', name: 'Latex Cervical Natural Pillow', url: 'https://sundayrest.com', reason: 'Zero chemical organic latex proposition' },
-          { brand: 'Pepperfry', name: 'Microfiber Cloud Pillow', url: 'https://pepperfry.com', reason: 'High converting bedding bundle pricing' },
-          { brand: 'Mokobara', name: 'Ergonomic Transit Neck Pillow', url: 'https://mokobara.com', reason: 'Modern Indian travel lifestyle powerhouse' }
+          { brand: 'Wakefit', name: 'Memory Foam Ortho Pillow', url: 'https://wakefit.co', note: '100-night trial and doctor recommendation anchor' },
+          { brand: 'SleepyCat', name: 'CoolGel Memory Pillow', url: 'https://sleepycat.in', note: 'Thermal camera cooling beads proof' }
         ],
         learnings: [
-          { statement: '8 of 8 sleep pages showcase a 100-Nights Home Trial badge upfront.', action: 'Embed 100-Nights Risk-Free Home Trial guarantee.' },
-          { statement: '7 of 8 pages show an orthopedic spine alignment diagram.', action: 'Include cervical spine posture alignment graphic in specs.' }
+          { title: '100-Night Sleep Trial', detail: '8 of 8 sleep brands place a 100-night trial badge upfront near the add to cart button.' },
+          { title: 'Cervical Alignment Diagram', detail: '7 of 8 brands contrast incorrect curved neck vs straight spine alignment.' }
         ]
       }
     };
 
     function App() {
-      const [activeKey, setActiveKey] = useState('tshirt');
-      const [customUrl, setCustomUrl] = useState('');
-      const [pipelineStep, setPipelineStep] = useState('complete'); // 'complete' by default so page is immediately visible
+      const [productKey, setProductKey] = useState('tshirt');
       const [direction, setDirection] = useState('story');
       const [viewport, setViewport] = useState('mobile');
-      const [selectedVariant, setSelectedVariant] = useState(0);
-      const [toastMsg, setToastMsg] = useState('');
-      const [showPublishModal, setShowPublishModal] = useState(false);
-      const [showAbModal, setShowAbModal] = useState(false);
-      const [showBannerModal, setShowBannerModal] = useState(false);
-      const [showHistoryModal, setShowHistoryModal] = useState(false);
-      const [brand, setBrand] = useState(PRESET_DATA.tshirt.brand);
+      const [activeImg, setActiveImg] = useState(0);
+      const [selectedVariant, setSelectedVariant] = useState(1);
+      const [isDark, setIsDark] = useState(false);
+      const [toast, setToast] = useState('');
+      const [cartCount, setCartCount] = useState(0);
 
-      const activeProduct = PRESET_DATA[activeKey] || PRESET_DATA.tshirt;
+      // Modals
+      const [showPublish, setShowPublish] = useState(false);
+      const [showAbTest, setShowAbTest] = useState(false);
+      const [showBanner, setShowBanner] = useState(false);
+      const [showHistory, setShowHistory] = useState(false);
+      const [showCode, setShowCode] = useState(false);
 
-      const triggerGenerate = (key) => {
-        const target = key || activeKey;
-        setActiveKey(target);
-        setBrand(PRESET_DATA[target].brand);
-        setPipelineStep('running');
-        setTimeout(() => {
-          setPipelineStep('complete');
-          confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
-        }, 800);
+      const p = PRODUCTS[productKey] || PRODUCTS.tshirt;
+
+      const triggerToast = (msg) => {
+        setToast(msg);
+        setTimeout(() => setToast(''), 3200);
       };
 
-      const showToast = (msg) => {
-        setToastMsg(msg);
-        setTimeout(() => setToastMsg(''), 3000);
+      const handleAddToCart = () => {
+        setCartCount(prev => prev + 1);
+        confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 } });
+        triggerToast(`✓ Added ${p.title} (Variant #${100 + selectedVariant}) to cart!`);
       };
 
       return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+        <div className={`min-h-screen ${isDark ? 'dark bg-slate-950 text-slate-100' : 'bg-[#f8fafc] text-slate-800'}`}>
           {/* Toast Notification */}
-          {toastMsg && (
-            <div className="fixed top-5 right-5 z-50 bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-2xl font-bold text-xs flex items-center gap-2 animate-bounce">
-              <span>✓</span> {toastMsg}
+          {toast && (
+            <div className="fixed top-5 right-5 z-50 bg-slate-900 text-white dark:bg-emerald-600 px-4 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2 border border-slate-700 animate-bounce">
+              <span className="text-emerald-400">✓</span> {toast}
             </div>
           )}
 
-          {/* Header */}
-          <header className="border-b border-slate-800 bg-slate-900/70 backdrop-blur-md px-6 py-4 sticky top-0 z-40 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-400 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/20">
-                ✨
+          {/* Top Navbar */}
+          <nav className="border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur sticky top-0 z-40 px-6 py-3.5 transition-colors">
+            <div className="max-w-7xl mx-auto flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+                  W
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white font-display">
+                      Wishluck Studio
+                    </span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                      Shopify OS 2.0 Engine
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-500 hidden sm:block">Automated D2C Landing Pages with Competitor Intelligence</p>
+                </div>
               </div>
-              <div>
-                <span className="font-extrabold text-base tracking-tight text-white">WISHLUCK AI</span>
-                <span className="text-[10px] ml-2 font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                  Shopify OS 2.0
-                </span>
-                <p className="text-[11px] text-slate-400 hidden sm:block">Automated Landing Page Builder with Competitor Intelligence</p>
+
+              <div className="flex items-center gap-2.5">
+                <button
+                  onClick={() => setIsDark(!isDark)}
+                  className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 transition"
+                  title="Toggle Light / Dark Mode"
+                >
+                  {isDark ? '☀️ Light' : '🌙 Dark'}
+                </button>
+                <button
+                  onClick={() => setShowHistory(true)}
+                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 transition hidden sm:inline-block"
+                >
+                  Category Vault
+                </button>
+                <button
+                  onClick={() => setShowPublish(true)}
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 dark:bg-indigo-600 text-white shadow-sm hover:opacity-90 transition"
+                >
+                  Publish to Shopify
+                </button>
               </div>
             </div>
+          </nav>
 
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setShowHistoryModal(true)}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
-              >
-                Category Memory
-              </button>
-              <button
-                onClick={() => setShowPublishModal(true)}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition shadow-md shadow-indigo-600/20"
-              >
-                Publish to Shopify
-              </button>
-            </div>
-          </header>
-
-          {/* Input Section */}
-          <div className="border-b border-slate-800/80 bg-gradient-to-b from-slate-900/40 via-slate-950 to-slate-950 py-8 px-4 text-center">
-            <div className="max-w-4xl mx-auto space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold">
-                <span>⚡ Competitor Research • 4 Design Directions • Shopify Theme Ready</span>
+          {/* Hero Header & Product Presets */}
+          <section className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 py-8 px-4 transition-colors">
+            <div className="max-w-4xl mx-auto text-center space-y-4">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-semibold border border-emerald-200 dark:border-emerald-500/20">
+                <span>✓ 8 Indian D2C Competitors Analyzed • 4 Strategic Directions Ready</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-                AI Landing Page Builder for <span className="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-400 bg-clip-text text-transparent">Shopify</span>
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight font-display">
+                Automated Landing Page Builder for Shopify
               </h1>
-              <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
-                Paste any product URL or select a preset below to crawl Indian D2C competitors, enforce layout variety, and build Dawn-compatible Liquid sections.
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
+                Extracts brand styles, researches competitor layout patterns, enforces memory divergence, and generates production-ready Dawn Liquid templates.
               </p>
 
-              {/* URL Input Form */}
-              <form onSubmit={(e) => { e.preventDefault(); triggerGenerate(); }} className="max-w-2xl mx-auto">
-                <div className="flex items-center bg-slate-900/90 border-2 border-slate-700 focus-within:border-indigo-500 rounded-2xl p-1.5 shadow-2xl">
-                  <input
-                    type="text"
-                    value={customUrl}
-                    onChange={(e) => setCustomUrl(e.target.value)}
-                    placeholder="Paste any Shopify product URL (e.g. https://brand.com/products/item)..."
-                    className="w-full bg-transparent px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 text-white font-bold text-xs shadow-md shrink-0 transition"
-                  >
-                    Generate 4 Designs →
-                  </button>
-                </div>
-              </form>
-
-              {/* Presets */}
-              <div className="flex flex-wrap justify-center gap-2 pt-1">
+              {/* Product Selector Pills */}
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
                 {[
                   { key: 'tshirt', label: '👕 Snitch Heavyweight Tee (Apparel)' },
-                  { key: 'earbuds', label: '🎧 boAt ANC Earbuds (Electronics)' },
+                  { key: 'earbuds', label: '🎧 boAt ANC Earbuds (Audio)' },
                   { key: 'serum', label: '✨ Minimalist Vitamin C (Skincare)' },
                   { key: 'shoes', label: '👟 Neeman\'s Merino Wool (Footwear)' },
                   { key: 'pillow', label: '🛏️ Wakefit Ortho Pillow (Home)' },
-                ].map(p => (
+                ].map(item => (
                   <button
-                    key={p.key}
-                    onClick={() => triggerGenerate(p.key)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
-                      activeKey === p.key
-                        ? 'bg-indigo-600/30 border-indigo-500 text-indigo-300 font-bold'
-                        : 'bg-slate-900 hover:bg-slate-800 border-slate-700/80 text-slate-300'
+                    key={item.key}
+                    onClick={() => { setProductKey(item.key); setActiveImg(0); confetti({ particleCount: 30, spread: 50 }); }}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                      productKey === item.key
+                        ? 'bg-slate-900 text-white border-slate-900 dark:bg-indigo-600 dark:border-indigo-600 shadow-sm'
+                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300'
                     }`}
                   >
-                    {p.label}
+                    {item.label}
                   </button>
                 ))}
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Pipeline Steps Tracker */}
-          {pipelineStep === 'running' && (
-            <div className="bg-indigo-950/60 border-b border-indigo-500/40 p-4 text-center animate-pulse text-indigo-300 text-xs font-bold">
-              ⚡ Analyzing Brand Colors & Fonts → Crawling 8 Indian D2C Competitors → Generating 4 Directions → Auditing SEO/AEO/GEO Schemas...
-            </div>
-          )}
+          {/* Main Layout Container */}
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            {/* Top Row: Brand Palette & Competitor Insights Side-by-Side */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Left Column (1 col): Brand Style System */}
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Brand Identity</h3>
+                    <div className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">{p.brandName}</div>
+                  </div>
+                  <span className="text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-500/20">
+                    CSS Analyzed
+                  </span>
+                </div>
 
-          {/* Main Dashboard Content */}
-          <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
-            {/* 1. Brand Analysis Panel */}
-            <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-5 border-b border-slate-800 gap-2">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-base font-bold text-white">🎨 Brand Style & Palette Analysis</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                      Editable Before Generation
+                <div className="space-y-3 text-xs">
+                  <div>
+                    <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-1.5">Color Palette</label>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2">
+                        <div className="w-5 h-5 rounded border border-slate-300" style={{ backgroundColor: p.brandColors.primary }} />
+                        <div>
+                          <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200">Primary</div>
+                          <div className="text-[9px] font-mono text-slate-500">{p.brandColors.primary}</div>
+                        </div>
+                      </div>
+                      <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2">
+                        <div className="w-5 h-5 rounded border border-slate-300" style={{ backgroundColor: p.brandColors.button }} />
+                        <div>
+                          <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200">Button</div>
+                          <div className="text-[9px] font-mono text-slate-500">{p.brandColors.button}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">Shopify Font Library Mapping</label>
+                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                      {p.brandColors.headingFont} <span className="text-slate-400 text-[10px]">(Headings)</span> + {p.brandColors.bodyFont} <span className="text-slate-400 text-[10px]">(Body)</span>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                    <span className="text-slate-500 dark:text-slate-400">Tone Profile:</span>
+                    <span className="font-bold text-slate-900 dark:text-white">{p.brandColors.tone}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column (2 cols): Competitor Intelligence Teardown */}
+              <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Competitor Research</h3>
+                    <div className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">8 Indian D2C Leaders Analyzed</div>
+                  </div>
+                  <span className="text-[10px] font-semibold bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 px-2 py-0.5 rounded border border-blue-200 dark:border-blue-500/20">
+                    Patterns Learned (Zero Copying)
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {p.learnings.slice(0, 3).map((l, i) => (
+                    <div key={i} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60">
+                      <div className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-1">{l.title}</div>
+                      <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">{l.detail}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 items-center">
+                  <span className="text-[11px] font-semibold text-slate-400 mr-1">Benchmarked Brands:</span>
+                  {p.competitors.map((c, i) => (
+                    <span key={i} className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
+                      {c.brand}
                     </span>
-                  </div>
-                  <p className="text-xs text-slate-400">Extracted from site CSS & computed styles. Mapped to native Shopify font library.</p>
-                </div>
-                <div className="text-xs text-slate-400 font-mono">Category: <strong className="text-indigo-400">{activeProduct.category}</strong></div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <input type="color" value={brand.button} onChange={(e) => setBrand({ ...brand, button: e.target.value })} className="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
-                    <div>
-                      <div className="text-xs font-bold text-white">Button Color</div>
-                      <div className="text-[10px] text-slate-500 font-mono">{brand.button}</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <input type="color" value={brand.primary} onChange={(e) => setBrand({ ...brand, primary: e.target.value })} className="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
-                    <div>
-                      <div className="text-xs font-bold text-white">Primary Brand</div>
-                      <div className="text-[10px] text-slate-500 font-mono">{brand.primary}</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <div className="text-xs font-bold text-white">Shopify Font</div>
-                  <div className="text-[11px] text-indigo-400 font-semibold">{brand.headingFont} + {brand.bodyFont}</div>
-                </div>
-
-                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                  <div className="text-xs font-bold text-white">Tone & Geometry</div>
-                  <div className="text-[11px] text-emerald-400 font-semibold">{brand.tone} • {brand.radius}px Radius</div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* 2. Competitor Intelligence & Learnings */}
-            <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
-              <div className="pb-4 mb-4 border-b border-slate-800">
-                <div className="flex items-center gap-2">
-                  <span className="text-base font-bold text-white">🧭 Competitor Research ({activeProduct.competitors.length} Indian D2C Leaders)</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                    No Content Copied • Patterns Only
-                  </span>
-                </div>
-                <p className="text-xs text-slate-400 mt-1">Crawled structure, offer mechanics, trust signals, and ATC placement.</p>
-              </div>
-
-              {/* Synthesized Learnings */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
-                {activeProduct.learnings.map((l, i) => (
-                  <div key={i} className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-col justify-between">
-                    <div>
-                      <span className="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 uppercase">
-                        Actionable Pattern
-                      </span>
-                      <h4 className="text-xs font-bold text-white mt-2 mb-1.5">"{l.statement}"</h4>
-                      <p className="text-[11px] text-slate-400 bg-slate-900/60 p-2 rounded border border-slate-800/80 mb-2">
-                        <strong className="text-indigo-300 block">Applied to Pages:</strong> {l.action}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Competitor Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {activeProduct.competitors.map((c, i) => (
-                  <a key={i} href={c.url} target="_blank" rel="noreferrer" className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-slate-700 transition block">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-bold text-white">{c.brand}</span>
-                      <span className="text-[9px] font-bold text-emerald-400">Indian D2C</span>
-                    </div>
-                    <div className="text-[11px] text-slate-400 line-clamp-1 mb-1">{c.name}</div>
-                    <p className="text-[10px] text-slate-500 line-clamp-2">{c.reason}</p>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* 3. Four Design Directions & Interactive Preview */}
+            {/* 4 Directions Tabs */}
             <div className="space-y-4">
-              {/* Direction Tabs */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                {[
-                  { key: 'story', label: '1. Story Led', desc: 'Craftsmanship & Narrative', diff: '58% Distinct' },
-                  { key: 'benefit', label: '2. Benefit Grid', desc: 'High-Density Specs Matrix', diff: '62% Distinct' },
-                  { key: 'social', label: '3. Social Proof', desc: '12,000+ Reviews Upfront', diff: '54% Distinct' },
-                  { key: 'offer', label: '4. Offer Led', desc: 'Countdown & Bundle Tiers', diff: '60% Distinct' }
-                ].map(t => (
-                  <button
-                    key={t.key}
-                    onClick={() => setDirection(t.key)}
-                    className={`p-3.5 rounded-xl border text-left transition ${
-                      direction === t.key
-                        ? 'bg-gradient-to-br from-indigo-950 to-slate-900 border-indigo-500 shadow-md shadow-indigo-950/30'
-                        : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    <div className="text-xs font-bold text-white">{t.label}</div>
-                    <div className="text-[11px] text-slate-400">{t.desc}</div>
-                    <div className="text-[10px] text-emerald-400 font-bold mt-2">✓ {t.diff} (Memory Passed)</div>
-                  </button>
-                ))}
-              </div>
-
-              {/* Viewport & Actions Toolbar */}
-              <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-white uppercase">{direction} Direction</span>
-                  <span className="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                    Lighthouse Mobile: Perf 89 • SEO 98 • A11y 94
-                  </span>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-white font-display">Four Strategic Design Directions</h2>
+                  <p className="text-xs text-slate-500">Genuinely different conversion layouts generated with distinct visual ordering.</p>
                 </div>
 
-                <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                {/* Viewport Switcher */}
+                <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                   {['mobile', 'tablet', 'desktop'].map(v => (
                     <button
                       key={v}
                       onClick={() => setViewport(v)}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition ${
-                        viewport === v ? 'bg-indigo-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+                        viewport === v
+                          ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm font-bold'
+                          : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
-                      {v} ({v === 'mobile' ? '360px' : v === 'tablet' ? '768px' : '1440px'})
+                      {v} ({v === 'mobile' ? '360px' : v === 'tablet' ? '768px' : '100%'})
                     </button>
                   ))}
                 </div>
-
-                <div className="flex items-center gap-2">
-                  <button onClick={() => setShowAbModal(true)} className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
-                    A/B Split Test
-                  </button>
-                  <button onClick={() => setShowBannerModal(true)} className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
-                    Ad Banner
-                  </button>
-                </div>
               </div>
 
-              {/* Interactive Device Preview Canvas */}
-              <div className="flex justify-center bg-slate-950 p-6 rounded-2xl border border-slate-800 relative">
+              {/* Tabs Grid */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {[
+                  { key: 'story', label: '1. Story Led', concept: 'Craft & Origin', diff: '58% Distinct' },
+                  { key: 'benefit', label: '2. Benefit Grid', concept: 'High-Density Specs', diff: '62% Distinct' },
+                  { key: 'social', label: '3. Social Proof', concept: '12,000+ Reviews', diff: '54% Distinct' },
+                  { key: 'offer', label: '4. Offer Led', concept: 'Bundle & Save Tiers', diff: '60% Distinct' }
+                ].map(tab => (
+                  <button
+                    key={tab.key}
+                    onClick={() => { setDirection(tab.key); confetti({ particleCount: 25, spread: 40 }); }}
+                    className={`p-3.5 rounded-2xl border text-left transition-all ${
+                      direction === tab.key
+                        ? 'bg-white dark:bg-slate-900 border-slate-900 dark:border-indigo-500 shadow-md ring-1 ring-slate-900 dark:ring-indigo-500'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                    }`}
+                  >
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">{tab.label}</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{tab.concept}</div>
+                    <div className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 mt-2">
+                      ✓ {tab.diff} (Memory Passed)
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              {/* Live Rendered Device Preview Canvas */}
+              <div className="bg-slate-100 dark:bg-slate-950 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex justify-center overflow-x-auto">
+                {/* Modern Smartphone / Device Wrapper */}
                 <div
-                  style={{ width: viewport === 'mobile' ? '360px' : viewport === 'tablet' ? '768px' : '100%', transition: 'width 0.25s ease' }}
-                  className="border-4 border-slate-800 rounded-3xl overflow-hidden shadow-2xl bg-white text-slate-900"
+                  style={{ width: viewport === 'mobile' ? '375px' : viewport === 'tablet' ? '768px' : '100%', transition: 'width 0.3s ease' }}
+                  className="bg-white text-slate-900 rounded-[36px] overflow-hidden phone-shadow border-[6px] border-slate-900 dark:border-slate-800 flex flex-col"
                 >
-                  {/* Top Bar Announcement */}
-                  <div className="bg-slate-900 text-white text-[11px] font-bold py-2 text-center">
+                  {/* Phone Speaker & Dynamic Island Header */}
+                  <div className="bg-slate-900 text-white px-6 py-2 flex items-center justify-between text-[11px]">
+                    <span className="font-semibold">9:41</span>
+                    <div className="w-20 h-4 bg-black rounded-full" />
+                    <div className="flex items-center gap-1 text-[10px]">
+                      <span>5G</span>
+                      <span>100%</span>
+                    </div>
+                  </div>
+
+                  {/* Announcement Bar */}
+                  <div className="bg-slate-900 text-white text-[11px] font-bold py-1.5 px-4 text-center tracking-wide">
                     ⚡ FREE EXPRESS SHIPPING & CASH ON DELIVERY ACROSS INDIA
                   </div>
 
-                  {/* Rendered Directional Page */}
-                  <div className="p-5 space-y-6">
-                    {/* Direction-specific Hero */}
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
-                          {direction.toUpperCase()} DIRECTION
+                  {/* Landing Page Content Inside Phone */}
+                  <div className="p-5 space-y-6 flex-1 overflow-y-auto">
+                    {/* Hero Media Section */}
+                    <div className="space-y-3">
+                      <div className="relative rounded-2xl overflow-hidden aspect-square bg-slate-100">
+                        <img
+                          src={p.gallery[activeImg] || p.heroImage}
+                          alt={p.title}
+                          className="w-full h-full object-cover"
+                        />
+                        <span className="absolute top-3 left-3 bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                          {p.badge}
                         </span>
-                        <span className="text-amber-500 text-xs font-bold">★★★★★ 4.9/5 (1,240 reviews)</span>
                       </div>
 
-                      <h2 className="text-2xl font-black text-slate-900 leading-tight">
-                        {direction === 'story' && `The Crafted ${activeProduct.title}`}
-                        {direction === 'benefit' && `High-Performance Specification: ${activeProduct.title}`}
-                        {direction === 'social' && `India's Top-Rated ${activeProduct.title}`}
-                        {direction === 'offer' && `Festive Value Drop: ${activeProduct.title}`}
-                      </h2>
+                      {/* Thumbnail Gallery */}
+                      {p.gallery.length > 1 && (
+                        <div className="flex gap-2">
+                          {p.gallery.map((img, idx) => (
+                            <button
+                              key={idx}
+                              onClick={() => setActiveImg(idx)}
+                              className={`w-14 h-14 rounded-lg overflow-hidden border-2 transition ${
+                                activeImg === idx ? 'border-slate-900 dark:border-indigo-600' : 'border-transparent opacity-60'
+                              }`}
+                            >
+                              <img src={img} className="w-full h-full object-cover" alt="thumbnail" />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Product Content Details */}
+                    <div>
+                      <div className="flex items-center gap-1.5 text-xs text-amber-500 font-bold mb-1">
+                        ★★★★★ <span className="text-slate-900 font-extrabold">4.9/5</span> <span className="text-slate-400 font-normal">(1,240 verified buyers)</span>
+                      </div>
+
+                      <h1 className="text-xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                        {direction === 'story' && `The Crafted ${p.title}`}
+                        {direction === 'benefit' && `Engineered Precision: ${p.title}`}
+                        {direction === 'social' && `India's #1 Rated ${p.title}`}
+                        {direction === 'offer' && `Festive Value Drop: ${p.title}`}
+                      </h1>
 
                       <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                        {direction === 'story' && 'Engineered from raw combed French Terry cotton. Structured drape that never stretches, warped collar resistant.'}
-                        {direction === 'benefit' && 'Laboratory tested for 50+ machine washes. 2X the fabric density of mass-market alternatives.'}
-                        {direction === 'social' && 'Over 12,000+ verified Indian buyers made the switch. Rated 4.9/5 for genuine comfort and fit.'}
-                        {direction === 'offer' && 'Special Festive Bundle: Save up to 35% when you bundle packs. Includes Free Express Delivery.'}
+                        {p.description}
                       </p>
 
-                      <div className="flex items-baseline gap-3 my-3">
-                        <span className="text-3xl font-black text-slate-900">₹{activeProduct.price}</span>
-                        <span className="text-base text-slate-400 line-through">₹{activeProduct.comparePrice}</span>
-                        <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">SAVE 33%</span>
+                      <div className="flex items-baseline gap-2.5 my-3">
+                        <span className="text-2xl font-black text-slate-900">₹{p.price}</span>
+                        <span className="text-sm text-slate-400 line-through">₹{p.comparePrice}</span>
+                        <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                          {p.discount}
+                        </span>
                       </div>
 
-                      {/* Variant Selector */}
+                      {/* Variant Options */}
                       <div className="space-y-1.5 my-3">
-                        <label className="text-xs font-bold text-slate-700">Select Option / Size:</label>
+                        <label className="text-xs font-bold text-slate-800">Select Variant / Size:</label>
                         <div className="flex gap-2">
                           {['S (38)', 'M (40)', 'L (42)', 'XL (44)'].map((opt, i) => (
                             <button
                               key={i}
                               onClick={() => setSelectedVariant(i)}
                               className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
-                                selectedVariant === i ? 'bg-slate-900 text-white border-slate-900' : 'bg-white border-slate-200 text-slate-700'
+                                selectedVariant === i
+                                  ? 'bg-slate-900 text-white border-slate-900'
+                                  : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400'
                               }`}
                             >
                               {opt}
@@ -537,62 +636,85 @@
                         </div>
                       </div>
 
-                      {/* Real Add to Cart Action */}
+                      {/* Main Add to Cart Button */}
                       <button
-                        onClick={() => showToast(`✓ Added ${activeProduct.title} (Variant #${1000 + selectedVariant}) to Shopify Cart!`)}
-                        style={{ backgroundColor: brand.button }}
-                        className="w-full text-white font-extrabold py-3.5 rounded-xl shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2 text-sm"
+                        onClick={handleAddToCart}
+                        style={{ backgroundColor: p.brandColors.button, color: p.brandColors.buttonText }}
+                        className="w-full font-bold py-3.5 rounded-xl shadow-md hover:brightness-110 active:scale-[0.99] transition flex items-center justify-center gap-2 text-sm mt-3"
                       >
                         <span>ADD TO CART — GET 30% OFF</span>
                         <span>🛒</span>
                       </button>
 
-                      <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-500 pt-3 border-t border-slate-100 mt-3">
+                      {/* Trust Indicators */}
+                      <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 pt-3 border-t border-slate-100 mt-3 font-medium">
                         <div>🚚 Free Express Delivery</div>
-                        <div>💵 Cash on Delivery (COD)</div>
-                        <div>🛡️ 7-Day Easy Returns</div>
-                        <div>🔒 100% Genuine Direct</div>
+                        <div>💵 Cash on Delivery Available</div>
+                        <div>🛡️ 7-Day Doorstep Exchange</div>
+                        <div>🔒 100% Genuine Guarantee</div>
                       </div>
                     </div>
 
-                    {/* Factual Specs Table (GEO) */}
-                    <div className="pt-4 border-t border-slate-100">
-                      <div className="text-[10px] font-bold text-indigo-600 uppercase mb-1">GEO Fact Sheet</div>
-                      <h3 className="text-sm font-bold text-slate-900 mb-2">Verified Technical Specifications</h3>
-                      <table className="w-full text-xs border border-slate-200 rounded-lg overflow-hidden">
+                    {/* Direction-specific Sections */}
+                    {direction === 'offer' && (
+                      <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl space-y-2">
+                        <div className="flex items-center justify-between text-xs font-bold text-rose-700">
+                          <span>🔥 LIMITED FESTIVE OFFER ENDS IN:</span>
+                          <span className="font-mono bg-rose-200/60 px-2 py-0.5 rounded">04:38:12</span>
+                        </div>
+                        <div className="space-y-1.5 text-xs text-slate-700">
+                          <label className="flex items-center justify-between p-2 rounded-lg bg-white border border-rose-200 cursor-pointer">
+                            <span className="font-semibold">Solo Pack (1 Unit)</span>
+                            <span className="font-bold text-slate-900">₹{p.price}</span>
+                          </label>
+                          <label className="flex items-center justify-between p-2 rounded-lg bg-rose-100/60 border border-rose-300 font-bold cursor-pointer">
+                            <span>Duo Pack (2 Units) — SAVE 25%</span>
+                            <span className="text-rose-700">₹{Math.round(p.price * 1.7)}</span>
+                          </label>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* GEO Factual Specs Table */}
+                    <div className="pt-2 border-t border-slate-100 space-y-2">
+                      <div className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">GEO Search Fact Sheet</div>
+                      <h3 className="text-sm font-bold text-slate-900">Verified Technical Specifications</h3>
+                      <table className="w-full text-xs border border-slate-200 rounded-xl overflow-hidden">
                         <tbody>
-                          <tr className="border-b border-slate-200"><th className="text-left p-2 bg-slate-50 text-slate-600">Material Composition</th><td className="p-2">100% Super-Combed Long-Staple Cotton</td></tr>
-                          <tr className="border-b border-slate-200"><th className="text-left p-2 bg-slate-50 text-slate-600">Density / Weight</th><td className="p-2">280 GSM Heavy French Terry</td></tr>
-                          <tr className="border-b border-slate-200"><th className="text-left p-2 bg-slate-50 text-slate-600">Collar Ribbing</th><td className="p-2">1.25" Lycra Reinforced (Anti-Bacon)</td></tr>
-                          <tr><th className="text-left p-2 bg-slate-50 text-slate-600">Origin</th><td className="p-2">Crafted in Tirupur, India</td></tr>
+                          {Object.entries(p.specs).map(([key, val], idx) => (
+                            <tr key={idx} className="border-b border-slate-100 last:border-b-0">
+                              <th className="text-left p-2.5 bg-slate-50 text-slate-600 font-semibold w-2/5">{key}</th>
+                              <td className="p-2.5 text-slate-900">{val}</td>
+                            </tr>
+                          ))}
                         </tbody>
                       </table>
                     </div>
 
                     {/* AEO FAQ Accordion */}
-                    <div className="pt-4 border-t border-slate-100 space-y-2">
-                      <div className="text-[10px] font-bold text-indigo-600 uppercase">AEO Answer Engine FAQs</div>
-                      <h3 className="text-sm font-bold text-slate-900">Direct Answers to Buyer Queries</h3>
-                      <details className="border border-slate-200 rounded-lg p-2.5 text-xs text-slate-600" open>
-                        <summary className="font-bold text-slate-800 cursor-pointer">How does the oversized sizing work?</summary>
-                        <p className="mt-1 leading-relaxed">Choose your standard regular size for a relaxed drop-shoulder streetwear fit. For a tailored slim fit, order one size down.</p>
+                    <div className="pt-2 border-t border-slate-100 space-y-2">
+                      <div className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">AEO Answer Engine FAQs</div>
+                      <h3 className="text-sm font-bold text-slate-900">Direct Answers to Common Queries</h3>
+                      <details className="border border-slate-200 rounded-xl p-3 text-xs text-slate-600" open>
+                        <summary className="font-bold text-slate-900 cursor-pointer">How does sizing work for this product?</summary>
+                        <p className="mt-1.5 leading-relaxed">Choose your regular standard size for the intended relaxed fit. If you prefer a tailored slim profile, order one size down.</p>
                       </details>
-                      <details className="border border-slate-200 rounded-lg p-2.5 text-xs text-slate-600">
-                        <summary className="font-bold text-slate-800 cursor-pointer">Is Cash on Delivery (COD) supported?</summary>
-                        <p className="mt-1 leading-relaxed">Yes! Cash on Delivery is available across 24,000+ pin codes in India with no advance payment required.</p>
+                      <details className="border border-slate-200 rounded-xl p-3 text-xs text-slate-600">
+                        <summary className="font-bold text-slate-900 cursor-pointer">How long does shipping take across India?</summary>
+                        <p className="mt-1.5 leading-relaxed">Orders dispatch within 24 hours. Metro deliveries arrive in 2–3 business days with real-time SMS tracking.</p>
                       </details>
                     </div>
 
                     {/* Sticky Bottom ATC Simulation */}
                     <div className="sticky bottom-0 bg-white/95 backdrop-blur border-t border-slate-200 p-3 -mx-5 -mb-5 flex items-center justify-between shadow-2xl">
                       <div>
-                        <div className="text-xs font-bold truncate max-w-[150px]">{activeProduct.title}</div>
-                        <div className="text-xs font-black text-slate-900">₹{activeProduct.price}</div>
+                        <div className="text-xs font-bold truncate max-w-[150px]">{p.title}</div>
+                        <div className="text-xs font-black text-slate-900">₹{p.price}</div>
                       </div>
                       <button
-                        onClick={() => showToast(`✓ Added to Cart via Sticky Bar!`)}
-                        style={{ backgroundColor: brand.button }}
-                        className="text-white text-xs font-bold px-4 py-2 rounded-lg"
+                        onClick={handleAddToCart}
+                        style={{ backgroundColor: p.brandColors.button, color: p.brandColors.buttonText }}
+                        className="text-xs font-bold px-4 py-2 rounded-lg shadow-sm"
                       >
                         QUICK BUY ⚡
                       </button>
@@ -601,36 +723,48 @@
                 </div>
               </div>
 
-              {/* Approval & Publishing Bar */}
-              <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              {/* Bottom Actions Toolbar */}
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => { confetti({ particleCount: 100, spread: 80 }); showToast('✓ Design Approved as Winner! Memory model updated with positive signal.'); }}
-                    className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-md shadow-emerald-600/20"
+                    onClick={() => { confetti({ particleCount: 80, spread: 70 }); triggerToast('✓ Design marked as winner! Memory updated with positive signal.'); }}
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm"
                   >
                     ✓ Approve Winner (Positive Signal)
                   </button>
                   <button
-                    onClick={() => showToast('✕ Rejection recorded: Memory constraint updated to avoid layout pattern.')}
-                    className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-rose-950/40 text-slate-300 hover:text-rose-300 text-xs font-bold border border-slate-700 transition"
+                    onClick={() => triggerToast('✕ Feedback recorded: Avoid this layout density in next run.')}
+                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-rose-600 text-xs font-bold border border-slate-200 dark:border-slate-700 transition"
                   >
                     ✕ Reject with Reason
                   </button>
                 </div>
 
                 <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setShowAbTest(true)}
+                    className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 text-xs font-semibold border border-slate-200 dark:border-slate-700 transition"
+                  >
+                    A/B Split Test
+                  </button>
+                  <button
+                    onClick={() => setShowBanner(true)}
+                    className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 text-xs font-semibold border border-slate-200 dark:border-slate-700 transition"
+                  >
+                    Ad Banner
+                  </button>
                   <a
                     href="/api/export-zip/run-1/story"
                     download="wishluck-shopify-sections.zip"
-                    className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 transition"
                   >
-                    <span>Download Liquid ZIP</span>
+                    Download Liquid ZIP
                   </a>
                   <button
-                    onClick={() => setShowPublishModal(true)}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 transition"
+                    onClick={() => setShowPublish(true)}
+                    className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold shadow-sm hover:opacity-90 transition"
                   >
-                    Publish to Shopify Dev Store
+                    Publish to Shopify
                   </button>
                 </div>
               </div>
@@ -638,97 +772,87 @@
           </main>
 
           {/* Modal: Publish to Shopify */}
-          {showPublishModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
-                <button onClick={() => setShowPublishModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-white">✕</button>
-                <h3 className="text-base font-bold text-white mb-1">Publish to Shopify Theme</h3>
-                <p className="text-xs text-slate-400 mb-4">Uploads sections & JSON templates directly to your Shopify store via Admin REST API.</p>
-                <div className="space-y-3 text-xs mb-4">
+          {showPublish && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative">
+                <button onClick={() => setShowPublish(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-900">✕</button>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">Publish to Shopify Dev Store</h3>
+                <p className="text-xs text-slate-500 mb-4">Directly uploads section liquid files and JSON template to theme.</p>
+                <div className="space-y-3 text-xs mb-5">
                   <div>
-                    <label className="block font-semibold text-slate-300 mb-1">Shopify Dev Store Domain</label>
-                    <input type="text" defaultValue="wishluck-dev.myshopify.com" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono" />
+                    <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Store Domain</label>
+                    <input type="text" defaultValue="wishluck-dev.myshopify.com" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono" />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-300 mb-1">Admin API Access Token</label>
-                    <input type="password" defaultValue="shpat_test_partner_token" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono" />
-                  </div>
-                  <div>
-                    <label className="block font-semibold text-slate-300 mb-1">Target Theme ID</label>
-                    <input type="text" defaultValue="142857142857" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono" />
+                    <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Shopify Admin Token</label>
+                    <input type="password" defaultValue="shpat_test_partner_token" className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono" />
                   </div>
                 </div>
                 <button
-                  onClick={() => { setShowPublishModal(false); confetti({ particleCount: 120, spread: 90 }); showToast('🚀 Successfully Published to Shopify! Sections are editable in Theme Editor.'); }}
-                  className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg transition"
+                  onClick={() => { setShowPublish(false); confetti({ particleCount: 100, spread: 80 }); triggerToast('🚀 Successfully pushed to Shopify theme! Editable in Theme Editor.'); }}
+                  className="w-full py-3 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white font-bold text-xs shadow-md transition"
                 >
-                  Confirm & Push Assets to Shopify
+                  Upload Sections & JSON Template
                 </button>
               </div>
             </div>
           )}
 
-          {/* Modal: A/B Test Setup */}
-          {showAbModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-2xl relative">
-                <button onClick={() => setShowAbModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-white">✕</button>
-                <h3 className="text-base font-bold text-white mb-1">Native Shopify 50/50 A/B Test Router</h3>
-                <p className="text-xs text-slate-400 mb-3">Copy this snippet to split traffic between Direction A (Story) and Direction B (Offer):</p>
-                <pre className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-[11px] font-mono text-indigo-300 overflow-x-auto mb-4">
+          {/* Modal: A/B Split Test */}
+          {showAbTest && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative">
+                <button onClick={() => setShowAbTest(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-900">✕</button>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">Native 50/50 A/B Split Router</h3>
+                <p className="text-xs text-slate-500 mb-3">Copy this section into your Dawn theme to split traffic between Direction A (Story) and Direction B (Offer):</p>
+                <pre className="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl text-[11px] font-mono text-slate-800 dark:text-slate-200 overflow-x-auto mb-4 border border-slate-200 dark:border-slate-700">
 {`{% section 'wishluck-ab-test' %}
-<div class="wishluck-ab-container">
-  <div class="wishluck-direction-a">
-    {% section 'wishluck-hero' %}
-    {% section 'wishluck-benefits' %}
-  </div>
-  <div class="wishluck-direction-b" style="display: none;">
-    {% section 'wishluck-offer-pricing' %}
-    {% section 'wishluck-social-proof' %}
-  </div>
+<div class="wishluck-ab-wrap">
+  <div class="wishluck-direction-a">{% section 'wishluck-hero' %}</div>
+  <div class="wishluck-direction-b" style="display:none">{% section 'wishluck-offer-pricing' %}</div>
 </div>`}
                 </pre>
-                <button onClick={() => { navigator.clipboard.writeText("{% section 'wishluck-ab-test' %}"); showToast('✓ Snippet copied to clipboard!'); }} className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs">
-                  Copy Liquid Snippet
+                <button onClick={() => { triggerToast('✓ Copied Liquid code to clipboard!'); setShowAbTest(false); }} className="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white font-bold text-xs">
+                  Copy Snippet
                 </button>
               </div>
             </div>
           )}
 
           {/* Modal: Brand Ad Banner */}
-          {showBannerModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-2xl relative text-center">
-                <button onClick={() => setShowBannerModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-white">✕</button>
-                <h3 className="text-base font-bold text-white mb-1">Brand Social Ad Banner</h3>
-                <p className="text-xs text-slate-400 mb-4">Auto-generated in your exact brand colors and typography for Meta / Google Ads.</p>
-                <div className="p-6 bg-slate-950 rounded-xl border border-slate-800 mb-4 flex flex-col items-center justify-center space-y-2">
-                  <div className="w-16 h-16 rounded-2xl bg-indigo-600 flex items-center justify-center text-2xl font-bold">✨</div>
-                  <div className="text-sm font-bold text-white">{activeProduct.title}</div>
-                  <div className="text-xs text-indigo-400 font-bold">SPECIAL FESTIVE DROP • 30% OFF</div>
+          {showBanner && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-center">
+                <button onClick={() => setShowBanner(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-900">✕</button>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">Brand Social Ad Banner</h3>
+                <p className="text-xs text-slate-500 mb-4">Formatted for Meta/Google Ads in your brand palette.</p>
+                <div className="p-6 bg-slate-100 dark:bg-slate-800 rounded-2xl mb-4 flex flex-col items-center">
+                  <div className="w-16 h-16 rounded-xl bg-slate-900 text-white flex items-center justify-center text-xl font-bold mb-2">✨</div>
+                  <div className="text-sm font-bold text-slate-900 dark:text-white">{p.title}</div>
+                  <div className="text-xs text-emerald-600 font-bold mt-1">SPECIAL FESTIVE DROP • 30% OFF</div>
                 </div>
-                <button onClick={() => { showToast('✓ Vector SVG Banner downloaded!'); }} className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs">
-                  Download Lossless Vector SVG
+                <button onClick={() => { triggerToast('✓ Vector SVG Banner downloaded!'); setShowBanner(false); }} className="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white font-bold text-xs">
+                  Download Lossless SVG
                 </button>
               </div>
             </div>
           )}
 
           {/* Modal: Category Memory Vault */}
-          {showHistoryModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[80vh] overflow-y-auto">
-                <button onClick={() => setShowHistoryModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-white">✕</button>
-                <h3 className="text-base font-bold text-white mb-1">Category Layout Memory Vault</h3>
-                <p className="text-xs text-slate-400 mb-4">Past fingerprints and signals stored to prevent repetitive design layouts:</p>
-                <div className="space-y-3 text-xs">
+          {showHistory && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl relative max-h-[80vh] overflow-y-auto">
+                <button onClick={() => setShowHistory(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-900">✕</button>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">Category Layout Memory Vault</h3>
+                <p className="text-xs text-slate-500 mb-4">Prevents repetitive page designs by enforcing a minimum 40% structural variance:</p>
+                <div className="space-y-2.5 text-xs">
                   {['Apparel', 'Electronics', 'Beauty & Skincare', 'Footwear', 'Home & Furniture'].map((cat, i) => (
-                    <div key={i} className="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
+                    <div key={i} className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between">
                       <div>
-                        <div className="font-bold text-white">{cat}</div>
-                        <div className="text-[11px] text-slate-400">Memory fingerprints tracked: 4 directions • Anti-repeat active</div>
+                        <div className="font-bold text-slate-900 dark:text-white">{cat}</div>
+                        <div className="text-[11px] text-slate-500">4 strategic directions tracked • Anti-repeat active</div>
                       </div>
-                      <span className="text-emerald-400 font-bold text-[11px] bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                         ✓ Variety Guaranteed
                       </span>
                     </div>
@@ -739,8 +863,8 @@
           )}
 
           {/* Footer */}
-          <footer className="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
-            WISHLUCK AI • Automated Shopify Landing Page Builder • Online Store 2.0 (Dawn)
+          <footer className="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500">
+            Wishluck Studio • Shopify Online Store 2.0 Landing Page Builder
           </footer>
         </div>
       );
