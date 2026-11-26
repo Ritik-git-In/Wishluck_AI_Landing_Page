@@ -1,0 +1,301 @@
+{% comment %}
+  Wishluck AI - AEO (Answer Engine Optimization) FAQ Section
+  Features accessible accordion and automatic valid JSON-LD FAQPage schema
+{% endcomment %}
+
+<section id="WishluckFaq-{{ section.id }}" class="wishluck-faq section-{{ section.id }}" style="
+  --bg-color: {{ section.settings.bg_color }};
+  --text-color: {{ section.settings.text_color }};
+  --card-bg: {{ section.settings.card_bg }};
+  --accent-color: {{ section.settings.accent_color }};
+  --border-radius: {{ section.settings.border_radius }}px;
+">
+  <div class="wishluck-container">
+    <div class="wishluck-faq-header">
+      <span class="wishluck-faq-badge">{{ section.settings.badge | default: "FREQUENTLY ASKED QUESTIONS" }}</span>
+      <h2 class="wishluck-faq-title">{{ section.settings.heading | default: "Got Questions? Direct, Honest Answers." }}</h2>
+      <p class="wishluck-faq-subtitle">{{ section.settings.subheading | default: "Clear facts on sizing, delivery timelines, payment options, and our return policy." }}</p>
+    </div>
+
+    <div class="wishluck-faq-list">
+      {% for block in section.blocks %}
+        {% if block.type == 'faq_item' %}
+          <details class="wishluck-faq-item" {{ block.shopify_attributes }} {% if forloop.first and section.settings.open_first %}open{% endif %}>
+            <summary class="wishluck-faq-question">
+              <span>{{ block.settings.question }}</span>
+              <span class="wishluck-faq-arrow" aria-hidden="true">+</span>
+            </summary>
+            <div class="wishluck-faq-answer">
+              <p>{{ block.settings.answer }}</p>
+            </div>
+          </details>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if section.settings.support_note != blank %}
+      <div class="wishluck-support-footer">
+        <span>{{ section.settings.support_note }}</span>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Automatic Valid FAQPage JSON-LD Schema for Google Rich Results & AEO AI Bots -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for block in section.blocks %}
+      {% if block.type == 'faq_item' %}
+        {
+          "@type": "Question",
+          "name": {{ block.settings.question | json }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ block.settings.answer | json }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+      {% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+<style>
+.wishluck-faq {
+  background-color: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
+  padding: 64px 20px;
+}
+.wishluck-faq-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 44px auto;
+}
+.wishluck-faq-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent-color, #4f46e5);
+  margin-bottom: 10px;
+}
+.wishluck-faq-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  line-height: 1.25;
+}
+@media (min-width: 768px) {
+  .wishluck-faq-title {
+    font-size: 38px;
+  }
+}
+.wishluck-faq-subtitle {
+  font-size: 15px;
+  color: #4b5563;
+  margin: 0;
+  line-height: 1.6;
+}
+.wishluck-faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.wishluck-faq-item {
+  background: var(--card-bg, #f9fafb);
+  border: 1px solid #e5e7eb;
+  border-radius: var(--border-radius, 10px);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.wishluck-faq-item[open] {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+.wishluck-faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.wishluck-faq-question::-webkit-details-marker {
+  display: none;
+}
+.wishluck-faq-arrow {
+  font-size: 20px;
+  font-weight: 400;
+  color: #6b7280;
+  transition: transform 0.2s ease;
+}
+.wishluck-faq-item[open] .wishluck-faq-arrow {
+  transform: rotate(45deg);
+  color: var(--accent-color, #4f46e5);
+}
+.wishluck-faq-answer {
+  padding: 0 22px 20px 22px;
+  border-top: 1px solid transparent;
+}
+.wishluck-faq-item[open] .wishluck-faq-answer {
+  border-top-color: #f3f4f6;
+}
+.wishluck-faq-answer p {
+  margin: 12px 0 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4b5563;
+}
+.wishluck-support-footer {
+  text-align: center;
+  margin-top: 36px;
+  font-size: 14px;
+  color: #6b7280;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Wishluck - FAQ & AEO",
+  "tag": "section",
+  "class": "wishluck-section-faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "AEO OPTIMIZED FAQ"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Direct answers to size, fabric, delivery timelines, and return queries."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open First Question by Default",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "support_note",
+      "label": "Support Footer Note",
+      "default": "Still have a question? WhatsApp our team directly at +91-9876543210 (Mon-Sat 10am-7pm)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background Color",
+      "default": "#f9fafb"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#4f46e5"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 10
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How should I choose my size for the oversized fit?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Direct Answer",
+          "default": "Our t-shirts are intentionally designed with a relaxed drop-shoulder oversized silhouette. Choose your regular standard size for the intended boxy aesthetic. If you prefer a fitted or tailored appearance, order one size down."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wishluck - FAQ & AEO",
+      "category": "Wishluck AI",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is 280 GSM and why does it matter?",
+            "answer": "GSM stands for Grams per Square Meter. Standard t-shirts range between 140 to 180 GSM, which can feel thin and lose shape quickly. At 280 GSM, our heavyweight French terry cotton provides authentic structure, drape, opacity (zero see-through), and withstands over 50 machine washes."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does delivery take across India?",
+            "answer": "Orders are dispatched within 24 hours from our warehouse. Metro cities (Mumbai, Delhi, Bengaluru, Hyderabad, Chennai) receive delivery in 2 to 3 business days. Rest of India takes 4 to 5 business days. Real-time tracking is provided via SMS and WhatsApp."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is Cash on Delivery (COD) supported?",
+            "answer": "Yes, Cash on Delivery is available across 24,000+ pin codes in India with zero advance payment. You can pay cash or scan UPI upon doorstep delivery."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the return and exchange policy?",
+            "answer": "We offer a 7-day hassle-free doorstep exchange and return policy. If the size does not fit or if you wish to swap colors, our courier partner will pick it up directly from your address at no extra cost."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will the collar stretch or bacon over time?",
+            "answer": "No. We engineered a 1.25-inch high-density ribbed collar reinforced with Lycra and double-needle stitching specifically designed to eliminate collar sagging or 'bacon neck'."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

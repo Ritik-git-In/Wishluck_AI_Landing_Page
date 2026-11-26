@@ -1,0 +1,102 @@
+{
+  "name": "Wishluck - Story Led",
+  "wrapper": "div.wishluck-landing-wrapper",
+  "sections": {
+    "hero": {
+      "type": "wishluck-hero",
+      "settings": {
+        "heading": "Crafted Without Compromise. The 280 GSM Heavyweight Tee.",
+        "subheading": "We spent 9 months developing an oversized t-shirt that resists collar warping and maintains an authentic structured silhouette.",
+        "badge_text": "OUR HERO PIECE • 280 GSM",
+        "button_label": "EXPERIENCE THE WEIGHT — ORDER TODAY",
+        "urgency_note": "Batch #14 currently shipping across India.",
+        "show_rating": true,
+        "rating_score": "4.9/5",
+        "review_count": "1,240",
+        "bg_color": "#ffffff",
+        "text_color": "#111827",
+        "accent_color": "#3b82f6",
+        "btn_color": "#0f172a",
+        "btn_text_color": "#ffffff",
+        "border_radius": 12,
+        "show_trust_badges": true
+      }
+    },
+    "benefits": {
+      "type": "wishluck-benefits",
+      "settings": {
+        "badge": "THE CRAFTSMANSHIP",
+        "heading": "The Anatomy of a Perfect Heavyweight Drape",
+        "subheading": "Why standard 160 GSM tees lose their shape after two washes, and how our 280 GSM terry solves it permanently.",
+        "columns": "3",
+        "bg_color": "#f8fafc",
+        "card_bg": "#ffffff",
+        "text_color": "#0f172a",
+        "accent_color": "#3b82f6",
+        "border_radius": 12,
+        "show_cta": false
+      }
+    },
+    "comparison": {
+      "type": "wishluck-comparison",
+      "settings": {
+        "badge": "THE STANDARD WE REJECT",
+        "heading": "How We Compare to Mass Market Apparel",
+        "subheading": "High street brands use thin polyester blends. We insist on 100% combed long-staple cotton.",
+        "our_brand_name": "Wishluck Heavyweight",
+        "competitor_label": "High-Street Fast Fashion",
+        "bg_color": "#ffffff"
+      }
+    },
+    "specs": {
+      "type": "wishluck-specs-geo",
+      "settings": {
+        "heading": "Material Transparency & Sizing Specs",
+        "subheading": "Verified measurements and composition data for intelligent search indexing.",
+        "brand_name": "Wishluck Originals",
+        "ideal_for": "Anyone looking for a durable, boxy streetwear fit that never shrinks.",
+        "bg_color": "#f8fafc"
+      }
+    },
+    "social_proof": {
+      "type": "wishluck-social-proof",
+      "settings": {
+        "average_score": "4.9",
+        "heading": "Trusted by 14,000+ Men Across India",
+        "subheading": "See what customers in Bangalore, Mumbai, and Delhi say about the heavyweight feel.",
+        "bg_color": "#ffffff",
+        "card_bg": "#f9fafb",
+        "show_press_bar": true
+      }
+    },
+    "faq": {
+      "type": "wishluck-faq-aeo",
+      "settings": {
+        "badge": "CLEAR FACTS",
+        "heading": "Frequently Asked Questions",
+        "subheading": "Instant answers regarding oversized sizing, delivery times, and 7-day doorstep exchanges.",
+        "open_first": true,
+        "bg_color": "#ffffff"
+      }
+    },
+    "sticky_atc": {
+      "type": "wishluck-sticky-atc",
+      "settings": {
+        "btn_text": "ADD TO CART — 30% OFF",
+        "fallback_title": "Heavyweight Oversized Cotton Tee",
+        "bg_color": "#ffffff",
+        "btn_color": "#0f172a",
+        "btn_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "benefits",
+    "comparison",
+    "specs",
+    "social_proof",
+    "faq",
+    "sticky_atc"
+  ]
+}

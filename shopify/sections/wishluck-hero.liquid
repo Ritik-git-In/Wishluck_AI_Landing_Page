@@ -1,0 +1,625 @@
+{% comment %}
+  Wishluck AI - High Converting Dynamic Hero Section
+  Fully customizable in Shopify Theme Editor (Online Store 2.0)
+{% endcomment %}
+
+<section id="WishluckHero-{{ section.id }}" class="wishluck-hero section-{{ section.id }}" style="
+  --bg-color: {{ section.settings.bg_color }};
+  --text-color: {{ section.settings.text_color }};
+  --accent-color: {{ section.settings.accent_color }};
+  --btn-bg: {{ section.settings.btn_color }};
+  --btn-text: {{ section.settings.btn_text_color }};
+  --border-radius: {{ section.settings.border_radius }}px;
+">
+  <div class="wishluck-container">
+    <div class="wishluck-hero-grid">
+      <!-- Media Column -->
+      <div class="wishluck-hero-media">
+        <div class="wishluck-main-image-wrap">
+          {% if section.settings.product_image != blank %}
+            <img 
+              id="WishluckMainImg-{{ section.id }}"
+              src="{{ section.settings.product_image | image_url: width: 1000 }}" 
+              alt="{{ section.settings.heading | escape }}"
+              width="1000"
+              height="1000"
+              class="wishluck-main-image"
+              loading="eager"
+            />
+          {% elsif product.featured_image != blank %}
+            <img 
+              id="WishluckMainImg-{{ section.id }}"
+              src="{{ product.featured_image | image_url: width: 1000 }}" 
+              alt="{{ product.title | escape }}"
+              width="1000"
+              height="1000"
+              class="wishluck-main-image"
+              loading="eager"
+            />
+          {% else %}
+            <div class="wishluck-placeholder-img">
+              {{ 'product-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+          
+          {% if section.settings.badge_text != blank %}
+            <span class="wishluck-badge">{{ section.settings.badge_text }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Content Column -->
+      <div class="wishluck-hero-content">
+        {% if section.settings.show_rating and section.settings.rating_score != blank %}
+          <div class="wishluck-rating-bar">
+            <span class="wishluck-stars">★★★★★</span>
+            <span class="wishluck-rating-val">{{ section.settings.rating_score }}</span>
+            <span class="wishluck-review-count">({{ section.settings.review_count }} verified reviews)</span>
+          </div>
+        {% endif %}
+
+        <h1 class="wishluck-hero-title">{{ section.settings.heading | default: product.title }}</h1>
+        
+        {% if section.settings.subheading != blank %}
+          <div class="wishluck-hero-subtitle">{{ section.settings.subheading }}</div>
+        {% endif %}
+
+        <!-- Pricing -->
+        <div class="wishluck-price-wrap">
+          <span class="wishluck-price" id="WishluckPrice-{{ section.id }}">
+            {{ section.settings.custom_price | default: product.price | money }}
+          </span>
+          {% if section.settings.custom_compare_price != blank or product.compare_at_price > product.price %}
+            <span class="wishluck-compare-price" id="WishluckComparePrice-{{ section.id }}">
+              {{ section.settings.custom_compare_price | default: product.compare_at_price | money }}
+            </span>
+            <span class="wishluck-save-badge">SAVE {{ section.settings.save_percentage | default: '30%' }}</span>
+          {% endif %}
+        </div>
+
+        {% if section.settings.urgency_note != blank %}
+          <div class="wishluck-urgency-banner">
+            <span class="wishluck-pulse-dot"></span>
+            <span>{{ section.settings.urgency_note }}</span>
+          </div>
+        {% endif %}
+
+        <!-- Add to cart form -->
+        <form method="post" action="/cart/add" id="WishluckHeroForm-{{ section.id }}" class="wishluck-atc-form">
+          <input type="hidden" name="id" id="WishluckVariantId-{{ section.id }}" value="{{ product.selected_or_first_available_variant.id | default: 1 }}">
+
+          <!-- Variant Selector if available -->
+          {% if product.variants.size > 1 %}
+            <div class="wishluck-variants">
+              <label class="wishluck-variant-label" for="WishluckVariantSelect-{{ section.id }}">Select Option:</label>
+              <select id="WishluckVariantSelect-{{ section.id }}" class="wishluck-select">
+                {% for variant in product.variants %}
+                  <option value="{{ variant.id }}" data-price="{{ variant.price | money }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                    {{ variant.title }} - {{ variant.price | money }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          {% endif %}
+
+          <div class="wishluck-atc-row">
+            {% if section.settings.show_quantity %}
+              <div class="wishluck-qty-wrapper">
+                <button type="button" class="wishluck-qty-btn minus" onclick="var q=this.nextElementSibling; if(q.value>1) q.value--;">-</button>
+                <input type="number" name="quantity" value="1" min="1" class="wishluck-qty-input" />
+                <button type="button" class="wishluck-qty-btn plus" onclick="var q=this.previousElementSibling; q.value++;">+</button>
+              </div>
+            {% endif %}
+
+            <button type="submit" class="wishluck-btn wishluck-btn-atc" id="WishluckAtcBtn-{{ section.id }}">
+              <span class="wishluck-atc-text">{{ section.settings.button_label | default: 'ADD TO CART - GET 10% OFF' }}</span>
+              <span class="wishluck-atc-icon">🛒</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Trust Badges List -->
+        {% if section.settings.show_trust_badges %}
+          <div class="wishluck-trust-grid">
+            <div class="wishluck-trust-item">
+              <span class="wishluck-trust-icon">🚚</span>
+              <span class="wishluck-trust-text">{{ section.settings.trust_1 | default: 'Free Express Shipping' }}</span>
+            </div>
+            <div class="wishluck-trust-item">
+              <span class="wishluck-trust-icon">💵</span>
+              <span class="wishluck-trust-text">{{ section.settings.trust_2 | default: 'Cash on Delivery Available' }}</span>
+            </div>
+            <div class="wishluck-trust-item">
+              <span class="wishluck-trust-icon">🛡️</span>
+              <span class="wishluck-trust-text">{{ section.settings.trust_3 | default: '7-Day Easy Returns & Exchange' }}</span>
+            </div>
+            <div class="wishluck-trust-item">
+              <span class="wishluck-trust-icon">🔒</span>
+              <span class="wishluck-trust-text">{{ section.settings.trust_4 | default: '100% Authentic Guarantee' }}</span>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wishluck-hero {
+  background-color: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
+  padding: 48px 20px;
+  font-family: inherit;
+  overflow: hidden;
+}
+.wishluck-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.wishluck-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .wishluck-hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}
+.wishluck-hero-media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.wishluck-main-image-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  border-radius: var(--border-radius, 12px);
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+}
+.wishluck-main-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.wishluck-main-image:hover {
+  transform: scale(1.02);
+}
+.wishluck-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--accent-color, #4f46e5);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.wishluck-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.wishluck-rating-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.wishluck-stars {
+  color: #f59e0b;
+  letter-spacing: 2px;
+}
+.wishluck-rating-val {
+  font-weight: 700;
+}
+.wishluck-review-count {
+  color: #6b7280;
+}
+.wishluck-hero-title {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-color, #111827);
+}
+@media (min-width: 768px) {
+  .wishluck-hero-title {
+    font-size: 40px;
+  }
+}
+.wishluck-hero-subtitle {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+.wishluck-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 4px;
+}
+.wishluck-price {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-color, #111827);
+}
+.wishluck-compare-price {
+  font-size: 18px;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+.wishluck-save-badge {
+  background: #ecfdf5;
+  color: #059669;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+.wishluck-urgency-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.wishluck-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #dc2626;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+  animation: wishluckPulse 1.5s infinite;
+}
+@keyframes wishluckPulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+.wishluck-atc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+.wishluck-variants {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wishluck-variant-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.wishluck-select {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: var(--border-radius, 8px);
+  font-size: 15px;
+  background: #fff;
+  cursor: pointer;
+}
+.wishluck-atc-row {
+  display: flex;
+  gap: 12px;
+}
+.wishluck-qty-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: var(--border-radius, 8px);
+  overflow: hidden;
+  background: #fff;
+}
+.wishluck-qty-btn {
+  background: #f3f4f6;
+  border: none;
+  width: 38px;
+  height: 48px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wishluck-qty-input {
+  width: 44px;
+  text-align: center;
+  border: none;
+  font-weight: 700;
+  font-size: 16px;
+  -moz-appearance: textfield;
+}
+.wishluck-qty-input::-webkit-outer-spin-button,
+.wishluck-qty-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.wishluck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: var(--border-radius, 8px);
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.wishluck-btn-atc {
+  flex: 1;
+  background-color: var(--btn-bg, #111827);
+  color: var(--btn-text, #ffffff);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+.wishluck-btn-atc:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.wishluck-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+.wishluck-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #4b5563;
+}
+.wishluck-trust-icon {
+  font-size: 16px;
+}
+</style>
+
+<script>
+(function() {
+  const sectionId = "{{ section.id }}";
+  const select = document.getElementById('WishluckVariantSelect-' + sectionId);
+  const hiddenInput = document.getElementById('WishluckVariantId-' + sectionId);
+  const priceDisplay = document.getElementById('WishluckPrice-' + sectionId);
+  const form = document.getElementById('WishluckHeroForm-' + sectionId);
+
+  if (select && hiddenInput) {
+    select.addEventListener('change', function() {
+      hiddenInput.value = this.value;
+      const opt = this.options[this.selectedIndex];
+      if (opt && opt.dataset.price && priceDisplay) {
+        priceDisplay.textContent = opt.dataset.price;
+      }
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('WishluckAtcBtn-' + sectionId);
+      const originalText = btn ? btn.innerHTML : '';
+      if (btn) btn.innerHTML = '<span>Adding...</span>';
+
+      const formData = new FormData(form);
+      fetch('/cart/add.js', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(cartItem => {
+        if (btn) btn.innerHTML = '<span>✓ Added to Cart!</span>';
+        setTimeout(() => {
+          if (btn) btn.innerHTML = originalText;
+          // Trigger theme cart drawer or navigate
+          document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
+          window.location.href = '/cart';
+        }, 800);
+      })
+      .catch(err => {
+        console.error('Cart add error:', err);
+        if (btn) btn.innerHTML = originalText;
+        form.submit();
+      });
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Wishluck - Hero Section",
+  "tag": "section",
+  "class": "wishluck-section-hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content & Typography"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Premium Heavyweight Oversized Cotton Tee"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Engineered from 280 GSM French Terry Cotton. Structured drape that never loses its form."
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "BESTSELLER • 280 GSM"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "CLAIM YOURS NOW — 30% OFF"
+    },
+    {
+      "type": "text",
+      "id": "urgency_note",
+      "label": "Urgency Note",
+      "default": "High Demand: Only 14 units left in stock today."
+    },
+    {
+      "type": "header",
+      "content": "Ratings & Pricing"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show Rating Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rating_score",
+      "label": "Rating Score",
+      "default": "4.9/5"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review Count",
+      "default": "842"
+    },
+    {
+      "type": "text",
+      "id": "custom_price",
+      "label": "Custom Price Display (optional)",
+      "info": "Leave blank to use Shopify product price"
+    },
+    {
+      "type": "text",
+      "id": "custom_compare_price",
+      "label": "Custom Compare At Price (optional)",
+      "info": "Leave blank to use Shopify compare price"
+    },
+    {
+      "type": "text",
+      "id": "save_percentage",
+      "label": "Discount Tag",
+      "default": "30% OFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show Quantity Selector",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Hero Image Override"
+    },
+    {
+      "type": "header",
+      "content": "Brand Colors & Styling"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent / Badge Color",
+      "default": "#4f46e5"
+    },
+    {
+      "type": "color",
+      "id": "btn_color",
+      "label": "Add to Cart Button Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Corner Radius",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Trust Badges"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_badges",
+      "label": "Show Trust Badges",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Trust Badge 1",
+      "default": "Free Express Shipping Across India"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Trust Badge 2",
+      "default": "Cash on Delivery Available"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Trust Badge 3",
+      "default": "7-Day Easy Returns & Exchange"
+    },
+    {
+      "type": "text",
+      "id": "trust_4",
+      "label": "Trust Badge 4",
+      "default": "100% Cotton Authenticity Guarantee"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wishluck - Hero Section",
+      "category": "Wishluck AI"
+    }
+  ]
+}
+{% endschema %}

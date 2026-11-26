@@ -1,0 +1,386 @@
+{% comment %}
+  Wishluck AI - Social Proof & Verified Reviews Section
+  Fully customizable in Shopify Theme Editor (Online Store 2.0)
+{% endcomment %}
+
+<section id="WishluckSocialProof-{{ section.id }}" class="wishluck-social-proof section-{{ section.id }}" style="
+  --bg-color: {{ section.settings.bg_color }};
+  --text-color: {{ section.settings.text_color }};
+  --card-bg: {{ section.settings.card_bg }};
+  --star-color: {{ section.settings.star_color }};
+  --border-radius: {{ section.settings.border_radius }}px;
+">
+  <div class="wishluck-container">
+    <div class="wishluck-proof-header">
+      <div class="wishluck-score-badge">
+        <span class="wishluck-stars-lg">★★★★★</span>
+        <span class="wishluck-big-score">{{ section.settings.average_score | default: "4.9" }}</span>
+        <span class="wishluck-score-denom">/ 5.0</span>
+      </div>
+      <h2 class="wishluck-proof-title">{{ section.settings.heading | default: "Loved by Over 12,000+ Verified Buyers" }}</h2>
+      <p class="wishluck-proof-subtitle">{{ section.settings.subheading | default: "Read authentic experiences from real customers who upgraded to our premium quality." }}</p>
+    </div>
+
+    <!-- Review Cards Grid -->
+    <div class="wishluck-reviews-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'review_card' %}
+          <div class="wishluck-review-card" {{ block.shopify_attributes }}>
+            <div class="wishluck-review-top">
+              <span class="wishluck-review-stars">★★★★★</span>
+              <span class="wishluck-verified-badge">✓ Verified Buyer</span>
+            </div>
+            {% if block.settings.review_title != blank %}
+              <h4 class="wishluck-review-headline">"{{ block.settings.review_title }}"</h4>
+            {% endif %}
+            <p class="wishluck-review-quote">{{ block.settings.review_text }}</p>
+            <div class="wishluck-reviewer-meta">
+              <div class="wishluck-reviewer-avatar">
+                {{ block.settings.author_name | slice: 0, 1 | upcase }}
+              </div>
+              <div class="wishluck-reviewer-info">
+                <span class="wishluck-reviewer-name">{{ block.settings.author_name }}</span>
+                <span class="wishluck-reviewer-location">{{ block.settings.author_location }} • {{ block.settings.verified_purchase_item }}</span>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Press / Trust Bar -->
+    {% if section.settings.show_press_bar %}
+      <div class="wishluck-press-bar">
+        <span class="wishluck-press-label">{{ section.settings.press_label | default: "FEATURED IN:" }}</span>
+        <div class="wishluck-press-items">
+          <span class="wishluck-press-name">GQ INDIA</span>
+          <span class="wishluck-press-dot">•</span>
+          <span class="wishluck-press-name">ELLE MAN</span>
+          <span class="wishluck-press-dot">•</span>
+          <span class="wishluck-press-name">VOGUE D2C</span>
+          <span class="wishluck-press-dot">•</span>
+          <span class="wishluck-press-name">MINT LOUNGE</span>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+.wishluck-social-proof {
+  background-color: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
+  padding: 64px 20px;
+}
+.wishluck-proof-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px auto;
+}
+.wishluck-score-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fef3c7;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  margin-bottom: 16px;
+}
+.wishluck-stars-lg {
+  color: var(--star-color, #f59e0b);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+.wishluck-big-score {
+  font-weight: 800;
+  font-size: 16px;
+  color: #92400e;
+}
+.wishluck-score-denom {
+  font-size: 13px;
+  color: #b45309;
+}
+.wishluck-proof-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+  line-height: 1.25;
+}
+@media (min-width: 768px) {
+  .wishluck-proof-title {
+    font-size: 40px;
+  }
+}
+.wishluck-proof-subtitle {
+  font-size: 16px;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0;
+}
+.wishluck-reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 640px) {
+  .wishluck-reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .wishluck-reviews-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.wishluck-review-card {
+  background: var(--card-bg, #f9fafb);
+  border: 1px solid #e5e7eb;
+  border-radius: var(--border-radius, 12px);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.wishluck-review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.wishluck-review-stars {
+  color: var(--star-color, #f59e0b);
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+.wishluck-verified-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 3px 8px;
+  border-radius: 9999px;
+}
+.wishluck-review-headline {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: var(--text-color, #111827);
+}
+.wishluck-review-quote {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5563;
+  margin: 0 0 20px 0;
+  flex-grow: 1;
+}
+.wishluck-reviewer-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wishluck-reviewer-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #4338ca;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.wishluck-reviewer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wishluck-reviewer-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+.wishluck-reviewer-location {
+  font-size: 12px;
+  color: #6b7280;
+}
+.wishluck-press-bar {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid #e5e7eb;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.wishluck-press-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #9ca3af;
+}
+.wishluck-press-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-weight: 800;
+  color: #6b7280;
+  letter-spacing: 0.05em;
+  font-size: 14px;
+}
+.wishluck-press-dot {
+  color: #d1d5db;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Wishluck - Social Proof",
+  "tag": "section",
+  "class": "wishluck-section-social-proof",
+  "settings": [
+    {
+      "type": "text",
+      "id": "average_score",
+      "label": "Average Score",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trusted by Over 12,000+ Indian Customers"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Here is what real customers say after experiencing the fit, fabric, and heavyweight drape."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background Color",
+      "default": "#f9fafb"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Color",
+      "default": "#f59e0b"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_press_bar",
+      "label": "Show Press Mentions Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "press_label",
+      "label": "Press Label",
+      "default": "AS SEEN ON"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review_card",
+      "name": "Review Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "review_title",
+          "label": "Review Title",
+          "default": "The drape on this tee is unbelievable!"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "I was hesitant about 280 GSM being too hot for Indian summers, but French terry breathes so well. It gives you that boxy silhouette without feeling rigid."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Customer Name",
+          "default": "Arjun Sharma"
+        },
+        {
+          "type": "text",
+          "id": "author_location",
+          "label": "Location",
+          "default": "Bengaluru"
+        },
+        {
+          "type": "text",
+          "id": "verified_purchase_item",
+          "label": "Variant / Item",
+          "default": "Size L / Washed Charcoal"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wishluck - Social Proof",
+      "category": "Wishluck AI",
+      "blocks": [
+        {
+          "type": "review_card",
+          "settings": {
+            "review_title": "Best fitting heavyweight tee in India",
+            "review_text": "The collar doesn't stretch or bacon out even after 10 washes. Fits true to oversized aesthetic. Easily beats brands double the price.",
+            "author_name": "Karan Mehra",
+            "author_location": "Mumbai",
+            "verified_purchase_item": "Size M / Jet Black"
+          }
+        },
+        {
+          "type": "review_card",
+          "settings": {
+            "review_title": "Fabric thickness is top tier",
+            "review_text": "You can immediately feel the quality when you pick it up. Dense weave, zero see-through, and super soft on the skin.",
+            "author_name": "Rhea Sen",
+            "author_location": "Delhi NCR",
+            "verified_purchase_item": "Size S / Vintage Cream"
+          }
+        },
+        {
+          "type": "review_card",
+          "settings": {
+            "review_title": "Speedy delivery & COD available",
+            "review_text": "Got mine delivered in Bangalore within 48 hours. Paid COD without hassle. Already ordering 2 more colors.",
+            "author_name": "Vikramaditya R.",
+            "author_location": "Bengaluru",
+            "verified_purchase_item": "Size XL / Forest Green"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,271 @@
+{% comment %}
+  Wishluck AI - Mobile High-Converting Sticky Add To Cart Bar
+  Automatically triggers on scroll past hero; posts directly to Shopify Cart API
+{% endcomment %}
+
+<div id="WishluckStickyAtc-{{ section.id }}" class="wishluck-sticky-atc section-{{ section.id }}" style="
+  --btn-bg: {{ section.settings.btn_color }};
+  --btn-text: {{ section.settings.btn_text_color }};
+  --bg-color: {{ section.settings.bg_color }};
+  --text-color: {{ section.settings.text_color }};
+">
+  <div class="wishluck-sticky-inner">
+    <div class="wishluck-sticky-info">
+      {% if product.featured_image != blank %}
+        <img src="{{ product.featured_image | image_url: width: 96 }}" alt="{{ product.title | escape }}" width="48" height="48" class="wishluck-sticky-thumb" loading="lazy" />
+      {% endif %}
+      <div class="wishluck-sticky-meta">
+        <span class="wishluck-sticky-title">{{ product.title | default: section.settings.fallback_title }}</span>
+        <div class="wishluck-sticky-price-row">
+          <span class="wishluck-sticky-price" id="WishluckStickyPrice-{{ section.id }}">{{ product.price | money }}</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="wishluck-sticky-compare">{{ product.compare_at_price | money }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="wishluck-sticky-actions">
+      {% if product.variants.size > 1 %}
+        <select id="WishluckStickyVariant-{{ section.id }}" class="wishluck-sticky-variant-select">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}" data-price="{{ variant.price | money }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+              {{ variant.title }}
+            </option>
+          {% endfor %}
+        </select>
+      {% endif %}
+
+      <button type="button" class="wishluck-sticky-btn" id="WishluckStickyBtn-{{ section.id }}" onclick="handleWishluckStickyAtc('{{ section.id }}')">
+        <span class="wishluck-sticky-btn-text">{{ section.settings.btn_text | default: "ADD TO CART" }}</span>
+        <span class="wishluck-sticky-btn-icon">⚡</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+.wishluck-sticky-atc {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
+  border-top: 1px solid #e5e7eb;
+  padding: 10px 16px;
+  z-index: 9999;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+.wishluck-sticky-atc.is-visible {
+  transform: translateY(0);
+}
+.wishluck-sticky-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wishluck-sticky-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.wishluck-sticky-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.wishluck-sticky-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.wishluck-sticky-title {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+@media (max-width: 480px) {
+  .wishluck-sticky-title {
+    max-width: 130px;
+  }
+}
+.wishluck-sticky-price-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wishluck-sticky-price {
+  font-size: 14px;
+  font-weight: 800;
+}
+.wishluck-sticky-compare {
+  font-size: 12px;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+.wishluck-sticky-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.wishluck-sticky-variant-select {
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fff;
+  max-width: 120px;
+}
+@media (max-width: 480px) {
+  .wishluck-sticky-variant-select {
+    display: none;
+  }
+}
+.wishluck-sticky-btn {
+  background: var(--btn-bg, #111827);
+  color: var(--btn-text, #ffffff);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.wishluck-sticky-btn:hover {
+  filter: brightness(1.1);
+}
+</style>
+
+<script>
+function handleWishluckStickyAtc(sectionId) {
+  const btn = document.getElementById('WishluckStickyBtn-' + sectionId);
+  const select = document.getElementById('WishluckStickyVariant-' + sectionId);
+  let variantId = select ? select.value : null;
+
+  if (!variantId) {
+    const heroInput = document.querySelector('input[name="id"]');
+    if (heroInput) variantId = heroInput.value;
+  }
+  if (!variantId) variantId = "{{ product.selected_or_first_available_variant.id | default: 1 }}";
+
+  if (btn) btn.innerHTML = '<span>Adding...</span>';
+
+  const formData = new FormData();
+  formData.append('id', variantId);
+  formData.append('quantity', '1');
+
+  fetch('/cart/add.js', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (btn) btn.innerHTML = '<span>✓ Added!</span>';
+    setTimeout(() => {
+      window.location.href = '/cart';
+    }, 600);
+  })
+  .catch(err => {
+    console.error('Sticky ATC error:', err);
+    window.location.href = '/cart';
+  });
+}
+
+(function() {
+  const sectionId = "{{ section.id }}";
+  const stickyBar = document.getElementById('WishluckStickyAtc-' + sectionId);
+  if (!stickyBar) return;
+
+  window.addEventListener('scroll', function() {
+    const scrollPos = window.scrollY || window.pageYOffset;
+    if (scrollPos > 400) {
+      stickyBar.classList.add('is-visible');
+    } else {
+      stickyBar.classList.remove('is-visible');
+    }
+  }, { passive: true });
+
+  const stickySelect = document.getElementById('WishluckStickyVariant-' + sectionId);
+  const heroSelect = document.querySelector('.wishluck-select');
+  if (stickySelect && heroSelect) {
+    stickySelect.addEventListener('change', function() {
+      heroSelect.value = this.value;
+      heroSelect.dispatchEvent(new Event('change'));
+    });
+    heroSelect.addEventListener('change', function() {
+      stickySelect.value = this.value;
+    });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Wishluck - Sticky Mobile ATC",
+  "tag": "section",
+  "class": "wishluck-section-sticky-atc",
+  "settings": [
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "QUICK ADD — 30% OFF"
+    },
+    {
+      "type": "text",
+      "id": "fallback_title",
+      "label": "Fallback Title",
+      "default": "Heavyweight Oversized Cotton Tee"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Bar Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "btn_color",
+      "label": "Button Background Color",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wishluck - Sticky Mobile ATC",
+      "category": "Wishluck AI"
+    }
+  ]
+}
+{% endschema %}

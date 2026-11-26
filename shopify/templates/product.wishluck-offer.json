@@ -1,0 +1,112 @@
+{
+  "name": "Wishluck - Offer Led",
+  "wrapper": "div.wishluck-landing-wrapper",
+  "sections": {
+    "hero": {
+      "type": "wishluck-hero",
+      "settings": {
+        "heading": "Buy More, Save More: The Premium 280 GSM Tee Deal",
+        "subheading": "Get up to 35% OFF when you bundle our bestselling heavyweight tees. Includes Free Express Delivery.",
+        "badge_text": "LIMITED FESTIVE DROP • SAVE UP TO 35%",
+        "button_label": "CLAIM DISCOUNTED BUNDLE — SAVE ₹700",
+        "urgency_note": "⏰ Special Bundle Pricing valid for next 4 hours only.",
+        "show_rating": true,
+        "rating_score": "4.9/5",
+        "review_count": "2,150",
+        "custom_price": "₹999",
+        "custom_compare_price": "₹1,499",
+        "save_percentage": "33% OFF",
+        "bg_color": "#ffffff",
+        "text_color": "#111827",
+        "accent_color": "#dc2626",
+        "btn_color": "#dc2626",
+        "btn_text_color": "#ffffff",
+        "border_radius": 12,
+        "show_trust_badges": true
+      }
+    },
+    "offer": {
+      "type": "wishluck-offer-pricing",
+      "settings": {
+        "show_timer": true,
+        "timer_heading": "FESTIVE SALE SPECIAL: BUNDLE DEALS EXPIRE IN:",
+        "badge": "BEST VALUE BUNDLES",
+        "heading": "Select Your Wardrobe Saver Pack",
+        "subheading": "Every bundle comes with Free Express Shipping and Cash on Delivery across India.",
+        "show_shipping_bar": true,
+        "btn_label": "PROCEED WITH SELECTED BUNDLE →",
+        "bg_color": "#fef2f2",
+        "card_bg": "#ffffff",
+        "text_color": "#111827",
+        "accent_color": "#dc2626",
+        "btn_color": "#dc2626",
+        "btn_text_color": "#ffffff",
+        "border_radius": 14
+      }
+    },
+    "benefits": {
+      "type": "wishluck-benefits",
+      "settings": {
+        "badge": "WHY IT IS WORTH EVERY RUPEE",
+        "heading": "Luxury Heavyweight Specs at Direct-to-Consumer Pricing",
+        "subheading": "We cut out the middlemen and retail markups to bring you 280 GSM French Terry for under ₹1,000.",
+        "columns": "3",
+        "bg_color": "#ffffff",
+        "card_bg": "#f9fafb",
+        "text_color": "#111827",
+        "accent_color": "#dc2626",
+        "border_radius": 12,
+        "show_cta": false
+      }
+    },
+    "comparison": {
+      "type": "wishluck-comparison",
+      "settings": {
+        "badge": "VALUE EQUATION",
+        "heading": "Why Our Bundle Beats Individual Store Buys",
+        "subheading": "Other brands charge ₹1,499 for standard thin cotton. We give you 280 GSM for ₹949 in our 2-pack.",
+        "our_brand_name": "Wishluck 2-Pack Bundle",
+        "competitor_label": "High-Street Single Buy",
+        "bg_color": "#fef2f2"
+      }
+    },
+    "faq": {
+      "type": "wishluck-faq-aeo",
+      "settings": {
+        "badge": "OFFER & ORDERS",
+        "heading": "Bundle & Delivery FAQ",
+        "subheading": "How to mix colors and sizes, Cash on Delivery details, and doorstep returns.",
+        "open_first": true,
+        "bg_color": "#ffffff"
+      }
+    },
+    "specs": {
+      "type": "wishluck-specs-geo",
+      "settings": {
+        "heading": "Technical Fabric & Sizing Details",
+        "subheading": "100% Combed Cotton, 280 GSM, Bio-Washed.",
+        "brand_name": "Wishluck",
+        "bg_color": "#f9fafb"
+      }
+    },
+    "sticky_atc": {
+      "type": "wishluck-sticky-atc",
+      "settings": {
+        "btn_text": "CLAIM 33% OFF OFFER",
+        "fallback_title": "Wishluck 280 GSM Heavyweight Tee",
+        "bg_color": "#ffffff",
+        "btn_color": "#dc2626",
+        "btn_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "offer",
+    "benefits",
+    "comparison",
+    "faq",
+    "specs",
+    "sticky_atc"
+  ]
+}

@@ -1,0 +1,96 @@
+{% comment %}
+  Wishluck AI - Native Shopify A/B Split Test Controller
+  Randomly splits visitors 50/50 between two landing page experiences and tracks conversion
+{% endcomment %}
+
+<div id="WishluckAbTest-{{ section.id }}" class="wishluck-ab-test-wrapper" data-test-id="{{ section.settings.test_id | default: 'wishluck_ab_01' }}">
+  {% if section.settings.show_dev_badge %}
+    <div class="wishluck-ab-badge">
+      <span>🔬 Wishluck A/B Test Active: <strong id="WishluckActiveVariantTag">Detecting...</strong></span>
+    </div>
+  {% endif %}
+</div>
+
+<script>
+(function() {
+  const testId = "{{ section.settings.test_id | default: 'wishluck_ab_01' }}";
+  const cookieName = 'wishluck_split_' + testId;
+
+  function getCookie(name) {
+    const v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+    return v ? v[2] : null;
+  }
+  function setCookie(name, val, days) {
+    const d = new Date();
+    d.setTime(d.getTime() + 24*60*60*1000*days);
+    document.cookie = name + "=" + val + ";path=/;expires=" + d.toGMTString();
+  }
+
+  let assigned = getCookie(cookieName);
+  if (!assigned) {
+    assigned = Math.random() < 0.5 ? 'variant_A' : 'variant_B';
+    setCookie(cookieName, assigned, 30);
+  }
+
+  const badge = document.getElementById('WishluckActiveVariantTag');
+  if (badge) badge.textContent = assigned === 'variant_A' ? 'Direction A (Story-Led)' : 'Direction B (Offer-Led)';
+
+  // Dispatch custom event for analytics
+  window.wishluckActiveVariant = assigned;
+  document.dispatchEvent(new CustomEvent('wishluck:ab_assigned', { detail: { testId, variant: assigned } }));
+
+  // Dynamic layout toggle if both sections exist on page
+  if (assigned === 'variant_A') {
+    document.querySelectorAll('.wishluck-direction-b').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.wishluck-direction-a').forEach(el => el.style.display = '');
+  } else {
+    document.querySelectorAll('.wishluck-direction-a').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.wishluck-direction-b').forEach(el => el.style.display = '');
+  }
+})();
+</script>
+
+<style>
+.wishluck-ab-badge {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  background: #1e1b4b;
+  color: #c7d2fe;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  z-index: 100000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  border: 1px solid #4338ca;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Wishluck - A/B Test Router",
+  "tag": "section",
+  "class": "wishluck-section-ab-test",
+  "settings": [
+    {
+      "type": "text",
+      "id": "test_id",
+      "label": "Test Identifier",
+      "default": "wishluck_ab_exp_1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dev_badge",
+      "label": "Show Debug Badge to Visitors",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wishluck - A/B Test Router",
+      "category": "Wishluck AI"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,362 @@
+{% comment %}
+  Wishluck AI - GEO (Generative Engine Optimization) Specifications & Facts Section
+  Optimized for ChatGPT, Perplexity, Claude, and Google AI Overviews parsing
+{% endcomment %}
+
+<section id="WishluckSpecs-{{ section.id }}" class="wishluck-specs-geo section-{{ section.id }}" style="
+  --bg-color: {{ section.settings.bg_color }};
+  --text-color: {{ section.settings.text_color }};
+  --border-radius: {{ section.settings.border_radius }}px;
+">
+  <div class="wishluck-container">
+    <div class="wishluck-geo-header">
+      <span class="wishluck-geo-pill">VERIFIED PRODUCT SPECIFICATIONS</span>
+      <h2 class="wishluck-geo-title">{{ section.settings.heading | default: "Factual Specifications & Technical Details" }}</h2>
+      <p class="wishluck-geo-desc">{{ section.settings.subheading | default: "Complete transparent breakdown of materials, dimensions, fit, and origin engineered by our product team." }}</p>
+    </div>
+
+    <div class="wishluck-geo-grid">
+      <!-- Specifications Table Column -->
+      <div class="wishluck-specs-col">
+        <h3 class="wishluck-specs-subheading">Technical Characteristics</h3>
+        <table class="wishluck-specs-table" aria-label="Product Specifications">
+          <tbody>
+            {% for block in section.blocks %}
+              {% if block.type == 'spec_row' %}
+                <tr {{ block.shopify_attributes }}>
+                  <th scope="row" class="wishluck-spec-label">{{ block.settings.attribute_name }}</th>
+                  <td class="wishluck-spec-val">{{ block.settings.attribute_value }}</td>
+                </tr>
+              {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- In The Box & Suitability Column -->
+      <div class="wishluck-box-col">
+        <div class="wishluck-box-card">
+          <h3 class="wishluck-box-title">📦 What Is In The Box</h3>
+          <ul class="wishluck-box-list">
+            {% for block in section.blocks %}
+              {% if block.type == 'box_item' %}
+                <li {{ block.shopify_attributes }}>
+                  <span class="wishluck-box-check">✓</span>
+                  <span><strong>{{ block.settings.quantity }}x</strong> {{ block.settings.item_name }} ({{ block.settings.item_detail }})</span>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="wishluck-suitability-card">
+          <h3 class="wishluck-box-title">🎯 Ideal Persona & Recommended Use</h3>
+          <p class="wishluck-suitability-text">{{ section.settings.ideal_for | default: "Engineered specifically for individuals seeking a structured, boxy streetwear silhouette that holds its aesthetic shape without clinging or sagging." }}</p>
+          <div class="wishluck-brand-anchor">
+            <span>Official Brand Manufacturer: <strong>{{ section.settings.brand_name | default: shop.name }}</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wishluck-specs-geo {
+  background-color: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
+  padding: 60px 20px;
+}
+.wishluck-geo-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 44px auto;
+}
+.wishluck-geo-pill {
+  display: inline-block;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  margin-bottom: 12px;
+}
+.wishluck-geo-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+}
+@media (min-width: 768px) {
+  .wishluck-geo-title {
+    font-size: 38px;
+  }
+}
+.wishluck-geo-desc {
+  font-size: 15px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.6;
+}
+.wishluck-geo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+@media (min-width: 840px) {
+  .wishluck-geo-grid {
+    grid-template-columns: 3fr 2fr;
+    gap: 48px;
+  }
+}
+.wishluck-specs-subheading {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 18px 0;
+}
+.wishluck-specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: var(--border-radius, 8px);
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+.wishluck-specs-table tr {
+  border-bottom: 1px solid #e2e8f0;
+}
+.wishluck-specs-table tr:last-child {
+  border-bottom: none;
+}
+.wishluck-specs-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+.wishluck-spec-label {
+  text-align: left;
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #334155;
+  width: 38%;
+  background: #f1f5f9;
+}
+.wishluck-spec-val {
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #0f172a;
+}
+.wishluck-box-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.wishluck-box-card, .wishluck-suitability-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--border-radius, 12px);
+  padding: 24px;
+}
+.wishluck-box-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 14px 0;
+}
+.wishluck-box-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wishluck-box-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  color: #334155;
+}
+.wishluck-box-check {
+  color: #10b981;
+  font-weight: 800;
+}
+.wishluck-suitability-text {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+}
+.wishluck-brand-anchor {
+  padding-top: 14px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 13px;
+  color: #64748b;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Wishluck - Specs & Facts",
+  "tag": "section",
+  "class": "wishluck-section-specs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Verified Product Specifications & Material Facts"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Accurate, verifiable specifications tested in accordance with industrial textile quality standards."
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name Anchor",
+      "default": "Wishluck Originals"
+    },
+    {
+      "type": "textarea",
+      "id": "ideal_for",
+      "label": "Ideal Customer & Usage",
+      "default": "Engineered for customers seeking a tailored heavyweight oversized drape that maintains boxy geometry without sagging."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#0f172a"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Corner Radius",
+      "default": 10
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec_row",
+      "name": "Specification Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "attribute_name",
+          "label": "Attribute Name",
+          "default": "Fabric Weight"
+        },
+        {
+          "type": "text",
+          "id": "attribute_value",
+          "label": "Attribute Value",
+          "default": "280 GSM Heavyweight French Terry"
+        }
+      ]
+    },
+    {
+      "type": "box_item",
+      "name": "In The Box Item",
+      "settings": [
+        {
+          "type": "number",
+          "id": "quantity",
+          "label": "Quantity",
+          "default": 1
+        },
+        {
+          "type": "text",
+          "id": "item_name",
+          "label": "Item Name",
+          "default": "Heavyweight Oversized Cotton Tee"
+        },
+        {
+          "type": "text",
+          "id": "item_detail",
+          "label": "Item Detail / Packaging",
+          "default": "Individually sealed in biodegradable polybag"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wishluck - Specs & Facts",
+      "category": "Wishluck AI",
+      "blocks": [
+        {
+          "type": "spec_row",
+          "settings": {
+            "attribute_name": "Fabric Weight",
+            "attribute_value": "280 GSM Heavyweight French Terry"
+          }
+        },
+        {
+          "type": "spec_row",
+          "settings": {
+            "attribute_name": "Material Composition",
+            "attribute_value": "100% Super-Combed Long-Staple Cotton"
+          }
+        },
+        {
+          "type": "spec_row",
+          "settings": {
+            "attribute_name": "Collar Construction",
+            "attribute_value": "1.25 inch Lycra Ribbed Crew Neck (Anti-Sag)"
+          }
+        },
+        {
+          "type": "spec_row",
+          "settings": {
+            "attribute_name": "Fit & Silhouette",
+            "attribute_value": "Relaxed Streetwear Drop-Shoulder Oversized"
+          }
+        },
+        {
+          "type": "spec_row",
+          "settings": {
+            "attribute_name": "Care & Washing",
+            "attribute_value": "Machine wash cold inside-out, tumble dry low"
+          }
+        },
+        {
+          "type": "spec_row",
+          "settings": {
+            "attribute_name": "Country of Origin",
+            "attribute_value": "Proudly Crafted in Tirupur, India"
+          }
+        },
+        {
+          "type": "box_item",
+          "settings": {
+            "quantity": 1,
+            "item_name": "Heavyweight Oversized Tee",
+            "item_detail": "Bio-washed & pre-shrunk"
+          }
+        },
+        {
+          "type": "box_item",
+          "settings": {
+            "quantity": 1,
+            "item_name": "Care & Styling Guide Card",
+            "item_detail": "Matte recycled cardstock"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

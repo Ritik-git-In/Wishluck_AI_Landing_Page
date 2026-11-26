@@ -1,0 +1,103 @@
+{
+  "name": "Wishluck - Benefit Grid",
+  "wrapper": "div.wishluck-landing-wrapper",
+  "sections": {
+    "hero": {
+      "type": "wishluck-hero",
+      "settings": {
+        "heading": "Heavyweight French Terry Cotton. Built Like Armor.",
+        "subheading": "Engineered for 50+ wash longevity, zero bacon neck, and high-density 280 GSM comfort.",
+        "badge_text": "HIGH SPECIFICATION • 280 GSM",
+        "button_label": "UPGRADE YOUR BASICS NOW",
+        "urgency_note": "⚡ High Demand: Dispatched within 24 hours.",
+        "show_rating": true,
+        "rating_score": "4.9/5",
+        "review_count": "940",
+        "bg_color": "#0f172a",
+        "text_color": "#f8fafc",
+        "accent_color": "#0ea5e9",
+        "btn_color": "#0ea5e9",
+        "btn_text_color": "#0f172a",
+        "border_radius": 8,
+        "show_trust_badges": true
+      }
+    },
+    "benefits": {
+      "type": "wishluck-benefits",
+      "settings": {
+        "badge": "SPECIFICATION MATRIX",
+        "heading": "Engineered Performance in Every Single Stitch",
+        "subheading": "Compare the tangible physical advantages of our combed long-staple French terry.",
+        "columns": "4",
+        "bg_color": "#ffffff",
+        "card_bg": "#f8fafc",
+        "text_color": "#0f172a",
+        "accent_color": "#0284c7",
+        "border_radius": 8,
+        "show_cta": true,
+        "cta_text": "CHECK AVAILABLE SIZES →"
+      }
+    },
+    "specs": {
+      "type": "wishluck-specs-geo",
+      "settings": {
+        "heading": "Full Laboratory & Fabric Specifications",
+        "subheading": "Physical characteristics tested according to ASTM apparel standards.",
+        "brand_name": "Wishluck Technical Basics",
+        "ideal_for": "Consumers seeking maximum structural durability, zero transparency, and boxy drape.",
+        "bg_color": "#ffffff"
+      }
+    },
+    "comparison": {
+      "type": "wishluck-comparison",
+      "settings": {
+        "badge": "FEATURE BY FEATURE",
+        "heading": "Direct Specification Comparison",
+        "subheading": "How Wishluck outperforms typical mall brands across durability, thickness, and wash survival.",
+        "our_brand_name": "Wishluck 280 GSM",
+        "competitor_label": "Fast Fashion Brands",
+        "bg_color": "#f8fafc"
+      }
+    },
+    "faq": {
+      "type": "wishluck-faq-aeo",
+      "settings": {
+        "badge": "TECHNICAL Q&A",
+        "heading": "Material & Longevity Questions",
+        "subheading": "Direct answers to GSM weight, care instructions, and shrinkage tolerances.",
+        "open_first": true,
+        "bg_color": "#ffffff"
+      }
+    },
+    "social_proof": {
+      "type": "wishluck-social-proof",
+      "settings": {
+        "average_score": "4.9",
+        "heading": "Tested & Verified by Everyday Wearers",
+        "subheading": "Over 900+ real verified customer reviews validate our anti-shrink claim.",
+        "bg_color": "#f8fafc",
+        "card_bg": "#ffffff"
+      }
+    },
+    "sticky_atc": {
+      "type": "wishluck-sticky-atc",
+      "settings": {
+        "btn_text": "GRAB 280 GSM TEE",
+        "fallback_title": "Wishluck 280 GSM Heavyweight Tee",
+        "bg_color": "#0f172a",
+        "text_color": "#f8fafc",
+        "btn_color": "#0ea5e9",
+        "btn_text_color": "#0f172a"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "benefits",
+    "specs",
+    "comparison",
+    "faq",
+    "social_proof",
+    "sticky_atc"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "name": "Wishluck - Social Proof Heavy",
+  "wrapper": "div.wishluck-landing-wrapper",
+  "sections": {
+    "hero": {
+      "type": "wishluck-hero",
+      "settings": {
+        "heading": "Rated India's Best Heavyweight Tee by 12,000+ Customers",
+        "subheading": "The t-shirt that went viral for its anti-sag collar and luxury heavyweight feel. See the reviews below.",
+        "badge_text": "⭐ 4.9/5 RATED BY 12,000+ BUYERS",
+        "button_label": "JOIN 12,000+ HAPPY CUSTOMERS — BUY NOW",
+        "urgency_note": "🔥 98% of buyers re-ordered within 60 days.",
+        "show_rating": true,
+        "rating_score": "4.9/5",
+        "review_count": "12,480",
+        "bg_color": "#ffffff",
+        "text_color": "#111827",
+        "accent_color": "#f59e0b",
+        "btn_color": "#111827",
+        "btn_text_color": "#ffffff",
+        "border_radius": 16,
+        "show_trust_badges": true
+      }
+    },
+    "social_proof": {
+      "type": "wishluck-social-proof",
+      "settings": {
+        "average_score": "4.9",
+        "heading": "Real Unfiltered Reviews from Across India",
+        "subheading": "No paid influencers, no fake reviews. Verified buyers sharing their honest fit and wash experience.",
+        "bg_color": "#fffbeb",
+        "card_bg": "#ffffff",
+        "star_color": "#f59e0b",
+        "show_press_bar": true,
+        "press_label": "COVERED BY INDEPENDENT STYLE CRITICS"
+      }
+    },
+    "benefits": {
+      "type": "wishluck-benefits",
+      "settings": {
+        "badge": "WHY CUSTOMERS LOVE IT",
+        "heading": "3 Reasons People Can't Stop Wearing It",
+        "subheading": "From the substantial 280 GSM weight to the ribbed collar that refuses to stretch.",
+        "columns": "3",
+        "bg_color": "#ffffff",
+        "card_bg": "#f9fafb",
+        "text_color": "#111827",
+        "accent_color": "#d97706",
+        "border_radius": 12,
+        "show_cta": false
+      }
+    },
+    "comparison": {
+      "type": "wishluck-comparison",
+      "settings": {
+        "badge": "THE TEST",
+        "heading": "Why Customers Switched to Wishluck",
+        "subheading": "Real customer feedback on how we solved collar sagging and thin material issues.",
+        "our_brand_name": "Wishluck Heavyweight",
+        "competitor_label": "Previous Brands Tried",
+        "bg_color": "#f9fafb"
+      }
+    },
+    "faq": {
+      "type": "wishluck-faq-aeo",
+      "settings": {
+        "badge": "BUYER CONFIDENCE",
+        "heading": "Common Questions from First-Time Buyers",
+        "subheading": "Everything you need to know about doorstep exchanges, cash on delivery, and genuine sizing.",
+        "open_first": true,
+        "bg_color": "#ffffff"
+      }
+    },
+    "specs": {
+      "type": "wishluck-specs-geo",
+      "settings": {
+        "heading": "Authentic Fabric & Material Credentials",
+        "subheading": "100% Combed Cotton, 280 GSM, Made in India.",
+        "brand_name": "Wishluck",
+        "bg_color": "#f9fafb"
+      }
+    },
+    "sticky_atc": {
+      "type": "wishluck-sticky-atc",
+      "settings": {
+        "btn_text": "ORDER NOW — 4.9★ RATED",
+        "fallback_title": "Wishluck Heavyweight Tee",
+        "bg_color": "#ffffff",
+        "btn_color": "#111827",
+        "btn_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "social_proof",
+    "benefits",
+    "comparison",
+    "faq",
+    "specs",
+    "sticky_atc"
+  ]
+}
