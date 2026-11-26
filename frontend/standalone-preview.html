@@ -291,6 +291,19 @@
       const [isDark, setIsDark] = useState(false);
       const [toast, setToast] = useState('');
       const [cartCount, setCartCount] = useState(0);
+      const [vaultTab, setVaultTab] = useState('winners');
+      const [approvedWinners, setApprovedWinners] = useState([
+        {
+          id: 1,
+          title: '280 GSM Heavy French Terry Oversized Tee',
+          direction: 'Story Led',
+          category: 'Apparel',
+          price: 999,
+          timestamp: 'Earlier today',
+          signal: 'positive',
+          learning: 'High converting narrative craftsmanship hero with fabric density callout'
+        }
+      ]);
 
       // Modals
       const [showPublish, setShowPublish] = useState(false);
@@ -304,6 +317,98 @@
       const triggerToast = (msg) => {
         setToast(msg);
         setTimeout(() => setToast(''), 3200);
+      };
+
+      const handleApproveWinner = () => {
+        const dirName = direction.charAt(0).toUpperCase() + direction.slice(1) + ' Led';
+        const winner = {
+          id: Date.now(),
+          title: p.title,
+          direction: dirName,
+          category: p.category,
+          price: p.price,
+          timestamp: 'Just now',
+          signal: 'positive',
+          learning: `Validated ${dirName} layout pattern for ${p.category} with high conversion structure.`
+        };
+
+        setApprovedWinners(prev => [winner, ...prev.filter(w => !(w.title === p.title && w.direction === dirName))]);
+        confetti({ particleCount: 90, spread: 80, origin: { y: 0.7 } });
+        triggerToast(`🏆 "${p.title}" marked as Approved Winner! Opening Memory Vault...`);
+
+        fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            status: 'approved',
+            direction,
+            category: p.category,
+            reason: `Approved high converting ${direction} layout for ${p.title}`
+          })
+        }).catch(() => {});
+
+        setVaultTab('winners');
+        setTimeout(() => setShowHistory(true), 500);
+      };
+
+      const handleDownloadSvg = () => {
+        const width = 1200;
+        const height = 630;
+        const mainColor = p.brandColors.primary || '#0f172a';
+        const accentColor = '#3b82f6';
+        const titleText = p.title || 'Premium D2C Essential';
+        const priceText = p.price || 1499;
+        const imageUrl = p.heroImage || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800';
+
+        const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
+<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${mainColor}" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <clipPath id="circleClip">
+      <circle cx="${width * 0.75}" cy="${height * 0.5}" r="${height * 0.38}" />
+    </clipPath>
+  </defs>
+
+  <rect width="${width}" height="${height}" fill="url(#bgGrad)" />
+  <circle cx="200" cy="150" r="280" fill="${accentColor}" opacity="0.18" />
+  <circle cx="${width - 150}" cy="${height - 150}" r="320" fill="${accentColor}" opacity="0.22" />
+
+  <image href="${imageUrl}" x="${width * 0.45}" y="${height * 0.12}" width="${height * 0.76}" height="${height * 0.76}" preserveAspectRatio="xMidYMid slice" clip-path="url(#circleClip)" />
+  <circle cx="${width * 0.75}" cy="${height * 0.5}" r="${height * 0.38}" fill="none" stroke="${accentColor}" stroke-width="4" opacity="0.5" />
+
+  <g transform="translate(100, 160)">
+    <rect x="0" y="0" width="180" height="34" rx="17" fill="${accentColor}" />
+    <text x="90" y="22" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">LIMITED EDITION</text>
+
+    <text x="0" y="90" font-family="sans-serif" font-size="44" font-weight="bold" fill="#ffffff">${titleText.replace(/&/g, '&amp;').substring(0, 36)}</text>
+    <text x="0" y="145" font-family="sans-serif" font-size="44" font-weight="bold" fill="#ffffff">${titleText.replace(/&/g, '&amp;').substring(36, 75)}</text>
+
+    <g transform="translate(0, 210)">
+      <text x="0" y="36" font-family="sans-serif" font-size="44" font-weight="900" fill="#38bdf8">₹${priceText}</text>
+      <rect x="180" y="4" width="160" height="36" rx="18" fill="#10b981" />
+      <text x="260" y="27" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">SPECIAL OFFER</text>
+    </g>
+
+    <text x="0" y="320" font-family="sans-serif" font-size="16" fill="#94a3b8" letter-spacing="2">WISHLUCK AI • SHOPIFY CONVERSION ENGINE</text>
+  </g>
+</svg>`;
+
+        const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+        const downloadUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const filename = `${titleText.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase()}-ad-banner.svg`;
+        a.href = downloadUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(downloadUrl);
+
+        triggerToast(`✓ Downloaded ${filename} successfully!`);
+        setShowBanner(false);
       };
 
       const handleAnalyzeUrl = async (e) => {
@@ -991,13 +1096,20 @@
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => { confetti({ particleCount: 80, spread: 70 }); triggerToast('✓ Design marked as winner! Memory updated with positive signal.'); }}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm"
+                    onClick={handleApproveWinner}
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5"
                   >
-                    ✓ Approve Winner (Positive Signal)
+                    <span>✓</span> Approve Winner (Positive Signal)
                   </button>
                   <button
-                    onClick={() => triggerToast('✕ Feedback recorded: Avoid this layout density in next run.')}
+                    onClick={() => {
+                      triggerToast('✕ Feedback recorded: Negative layout signal saved in memory.');
+                      fetch('/api/feedback', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ status: 'rejected', direction, category: p.category, reason: 'Layout rejected by merchant' })
+                      }).catch(() => {});
+                    }}
                     className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-rose-600 text-xs font-bold border border-slate-200 dark:border-slate-700 transition"
                   >
                     ✕ Reject with Reason
@@ -1095,32 +1207,117 @@
                   <div className="text-sm font-bold text-slate-900 dark:text-white">{p.title}</div>
                   <div className="text-xs text-emerald-600 font-bold mt-1">SPECIAL FESTIVE DROP • 30% OFF</div>
                 </div>
-                <button onClick={() => { triggerToast('✓ Vector SVG Banner downloaded!'); setShowBanner(false); }} className="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white font-bold text-xs">
-                  Download Lossless SVG
+                <button
+                  onClick={handleDownloadSvg}
+                  className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5"
+                >
+                  <span>⬇️</span> Download Lossless SVG
                 </button>
               </div>
             </div>
           )}
 
-          {/* Modal: Category Memory Vault */}
+          {/* Modal: Category Memory Vault & Approved Winners */}
           {showHistory && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl relative max-h-[80vh] overflow-y-auto">
-                <button onClick={() => setShowHistory(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-900">✕</button>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">Category Layout Memory Vault</h3>
-                <p className="text-xs text-slate-500 mb-4">Prevents repetitive page designs by enforcing a minimum 40% structural variance:</p>
-                <div className="space-y-2.5 text-xs">
-                  {['Apparel', 'Electronics', 'Beauty & Skincare', 'Footwear', 'Home & Furniture'].map((cat, i) => (
-                    <div key={i} className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between">
-                      <div>
-                        <div className="font-bold text-slate-900 dark:text-white">{cat}</div>
-                        <div className="text-[11px] text-slate-500">4 strategic directions tracked • Anti-repeat active</div>
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[85vh] flex flex-col">
+                <button onClick={() => setShowHistory(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-900 dark:hover:text-white font-bold">✕</button>
+                
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-xl">🏆</span>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">Category Vault & Approved Winners</h3>
+                </div>
+                <p className="text-xs text-slate-500 mb-4">View your approved winning page designs, positive memory signals, and category anti-repeat variety rules.</p>
+                
+                {/* Tabs */}
+                <div className="flex items-center gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl mb-4 text-xs font-bold">
+                  <button
+                    onClick={() => setVaultTab('winners')}
+                    className={`flex-1 py-1.5 rounded-lg transition ${vaultTab === 'winners' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'}`}
+                  >
+                    🏆 Approved Winners ({approvedWinners.length})
+                  </button>
+                  <button
+                    onClick={() => setVaultTab('memory')}
+                    className={`flex-1 py-1.5 rounded-lg transition ${vaultTab === 'memory' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'}`}
+                  >
+                    🧠 Anti-Repeat Rules (5 Categories)
+                  </button>
+                </div>
+
+                {/* Tab 1: Approved Winners */}
+                {vaultTab === 'winners' && (
+                  <div className="overflow-y-auto space-y-2.5 pr-1 flex-1">
+                    {approvedWinners.length === 0 ? (
+                      <div className="text-center py-8 text-slate-400 text-xs">
+                        No approved winners yet. Click "✓ Approve Winner" on any page direction to record positive memory signals!
                       </div>
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                        ✓ Variety Guaranteed
-                      </span>
-                    </div>
-                  ))}
+                    ) : (
+                      approvedWinners.map(w => (
+                        <div key={w.id} className="p-4 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                                <span>🏆</span> {w.title}
+                              </div>
+                              <div className="flex items-center gap-2 mt-1">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                                  {w.direction}
+                                </span>
+                                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                                  Category: {w.category}
+                                </span>
+                                <span className="text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300">
+                                  ₹{w.price}
+                                </span>
+                              </div>
+                            </div>
+                            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                              ✓ Positive Signal
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-800">
+                            💡 <span className="font-semibold text-slate-700 dark:text-slate-200">Memory Learnt:</span> {w.learning}
+                          </p>
+                          <div className="text-[10px] text-slate-400 text-right">Approved: {w.timestamp}</div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                )}
+
+                {/* Tab 2: Category Anti-Repeat Memory */}
+                {vaultTab === 'memory' && (
+                  <div className="overflow-y-auto space-y-2.5 pr-1 flex-1 text-xs">
+                    {[
+                      { cat: 'Apparel', variety: '96% Divergence', pattern: 'Heavyweight GSM callouts + persistent mobile sticky ATC' },
+                      { cat: 'Electronics', variety: '89% Divergence', pattern: 'Spec comparison tables + audio driver exploded diagrams' },
+                      { cat: 'Beauty & Skincare', variety: '92% Divergence', pattern: 'Active ingredient % upfront + dermatological trial results' },
+                      { cat: 'Footwear', variety: '85% Divergence', pattern: 'Grams scale comparison + 7-day doorstep size exchange guarantee' },
+                      { cat: 'Home & Furniture', variety: '90% Divergence', pattern: '100 Nights risk-free sleep trial badge + spine contour diagrams' }
+                    ].map((item, i) => (
+                      <div key={i} className="p-3.5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-start justify-between gap-3">
+                        <div>
+                          <div className="font-bold text-slate-900 dark:text-white text-sm">{item.cat}</div>
+                          <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-1">
+                            <span className="font-semibold text-slate-700 dark:text-slate-200">Winning Rule:</span> {item.pattern}
+                          </div>
+                        </div>
+                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-900/30 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800 shrink-0">
+                          ✓ {item.variety}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                  <button
+                    onClick={() => setShowHistory(false)}
+                    className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold"
+                  >
+                    Close Vault
+                  </button>
                 </div>
               </div>
             </div>
