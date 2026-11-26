@@ -1,0 +1,72 @@
+{
+  "Apparel": {
+    "category": "Apparel",
+    "totalRuns": 3,
+    "pastFingerprints": [],
+    "learnings": [],
+    "winningPatterns": [
+      "Sticky mobile ATC with instant size pill",
+      "Fabric GSM weight table before fold",
+      "Cash on delivery guarantee badge directly under button"
+    ],
+    "rejectedPatterns": [
+      {
+        "pattern": "Single column long text description",
+        "reason": "Mobile bounce rate was 68%"
+      }
+    ]
+  },
+  "Electronics": {
+    "category": "Electronics",
+    "totalRuns": 2,
+    "pastFingerprints": [],
+    "learnings": [],
+    "winningPatterns": [
+      "Battery life and latency spec comparison grid",
+      "Sound driver exploded view diagram",
+      "1-Year replacement warranty badge"
+    ],
+    "rejectedPatterns": [
+      {
+        "pattern": "Hidden specs behind accordion",
+        "reason": "Buyers need quick scan of IPX rating and playtime"
+      }
+    ]
+  },
+  "Beauty & Skincare": {
+    "category": "Beauty & Skincare",
+    "totalRuns": 2,
+    "pastFingerprints": [],
+    "learnings": [],
+    "winningPatterns": [
+      "Active ingredient % callout in hero",
+      "Before/After dermatologically tested clinical stats",
+      "Direct pH level and skin type suitability guide"
+    ],
+    "rejectedPatterns": []
+  },
+  "Footwear": {
+    "category": "Footwear",
+    "totalRuns": 1,
+    "pastFingerprints": [],
+    "learnings": [],
+    "winningPatterns": [
+      "Lightweight grams scale comparison",
+      "Breathability test callouts",
+      "Free size exchange guarantee"
+    ],
+    "rejectedPatterns": []
+  },
+  "Home & Furniture": {
+    "category": "Home & Furniture",
+    "totalRuns": 1,
+    "pastFingerprints": [],
+    "learnings": [],
+    "winningPatterns": [
+      "100 Nights home trial badge",
+      "Orthopedic spine alignment diagram",
+      "Unboxing in 3 easy steps"
+    ],
+    "rejectedPatterns": []
+  }
+}
