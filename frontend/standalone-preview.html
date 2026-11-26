@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -314,6 +314,24 @@
 
       const p = (productKey === 'custom' && customProduct) ? customProduct : (PRODUCTS[productKey] || PRODUCTS.tshirt);
 
+      // Editable Brand Identity System (Assignment Requirement 1)
+      const [brandPrimary, setBrandPrimary] = useState(p.brandColors?.primary || '#0f172a');
+      const [brandButton, setBrandButton] = useState(p.brandColors?.button || '#0f172a');
+      const [brandHeadingFont, setBrandHeadingFont] = useState(p.brandColors?.headingFont || 'Space Grotesk');
+      const [brandTone, setBrandTone] = useState(p.brandColors?.tone || 'Understated & Premium');
+      const [brandRadius, setBrandRadius] = useState(p.brandColors?.radius || 12);
+
+      // Keep brand identity state synced whenever a product preset or custom URL is selected
+      useEffect(() => {
+        if (p && p.brandColors) {
+          setBrandPrimary(p.brandColors.primary || '#0f172a');
+          setBrandButton(p.brandColors.button || '#0f172a');
+          setBrandHeadingFont(p.brandColors.headingFont || 'Space Grotesk');
+          setBrandTone(p.brandColors.tone || 'Understated & Premium');
+          setBrandRadius(p.brandColors.radius || 12);
+        }
+      }, [productKey, customProduct]);
+
       const triggerToast = (msg) => {
         setToast(msg);
         setTimeout(() => setToast(''), 3200);
@@ -354,7 +372,7 @@
       const handleDownloadSvg = () => {
         const width = 1200;
         const height = 630;
-        const mainColor = p.brandColors.primary || '#0f172a';
+        const mainColor = brandPrimary || p.brandColors.primary || '#0f172a';
         const accentColor = '#3b82f6';
         const titleText = p.title || 'Premium D2C Essential';
         const priceText = p.price || 1499;
@@ -774,49 +792,154 @@
           <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
             {/* Top Row: Brand Palette & Competitor Insights Side-by-Side */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Left Column (1 col): Brand Style System */}
+              {/* Left Column (1 col): Editable Brand Style System */}
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Brand Identity</h3>
                     <div className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">{p.brandName}</div>
                   </div>
-                  <span className="text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-500/20">
-                    CSS Analyzed
+                  <span className="text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-500/20 flex items-center gap-1">
+                    <span>⚡</span> Editable System
                   </span>
                 </div>
 
-                <div className="space-y-3 text-xs">
+                <div className="space-y-3.5 text-xs">
+                  {/* Color Palette (Editable Pickers + Hex) */}
                   <div>
-                    <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-1.5">Color Palette</label>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Color Palette</label>
+                      <span className="text-[9px] text-slate-400">Click swatch to pick</span>
+                    </div>
                     <div className="grid grid-cols-2 gap-2">
-                      <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2">
-                        <div className="w-5 h-5 rounded border border-slate-300" style={{ backgroundColor: p.brandColors.primary }} />
-                        <div>
-                          <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200">Primary</div>
-                          <div className="text-[9px] font-mono text-slate-500">{p.brandColors.primary}</div>
+                      {/* Primary Color Picker */}
+                      <label className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition group">
+                        <div className="relative w-6 h-6 rounded-md overflow-hidden border border-slate-300 dark:border-slate-600 shadow-sm shrink-0">
+                          <input
+                            type="color"
+                            value={brandPrimary}
+                            onChange={e => setBrandPrimary(e.target.value)}
+                            className="absolute -top-3 -left-3 w-12 h-12 cursor-pointer border-0 p-0"
+                            title="Choose primary brand color"
+                          />
                         </div>
-                      </div>
-                      <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2">
-                        <div className="w-5 h-5 rounded border border-slate-300" style={{ backgroundColor: p.brandColors.button }} />
-                        <div>
-                          <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200">Button</div>
-                          <div className="text-[9px] font-mono text-slate-500">{p.brandColors.button}</div>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200 leading-none mb-1">Primary</div>
+                          <input
+                            type="text"
+                            value={brandPrimary}
+                            onChange={e => setBrandPrimary(e.target.value)}
+                            className="w-full text-[10px] font-mono uppercase bg-transparent text-slate-600 dark:text-slate-300 focus:outline-none focus:text-indigo-600 font-bold"
+                            maxLength={7}
+                          />
                         </div>
-                      </div>
+                      </label>
+
+                      {/* Button Color Picker */}
+                      <label className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition group">
+                        <div className="relative w-6 h-6 rounded-md overflow-hidden border border-slate-300 dark:border-slate-600 shadow-sm shrink-0">
+                          <input
+                            type="color"
+                            value={brandButton}
+                            onChange={e => setBrandButton(e.target.value)}
+                            className="absolute -top-3 -left-3 w-12 h-12 cursor-pointer border-0 p-0"
+                            title="Choose ATC button color"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200 leading-none mb-1">Button</div>
+                          <input
+                            type="text"
+                            value={brandButton}
+                            onChange={e => setBrandButton(e.target.value)}
+                            className="w-full text-[10px] font-mono uppercase bg-transparent text-slate-600 dark:text-slate-300 focus:outline-none focus:text-indigo-600 font-bold"
+                            maxLength={7}
+                          />
+                        </div>
+                      </label>
                     </div>
                   </div>
 
+                  {/* Shopify Font Library Mapping (Editable Dropdown) */}
                   <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                    <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">Shopify Font Library Mapping</label>
-                    <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                      {p.brandColors.headingFont} <span className="text-slate-400 text-[10px]">(Headings)</span> + {p.brandColors.bodyFont} <span className="text-slate-400 text-[10px]">(Body)</span>
+                    <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-1.5">Shopify Font Library Mapping</label>
+                    <select
+                      value={brandHeadingFont}
+                      onChange={e => setBrandHeadingFont(e.target.value)}
+                      className="w-full p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                    >
+                      <option value="Space Grotesk">Space Grotesk (Headings) + Plus Jakarta Sans (Body)</option>
+                      <option value="Playfair Display">Playfair Display (Headings) + Inter (Body)</option>
+                      <option value="Assistant">Assistant (Headings) + Plus Jakarta Sans (Body)</option>
+                      <option value="Plus Jakarta Sans">Plus Jakarta Sans (Headings) + Inter (Body)</option>
+                      <option value="Montserrat">Montserrat (Headings) + Plus Jakarta Sans (Body)</option>
+                      <option value="Inter">Inter (Headings) + Inter (Body)</option>
+                    </select>
+                  </div>
+
+                  {/* Tone Profile (Editable Dropdown) */}
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs gap-2">
+                    <span className="text-slate-500 dark:text-slate-400 font-semibold shrink-0">Tone Profile:</span>
+                    <select
+                      value={brandTone}
+                      onChange={e => setBrandTone(e.target.value)}
+                      className="p-1 px-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer text-right"
+                    >
+                      <option value="Understated & Premium">Understated & Premium</option>
+                      <option value="Bold & Impactful">Bold & Impactful</option>
+                      <option value="Clean & Minimal">Clean & Minimal</option>
+                      <option value="Vibrant & High-Energy">Vibrant & High-Energy</option>
+                      <option value="Therapeutic & Calm">Therapeutic & Calm</option>
+                      <option value="Technical & Authoritative">Technical & Authoritative</option>
+                    </select>
+                  </div>
+
+                  {/* Corner Radius Controls */}
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                    <span className="text-slate-500 dark:text-slate-400 font-semibold">Corner Radius:</span>
+                    <div className="flex gap-1">
+                      {[
+                        { label: 'Sharp', val: 4 },
+                        { label: 'Smooth', val: 12 },
+                        { label: 'Pill', val: 24 }
+                      ].map(r => (
+                        <button
+                          key={r.val}
+                          type="button"
+                          onClick={() => setBrandRadius(r.val)}
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold border transition ${
+                            brandRadius === r.val
+                              ? 'bg-slate-900 text-white dark:bg-indigo-600 border-slate-900 dark:border-indigo-600 shadow-sm'
+                              : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300'
+                          }`}
+                        >
+                          {r.label} ({r.val}px)
+                        </button>
+                      ))}
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                    <span className="text-slate-500 dark:text-slate-400">Tone Profile:</span>
-                    <span className="font-bold text-slate-900 dark:text-white">{p.brandColors.tone}</span>
+                  {/* Reset Defaults and Live Phone Synced Status */}
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                      Live Phone Synced
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBrandPrimary(p.brandColors.primary);
+                        setBrandButton(p.brandColors.button);
+                        setBrandHeadingFont(p.brandColors.headingFont);
+                        setBrandTone(p.brandColors.tone);
+                        setBrandRadius(p.brandColors.radius || 12);
+                        triggerToast('↺ Reset brand identity to default CSS values');
+                      }}
+                      className="text-[10px] font-bold text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+                      title="Reset colors and fonts to original extracted CSS values"
+                    >
+                      ↺ Reset Defaults
+                    </button>
                   </div>
                 </div>
               </div>
@@ -923,7 +1046,10 @@
                   </div>
 
                   {/* Announcement Bar */}
-                  <div className="bg-slate-900 text-white text-[11px] font-bold py-1.5 px-4 text-center tracking-wide">
+                  <div
+                    style={{ backgroundColor: brandPrimary }}
+                    className="text-white text-[11px] font-bold py-1.5 px-4 text-center tracking-wide transition-colors"
+                  >
                     ⚡ FREE EXPRESS SHIPPING & CASH ON DELIVERY ACROSS INDIA
                   </div>
 
@@ -937,7 +1063,10 @@
                           alt={p.title}
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute top-3 left-3 bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                        <span
+                          style={{ backgroundColor: brandPrimary, borderRadius: `${Math.min(brandRadius, 16)}px` }}
+                          className="absolute top-3 left-3 text-white text-[10px] font-bold px-2.5 py-1 uppercase tracking-wider shadow-sm transition-all"
+                        >
                           {p.badge}
                         </span>
                       </div>
@@ -964,9 +1093,15 @@
                     <div>
                       <div className="flex items-center gap-1.5 text-xs text-amber-500 font-bold mb-1">
                         ★★★★★ <span className="text-slate-900 font-extrabold">4.9/5</span> <span className="text-slate-400 font-normal">(1,240 verified buyers)</span>
+                        <span className="ml-auto text-[9px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">
+                          {brandTone}
+                        </span>
                       </div>
 
-                      <h1 className="text-xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                      <h1
+                        style={{ fontFamily: `'${brandHeadingFont}', sans-serif` }}
+                        className="text-xl font-extrabold text-slate-900 tracking-tight leading-snug transition-all"
+                      >
                         {direction === 'story' && `The Crafted ${p.title}`}
                         {direction === 'benefit' && `Engineered Precision: ${p.title}`}
                         {direction === 'social' && `India's #1 Rated ${p.title}`}
@@ -1008,8 +1143,8 @@
                       {/* Main Add to Cart Button */}
                       <button
                         onClick={handleAddToCart}
-                        style={{ backgroundColor: p.brandColors.button, color: p.brandColors.buttonText }}
-                        className="w-full font-bold py-3.5 rounded-xl shadow-md hover:brightness-110 active:scale-[0.99] transition flex items-center justify-center gap-2 text-sm mt-3"
+                        style={{ backgroundColor: brandButton, color: p.brandColors.buttonText || '#ffffff', borderRadius: `${brandRadius}px` }}
+                        className="w-full font-bold py-3.5 shadow-md hover:brightness-110 active:scale-[0.99] transition flex items-center justify-center gap-2 text-sm mt-3"
                       >
                         <span>ADD TO CART — GET 30% OFF</span>
                         <span>🛒</span>
@@ -1082,8 +1217,8 @@
                       </div>
                       <button
                         onClick={handleAddToCart}
-                        style={{ backgroundColor: p.brandColors.button, color: p.brandColors.buttonText }}
-                        className="text-xs font-bold px-4 py-2 rounded-lg shadow-sm"
+                        style={{ backgroundColor: brandButton, color: p.brandColors.buttonText || '#ffffff', borderRadius: `${Math.max(6, brandRadius - 4)}px` }}
+                        className="text-xs font-bold px-4 py-2 shadow-sm hover:brightness-110 active:scale-[0.98] transition"
                       >
                         QUICK BUY ⚡
                       </button>
