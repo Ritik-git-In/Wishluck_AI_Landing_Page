@@ -1,7 +1,7 @@
 {
   "Apparel": {
     "category": "Apparel",
-    "totalRuns": 19,
+    "totalRuns": 23,
     "pastFingerprints": [
       {
         "sectionOrder": [
@@ -138,6 +138,278 @@
         "typographyRhythm": "modern-sans",
         "trustBadgePosition": "below-atc",
         "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-comparison",
+          "wishluck-benefits",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-specs-geo",
+          "wishluck-social-proof",
+          "wishluck-faq-aeo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "story-split",
+        "colorDominance": "light",
+        "atcPosition": "immediate",
+        "typographyRhythm": "editorial",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "editorial-quote"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-benefits",
+          "wishluck-specs-geo",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-social-proof",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "high-contrast-grid",
+        "colorDominance": "dark",
+        "atcPosition": "two-step",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "above-atc",
+        "socialProofStyle": "compact-stars"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-social-proof",
+          "wishluck-benefits",
+          "wishluck-comparison",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "social-hero",
+        "colorDominance": "vibrant",
+        "atcPosition": "floating",
+        "typographyRhythm": "modern-sans",
+        "trustBadgePosition": "sticky",
+        "socialProofStyle": "ugc-wall"
+      },
+      {
+        "sectionOrder": [
+          "wishluck-hero",
+          "wishluck-offer-pricing",
+          "wishluck-comparison",
+          "wishluck-benefits",
+          "wishluck-faq-aeo",
+          "wishluck-specs-geo",
+          "wishluck-sticky-atc"
+        ],
+        "heroType": "deal-banner",
+        "colorDominance": "minimal",
+        "atcPosition": "tiered",
+        "typographyRhythm": "bold-impact",
+        "trustBadgePosition": "below-atc",
+        "socialProofStyle": "ugc-wall"
       },
       {
         "sectionOrder": [
@@ -1260,12 +1532,24 @@
       "Direction: story approved for Apparel",
       "Direction: story approved for Apparel",
       "Direction: story approved for Apparel",
+      "Direction: story approved for Apparel",
+      "Direction: story approved for Apparel",
+      "Direction: story approved for Apparel",
+      "Direction: story approved for Apparel",
       "Direction: story approved for Apparel"
     ],
     "rejectedPatterns": [
       {
         "pattern": "Single column long text description",
         "reason": "Mobile bounce rate was 68%"
+      },
+      {
+        "pattern": "Direction: offer",
+        "reason": "Countdown timer was placed above social proof badges"
+      },
+      {
+        "pattern": "Direction: offer",
+        "reason": "Countdown timer was placed above social proof badges"
       },
       {
         "pattern": "Direction: offer",

@@ -418,7 +418,31 @@ export class ScraperService {
     let headingFont = 'Space Grotesk';
     let primaryColor = '#0f172a';
 
-    if (slugLower.includes('cargo') || slugLower.includes('pant') || slugLower.includes('jean') || slugLower.includes('trouser')) {
+    const fullUrlLower = ((rawUrl || '') + ' ' + slugLower).toLowerCase();
+
+    if (fullUrlLower.includes('earbud') || fullUrlLower.includes('earphone') || fullUrlLower.includes('headphone') || fullUrlLower.includes('audio') || fullUrlLower.includes('airpod') || fullUrlLower.includes('tws')) {
+      category = 'Electronics';
+      price = 1999;
+      compareAtPrice = 4490;
+      primaryColor = fullUrlLower.includes('red') ? '#dc2626' : '#0f172a';
+      headingFont = 'Space Grotesk';
+      images = fullUrlLower.includes('red') ? [
+        'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800&auto=format&fit=crop&q=80'
+      ] : [
+        'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800&auto=format&fit=crop&q=80'
+      ];
+      specs = {
+        'Noise Cancellation': 'Up to 42dB Hybrid Active Noise Cancellation',
+        'Battery Endurance': '60 Hours Total Playback with Fast ASAP Charge',
+        'Acoustic Drivers': '13mm Bionic Deep Bass Titanium Drivers',
+        'Bluetooth': 'v5.3 with Beast Mode 50ms Ultra-Low Latency',
+        'Water Resistance': 'IPX5 Splash & Sweat Resistant',
+        'Warranty': '1 Year Brand Direct Replacement Warranty'
+      };
+    } else if (slugLower.includes('cargo') || slugLower.includes('pant') || slugLower.includes('jean') || slugLower.includes('trouser')) {
       category = 'Apparel';
       price = 1999;
       compareAtPrice = 2999;

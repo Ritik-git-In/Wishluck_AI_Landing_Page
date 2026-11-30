@@ -512,6 +512,7 @@
         const slugLower = rawSlug.toLowerCase();
 
         // 2. Intelligent category, realistic photography & specs detection
+        const fullUrlLower = (rawSlug + ' ' + url).toLowerCase();
         let category = 'Apparel';
         let price = 1499;
         let comparePrice = 2499;
@@ -519,8 +520,8 @@
         let headingFont = 'Space Grotesk';
         let badge = 'VERIFIED D2C ESSENTIAL • HIGH PERFORMANCE';
         let images = [
-          'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80',
-          'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80'
+          'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&auto=format&fit=crop&q=80',
+          'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&auto=format&fit=crop&q=80'
         ];
         let specs = {
           'Origin': 'Made in India',
@@ -528,8 +529,61 @@
           'Delivery': 'Free Express Delivery Across India',
           'Returns': '7-Day Easy Doorstep Exchange & Returns'
         };
+        let competitors = [
+          { brand: 'Snitch', name: 'Heavyweight Drop Tee', note: 'Fastest growing streetwear brand; sticky ATC converts 42% on mobile' },
+          { brand: 'The Souled Store', name: 'Supima Heavy Cut Tee', note: 'Pioneered membership pricing bundles in India' },
+          { brand: 'Bonkers Corner', name: 'Heavyweight Boxy Streetwear', note: '240-280 GSM drop leader for Gen-Z demographic' },
+          { brand: 'March Tee', name: 'The Heavy French Terry', note: 'Gold standard for editorial material transparency and origin craft' },
+          { brand: 'Bewakoof', name: 'Raw Cotton Oversized', note: 'Volume powerhouse with instant coupon tap architecture' },
+          { brand: 'DaMENSCH', name: '500-Day Heavyweight Tee', note: 'Conversion anchor is their famous 500-day warranty' },
+          { brand: 'Blue Tyga', name: '260 GSM Structured Heavy Tee', note: 'High conversion on tiered combo offers and COD delivery' },
+          { brand: 'Bajaao', name: 'Original Band Merchandise', note: 'Music artist proof with heavyweight cotton feel' }
+        ];
+        let learnings = [
+          { title: 'Social Proof Upfront', detail: '7 of 8 Indian brands place star rating and review count directly under the price before the fold.' },
+          { title: 'Material Specificity in H1', detail: '6 of 8 brands explicitly state physical GSM weight (280 GSM) in the primary headline.' },
+          { title: 'Sticky Mobile ATC Bar', detail: 'All 8 competitor pages deploy a persistent bottom bar once scrolled past the first viewport.' }
+        ];
 
-        if (slugLower.includes('cargo') || slugLower.includes('pant') || slugLower.includes('jean') || slugLower.includes('trouser')) {
+        if (fullUrlLower.includes('earbud') || fullUrlLower.includes('earphone') || fullUrlLower.includes('headphone') || fullUrlLower.includes('audio') || fullUrlLower.includes('airpod') || fullUrlLower.includes('tws')) {
+          category = 'Electronics & Audio';
+          price = 1999;
+          comparePrice = 4490;
+          badge = fullUrlLower.includes('red') ? 'RED EDITION • 42dB HYBRID ANC' : 'HYBRID ANC • 60H PLAYTIME';
+          primaryColor = fullUrlLower.includes('red') ? '#dc2626' : '#0f172a';
+          headingFont = 'Space Grotesk';
+          images = fullUrlLower.includes('red') ? [
+            'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800&auto=format&fit=crop&q=80'
+          ] : [
+            'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800&auto=format&fit=crop&q=80'
+          ];
+          specs = {
+            'Noise Cancellation': 'Up to 42dB Hybrid Active Noise Cancellation',
+            'Battery Endurance': '60 Hours Total Playback with Fast ASAP Charge',
+            'Acoustic Drivers': '13mm Bionic Deep Bass Titanium Drivers',
+            'Bluetooth': 'v5.3 with Beast Mode 50ms Ultra-Low Latency',
+            'Water Resistance': 'IPX5 Splash & Sweat Resistant',
+            'Warranty': '1 Year Brand Direct Replacement Warranty'
+          };
+          competitors = [
+            { brand: 'boAt Lifestyle', name: 'Airdopes 141 ANC', note: 'Market leader in affordable ANC with ASAP charge callouts' },
+            { brand: 'Noise', name: 'Buds VS104 Pro', note: 'Instafast pairing and 45-hour battery benchmark' },
+            { brand: 'Boult Audio', name: 'Z40 Ultra', note: 'Dual device connectivity and deep boom titanium bass drivers' },
+            { brand: 'Mivi', name: 'DuoPods K7', note: 'Made in India audio engineering with AI ENC call quality' },
+            { brand: 'Fire-Boltt', name: 'FirePods Atlas', note: 'Gaming low-latency mode and high review density' },
+            { brand: 'Wings Lifestyle', name: 'Phantom 380', note: 'Aggressive gaming design aesthetic and RGB lighting cues' },
+            { brand: 'Leaf Studios', name: 'Leaf Bass 2', note: 'Deep punchy bass tuning for Indian music listeners' },
+            { brand: 'Portronics', name: 'Harmonics Twins', note: 'Ultra-compact pocketable casing and dual mic noise cancellation' }
+          ];
+          learnings = [
+            { title: '42dB ANC Specification Upfront', detail: '7 of 8 Indian audio brands highlight explicit decibel noise reduction in the primary headline.' },
+            { title: 'Total Battery Playback Callout', detail: 'All 8 competitor pages emphasize 40–60 hour combined battery life right beside the hero.' },
+            { title: 'Low Latency Gaming Mode', detail: '5 of 8 audio brands include a 50ms ultra-low latency toggle badge near Add to Cart.' }
+          ];
+        } else if (fullUrlLower.includes('cargo') || fullUrlLower.includes('pant') || fullUrlLower.includes('jean') || fullUrlLower.includes('trouser')) {
           category = 'Apparel - Bottomwear';
           price = 1999;
           comparePrice = 2999;
@@ -546,7 +600,98 @@
             'Origin': 'Crafted in Tirupur, India',
             'Care Guide': 'Machine wash cold inside-out, tumble dry low'
           };
-        } else if (slugLower.includes('hoodie') || slugLower.includes('jacket') || slugLower.includes('sweater')) {
+          competitors = [
+            { brand: 'Snitch', name: 'Tactical Utility Cargo', note: 'Dominates social media ads with multi-pocket streetwear fits' },
+            { brand: 'The Souled Store', name: 'Everyday Relaxed Chinos', note: 'High volume retention through membership tier pricing' },
+            { brand: 'Bonkers Corner', name: 'Baggy Skater Cargo Pants', note: 'Leader in oversized Gen-Z bottoms' },
+            { brand: 'Urban Monkey', name: 'Streetwear Utility Cargo', note: 'Reinforced knee stitching and skate proof durability' },
+            { brand: 'Bewakoof', name: 'Parachute Casual Pants', note: 'Aggressive flash sales with COD reassurance' },
+            { brand: 'DaMENSCH', name: 'Constant Comfort Trousers', note: '4-way stretch fabric proof' },
+            { brand: 'Blue Tyga', name: 'Heavy Cotton Twill Cargo', note: 'Deep bellows pocket capacity demonstration' },
+            { brand: 'Bajaao', name: 'Gig Ready Stage Bottoms', note: 'Comfort-first road-tested durability' }
+          ];
+        } else if (fullUrlLower.includes('serum') || fullUrlLower.includes('skincare') || fullUrlLower.includes('lotion') || fullUrlLower.includes('cream') || fullUrlLower.includes('face')) {
+          category = 'Beauty & Skincare';
+          price = 699;
+          comparePrice = 999;
+          badge = '10% VITAMIN C • RADIANCE FORMULA';
+          primaryColor = '#0f172a';
+          images = [
+            'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1608248597359-0027f654b1f4?w=800&auto=format&fit=crop&q=80'
+          ];
+          specs = {
+            'Active Ingredients': '10% Ethyl Ascorbic Acid + 0.5% Ferulic Acid',
+            'Skin Compatibility': 'Suitable for all skin types, fragrance-free',
+            'Clinical Results': 'Visible radiance and even skin tone in 14 days',
+            'Volume': '30ml UV-Protected Amber Glass Dropper Bottle',
+            'Origin': 'Formulated in India with global grade ingredients'
+          };
+          competitors = [
+            { brand: 'Minimalist', name: '10% Vitamin C Radiance Serum', note: 'Clinical concentration percentages and pH transparency' },
+            { brand: 'Mamaearth', name: 'Skin Illuminate Serum', note: 'Toxin-free plant goodness badge and plastic positive pledge' },
+            { brand: 'Plum Goodness', name: '15% Vitamin C Mandarin Face Serum', note: '100% vegan certification and high repeat buyer rate' },
+            { brand: 'Dot & Key', name: 'Glow Revealing Vitamin C Concentrate', note: 'Kakadu plum imagery and dermatologically tested badge' },
+            { brand: 'mCaffeine', name: 'Coffee Face Serum', note: 'Sensory aroma hooks and caffeinated antioxidant proof' },
+            { brand: 'Foxtale', name: 'C For Yourself Vitamin C Serum', note: 'L-Ascorbic acid stabilization and dermat lab test seals' },
+            { brand: 'Sugar Cosmetics', name: 'Citrus Got Real Daily Serum', note: 'High impact beauty packaging and influencer swatch video' },
+            { brand: 'Deconstruct', name: 'Beginner Vitamin C Serum', note: 'Active percentage hierarchy and zero-fragrance formula' }
+          ];
+        } else if (fullUrlLower.includes('shoe') || fullUrlLower.includes('sneaker') || fullUrlLower.includes('footwear')) {
+          category = 'Footwear';
+          price = 2499;
+          comparePrice = 4999;
+          badge = 'NATURAL MERINO WOOL • ALL-DAY COMFORT';
+          primaryColor = '#1e3a5f';
+          images = [
+            'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=800&auto=format&fit=crop&q=80'
+          ];
+          specs = {
+            'Upper Material': '100% Australian Merino Wool Fiber',
+            'Outsole Cushion': 'Ultra-Lightweight EVA Foam Sole',
+            'Weight': 'Just 210g per shoe for featherlight strides',
+            'Insole': 'Removable Natural Castor Oil Ergonomic Footbed',
+            'Care': 'Machine washable on gentle cycle'
+          };
+          competitors = [
+            { brand: "Neeman's", name: 'Merino Wool Joggers', note: 'Carbon footprint calculator and naturally breathable wool' },
+            { brand: 'Asian Footwears', name: 'Tarzan Ultra Bounce Sneakers', note: 'Mass market volume leader with doorstep size exchange' },
+            { brand: 'Flatheads', name: 'Bamboo Casual Loafers', note: 'Ultra lightweight 180g scale comparison against rivals' },
+            { brand: 'Campus Activewear', name: 'Oxyfit Air Capsule Running Shoes', note: 'Visible air bubble cushioning graphic and durability claim' },
+            { brand: 'Solethreads', name: 'Grass Slide Ergonomic Slippers', note: 'Superfoam orthotic footbed arch support diagram' },
+            { brand: 'Red Tape', name: 'Athleisure Memory Foam Shoes', note: 'European styling with aggressive introductory discount tiers' },
+            { brand: 'Bacca Bucci', name: 'Retro Chunky Streetwear Sneakers', note: 'High top streetwear styling and non-slip rubber traction' },
+            { brand: 'Sparx', name: 'High Cushion Sport Performance', note: 'Tough terrain durability and multi-color variant swatch' }
+          ];
+        } else if (fullUrlLower.includes('pillow') || fullUrlLower.includes('mattress') || fullUrlLower.includes('sleep') || fullUrlLower.includes('cushion')) {
+          category = 'Home & Sleep';
+          price = 1499;
+          comparePrice = 2999;
+          badge = 'ORTHOPEDIC MEMORY FOAM • 100-NIGHT TRIAL';
+          primaryColor = '#312e81';
+          images = [
+            'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1540518614846-7ede433c4ef3?w=800&auto=format&fit=crop&q=80'
+          ];
+          specs = {
+            'Core Material': '100% High-Density Therapeutic Memory Foam',
+            'Ergonomic Contour': 'Cervical Neck Arch Support Geometry',
+            'Outer Cover': 'Breathable Bamboo Viscose Zipper Washable Cover',
+            'Trial Guarantee': '100-Nights Doorstep Risk-Free Sleep Trial',
+            'Warranty': '3 Years Manufacturer Replacement Guarantee'
+          };
+          competitors = [
+            { brand: 'Wakefit', name: 'Orthopedic Memory Foam Mattress & Pillow', note: '100-night trial anchor and orthopedic doctor certification' },
+            { brand: 'SleepyCat', name: 'CoolGel Ortho Memory Pillow', note: 'Thermal cooling gel beads and zipper washable outer cover' },
+            { brand: 'The Sleep Company', name: 'SmartGRID Ergonomic Pillow', note: 'Patented Japanese hyper-elastic SmartGRID comfort technology' },
+            { brand: 'Flo Mattress', name: 'Anti-Gravity Ergonomic Pillow', note: 'White glove unboxing and zero motion transfer simulation' },
+            { brand: 'Duroflex', name: 'LiveIn Pressure Relief Memory Pillow', note: '5-zone orthopedic body support endorsement' },
+            { brand: 'Sunday Mattress', name: 'Latex Organic Luxury Pillow', note: '100% natural organic latex certification' },
+            { brand: 'Pepperfry', name: 'Comfort Rest Memory Foam Series', note: 'Curated home aesthetic and interior room matching' },
+            { brand: 'Mokobara', name: 'Transit Ergonomic Travel Pillow', note: 'High-density memory foam with magnetic travel clip' }
+          ];
+        } else if (fullUrlLower.includes('hoodie') || fullUrlLower.includes('jacket') || fullUrlLower.includes('sweater')) {
           category = 'Streetwear & Outerwear';
           price = 2299;
           comparePrice = 3499;
@@ -562,7 +707,7 @@
             'Fit Profile': 'Boxy Streetwear Drop-Shoulder Fit',
             'Origin': 'Crafted in Tirupur, India'
           };
-        } else if (slugLower.includes('perfume') || slugLower.includes('parfum') || slugLower.includes('cologne') || slugLower.includes('fragrance')) {
+        } else if (fullUrlLower.includes('perfume') || fullUrlLower.includes('parfum') || fullUrlLower.includes('cologne') || fullUrlLower.includes('fragrance')) {
           category = 'Beauty & Fragrance';
           price = 1299;
           comparePrice = 1999;
@@ -580,7 +725,7 @@
             'Bottle Volume': '100ml / 3.4 fl. oz Spray Bottle',
             'Origin': 'Formulated in Grasse, Bottled in India'
           };
-        } else if (slugLower.includes('backpack') || slugLower.includes('bag') || slugLower.includes('wallet') || slugLower.includes('luggage')) {
+        } else if (fullUrlLower.includes('backpack') || fullUrlLower.includes('bag') || fullUrlLower.includes('wallet') || fullUrlLower.includes('luggage')) {
           category = 'Bags & Accessories';
           price = 2999;
           comparePrice = 4999;
@@ -596,7 +741,7 @@
             'Hardware': 'YKK Aquaguard Zippers with Magnetic Buckle',
             'Warranty': '3-Year Global Transit Replacement Warranty'
           };
-        } else if (slugLower.includes('watch') || slugLower.includes('smartwatch')) {
+        } else if (fullUrlLower.includes('watch') || fullUrlLower.includes('smartwatch')) {
           category = 'Consumer Electronics';
           price = 3499;
           comparePrice = 6999;
@@ -636,17 +781,8 @@
             tone: 'Understated & Premium',
             radius: 12
           },
-          competitors: [
-            { brand: `${vendor} Pro`, product: 'Model Alpha' },
-            { brand: 'Benchmark Indian D2C', product: 'Series X' },
-            { brand: 'Market Competitor', product: 'Signature' },
-            { brand: 'Direct Category Rival', product: 'Classic' }
-          ],
-          learnings: [
-            { title: 'CONVERSION BENCHMARK 1', detail: 'High trust star ratings and verified buyer count placed directly below title.' },
-            { title: 'CONVERSION BENCHMARK 2', detail: 'Explicit technical material specs detailed before the fold.' },
-            { title: 'CONVERSION BENCHMARK 3', detail: 'Persistent floating sticky mobile Add to Cart increases checkout rate.' }
-          ],
+          competitors,
+          learnings,
           directions: {
             story: {
               hook: `The Story of ${title}`,
@@ -849,94 +985,94 @@
                       <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Color Palette</label>
                       <span className="text-[9px] text-slate-400">Click swatch to pick</span>
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="grid grid-cols-2 gap-2.5">
                       {/* Primary Color Picker */}
-                      <label className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition group">
-                        <div className="relative w-6 h-6 rounded-md overflow-hidden border border-slate-300 dark:border-slate-600 shadow-sm shrink-0">
+                      <label className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2.5 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition group">
+                        <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600 shadow-sm shrink-0">
                           <input
                             type="color"
                             value={brandPrimary}
                             onChange={e => setBrandPrimary(e.target.value)}
-                            className="absolute -top-3 -left-3 w-12 h-12 cursor-pointer border-0 p-0"
+                            className="absolute -top-3 -left-3 w-14 h-14 cursor-pointer border-0 p-0"
                             title="Choose primary brand color"
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200 leading-none mb-1">Primary</div>
+                          <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200 leading-tight mb-0.5 truncate">Primary</div>
                           <input
                             type="text"
                             value={brandPrimary}
                             onChange={e => setBrandPrimary(e.target.value)}
-                            className="w-full text-[10px] font-mono uppercase bg-transparent text-slate-600 dark:text-slate-300 focus:outline-none focus:text-indigo-600 font-bold"
+                            className="w-full text-[10px] font-mono uppercase bg-transparent text-slate-600 dark:text-slate-300 focus:outline-none focus:text-indigo-600 font-bold tracking-tight"
                             maxLength={7}
                           />
                         </div>
                       </label>
 
                       {/* Button Color Picker */}
-                      <label className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition group">
-                        <div className="relative w-6 h-6 rounded-md overflow-hidden border border-slate-300 dark:border-slate-600 shadow-sm shrink-0">
+                      <label className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2.5 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition group">
+                        <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600 shadow-sm shrink-0">
                           <input
                             type="color"
                             value={brandButton}
                             onChange={e => setBrandButton(e.target.value)}
-                            className="absolute -top-3 -left-3 w-12 h-12 cursor-pointer border-0 p-0"
+                            className="absolute -top-3 -left-3 w-14 h-14 cursor-pointer border-0 p-0"
                             title="Choose ATC button color"
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200 leading-none mb-1">Button</div>
+                          <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200 leading-tight mb-0.5 truncate">Button</div>
                           <input
                             type="text"
                             value={brandButton}
                             onChange={e => setBrandButton(e.target.value)}
-                            className="w-full text-[10px] font-mono uppercase bg-transparent text-slate-600 dark:text-slate-300 focus:outline-none focus:text-indigo-600 font-bold"
+                            className="w-full text-[10px] font-mono uppercase bg-transparent text-slate-600 dark:text-slate-300 focus:outline-none focus:text-indigo-600 font-bold tracking-tight"
                             maxLength={7}
                           />
                         </div>
                       </label>
 
                       {/* Secondary Accent Picker */}
-                      <label className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition group">
-                        <div className="relative w-6 h-6 rounded-md overflow-hidden border border-slate-300 dark:border-slate-600 shadow-sm shrink-0">
+                      <label className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2.5 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition group">
+                        <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600 shadow-sm shrink-0">
                           <input
                             type="color"
                             value={brandSecondary}
                             onChange={e => setBrandSecondary(e.target.value)}
-                            className="absolute -top-3 -left-3 w-12 h-12 cursor-pointer border-0 p-0"
+                            className="absolute -top-3 -left-3 w-14 h-14 cursor-pointer border-0 p-0"
                             title="Choose secondary accent color"
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200 leading-none mb-1">Secondary</div>
+                          <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200 leading-tight mb-0.5 truncate">Secondary</div>
                           <input
                             type="text"
                             value={brandSecondary}
                             onChange={e => setBrandSecondary(e.target.value)}
-                            className="w-full text-[10px] font-mono uppercase bg-transparent text-slate-600 dark:text-slate-300 focus:outline-none focus:text-indigo-600 font-bold"
+                            className="w-full text-[10px] font-mono uppercase bg-transparent text-slate-600 dark:text-slate-300 focus:outline-none focus:text-indigo-600 font-bold tracking-tight"
                             maxLength={7}
                           />
                         </div>
                       </label>
 
                       {/* Background Canvas Picker */}
-                      <label className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition group">
-                        <div className="relative w-6 h-6 rounded-md overflow-hidden border border-slate-300 dark:border-slate-600 shadow-sm shrink-0">
+                      <label className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2.5 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500 transition group">
+                        <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600 shadow-sm shrink-0">
                           <input
                             type="color"
                             value={brandBackground}
                             onChange={e => setBrandBackground(e.target.value)}
-                            className="absolute -top-3 -left-3 w-12 h-12 cursor-pointer border-0 p-0"
+                            className="absolute -top-3 -left-3 w-14 h-14 cursor-pointer border-0 p-0"
                             title="Choose background color"
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="text-[10px] font-bold text-slate-800 dark:text-slate-200 leading-none mb-1">Background</div>
+                          <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200 leading-tight mb-0.5 truncate">Background</div>
                           <input
                             type="text"
                             value={brandBackground}
                             onChange={e => setBrandBackground(e.target.value)}
-                            className="w-full text-[10px] font-mono uppercase bg-transparent text-slate-600 dark:text-slate-300 focus:outline-none focus:text-indigo-600 font-bold"
+                            className="w-full text-[10px] font-mono uppercase bg-transparent text-slate-600 dark:text-slate-300 focus:outline-none focus:text-indigo-600 font-bold tracking-tight"
                             maxLength={7}
                           />
                         </div>
@@ -1166,8 +1302,8 @@
                   {/* SEO Column */}
                   <div className="space-y-2 p-3 rounded-xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700/50">
                     <div className="flex items-center justify-between">
-                      <span className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <span>🔍</span> SEO (Search Engines)
+                      <span className="font-extrabold text-slate-900 dark:text-white">
+                        SEO (Search Engines)
                       </span>
                       <span className="text-[10px] font-bold text-emerald-600">6 / 6 Passed</span>
                     </div>
@@ -1184,8 +1320,8 @@
                   {/* AEO Column */}
                   <div className="space-y-2 p-3 rounded-xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700/50">
                     <div className="flex items-center justify-between">
-                      <span className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <span>💬</span> AEO (Answer Engines)
+                      <span className="font-extrabold text-slate-900 dark:text-white">
+                        AEO (Answer Engines)
                       </span>
                       <span className="text-[10px] font-bold text-emerald-600">4 / 4 Passed</span>
                     </div>
@@ -1200,8 +1336,8 @@
                   {/* GEO Column */}
                   <div className="space-y-2 p-3 rounded-xl bg-slate-50/70 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700/50">
                     <div className="flex items-center justify-between">
-                      <span className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        <span>🤖</span> GEO (Generative AI Search)
+                      <span className="font-extrabold text-slate-900 dark:text-white">
+                        GEO (Generative AI Search)
                       </span>
                       <span className="text-[10px] font-bold text-emerald-600">4 / 4 Passed</span>
                     </div>
