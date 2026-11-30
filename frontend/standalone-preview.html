@@ -478,17 +478,45 @@
         setIsAnalyzing(true);
         triggerToast('⚡ Crawling product URL & synthesizing custom landing pages...');
 
-        // 1. Parse domain & slug from URL
+        // 1. Parse domain & slug intelligently from URL (Shopify, Meesho, Amazon, Flipkart, Myntra, etc.)
         let rawSlug = 'custom-product';
         let domain = 'store';
+        let parts = [];
         try {
           const parsed = new URL(url.startsWith('http') ? url : `https://${url}`);
           domain = parsed.hostname.replace(/^www\./, '').split('.')[0];
-          const parts = parsed.pathname.split('/').filter(Boolean);
-          rawSlug = parts[parts.length - 1] || 'custom-product';
+          parts = parsed.pathname.split('/').filter(Boolean);
         } catch {
-          const parts = url.split('/').filter(Boolean);
-          rawSlug = parts[parts.length - 1] || 'custom-product';
+          parts = url.split('/').filter(Boolean);
+        }
+
+        // Smart segment extraction: filter out routing/catalog folders and short ID/hash codes (e.g. /p/1kv4b or /dp/B08XYZ)
+        const ignoredSegments = new Set([
+          'p', 'dp', 'products', 'product', 'item', 'items', 'photos', 'photo', 
+          'buy', 'c', 'gp', 'pd', 'shop', 'collection', 'collections', 'catalog',
+          'in', 'en', 'us', 'index', 'default'
+        ]);
+
+        const candidateParts = parts.filter(pt => {
+          const lower = pt.toLowerCase();
+          if (ignoredSegments.has(lower)) return false;
+          // Ignore short alphanumeric IDs (like 1kv4b, B08XYZ, itm1234, 12345)
+          if (/^[a-z0-9]{1,8}$/i.test(pt) && (/\d/.test(pt) || pt.length <= 3)) return false;
+          if (/^\d+$/.test(pt)) return false;
+          return true;
+        });
+
+        if (candidateParts.length > 0) {
+          // Select candidate with the most hyphens/words, or longest string
+          rawSlug = candidateParts.reduce((best, curr) => {
+            const currWords = curr.split(/[-_]/).filter(Boolean).length;
+            const bestWords = best.split(/[-_]/).filter(Boolean).length;
+            if (currWords > bestWords) return curr;
+            if (currWords === bestWords && curr.length > best.length) return curr;
+            return best;
+          }, candidateParts[0]);
+        } else if (parts.length > 0) {
+          rawSlug = parts[parts.length - 1] || parts[0];
         }
 
         const vendorMap = {
@@ -504,10 +532,18 @@
           'wakefit': 'Wakefit',
           'bonkerscorner': 'Bonkers Corner',
           'marchtee': 'March Tee',
-          'bewakoof': 'Bewakoof'
+          'bewakoof': 'Bewakoof',
+          'meesho': 'Meesho D2C Select',
+          'amazon': 'Amazon Brand Direct',
+          'flipkart': 'Flipkart Assured',
+          'myntra': 'Myntra D2C Studio'
         };
         const vendor = vendorMap[domain.toLowerCase()] || (domain.charAt(0).toUpperCase() + domain.slice(1) + ' Official');
-        const cleanWords = rawSlug.replace(/[-_]/g, ' ').split(' ').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1));
+        const cleanWords = rawSlug.replace(/[-_]/g, ' ')
+          .replace(/\bpack\s+of\s+\d+\b/gi, '')
+          .split(' ')
+          .filter(Boolean)
+          .map(w => w.charAt(0).toUpperCase() + w.slice(1));
         const title = cleanWords.join(' ') || 'Precision Engineered Essential';
         const slugLower = rawSlug.toLowerCase();
 
@@ -582,6 +618,40 @@
             { title: '42dB ANC Specification Upfront', detail: '7 of 8 Indian audio brands highlight explicit decibel noise reduction in the primary headline.' },
             { title: 'Total Battery Playback Callout', detail: 'All 8 competitor pages emphasize 40–60 hour combined battery life right beside the hero.' },
             { title: 'Low Latency Gaming Mode', detail: '5 of 8 audio brands include a 50ms ultra-low latency toggle badge near Add to Cart.' }
+          ];
+        } else if (fullUrlLower.includes('shirt') || fullUrlLower.includes('check') || fullUrlLower.includes('polo') || fullUrlLower.includes('formal') || fullUrlLower.includes('flannel')) {
+          category = 'Apparel - Menswear';
+          price = fullUrlLower.includes('meesho') ? 599 : 1199;
+          comparePrice = fullUrlLower.includes('meesho') ? 1199 : 2299;
+          badge = 'PREMIUM COTTON BLEND • BREATHABLE WEAVE';
+          primaryColor = '#1e3a5f';
+          images = [
+            'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=800&auto=format&fit=crop&q=80'
+          ];
+          specs = {
+            'Fabric Weave': 'Breathable Combed Cotton Blend',
+            'Pattern Architecture': 'Classic Structured Plaid & Windowpane Check',
+            'Collar & Cuff': 'Reinforced Spread Collar with Buttoned Barrel Cuffs',
+            'Fit Profile': 'Smart Casual Tailored Regular Fit',
+            'Wash Care': 'Machine wash cold with like colors, warm iron',
+            'Authenticity': '100% Verified Quality Checked by Platform'
+          };
+          competitors = [
+            { brand: 'Snitch', name: 'Checkered Oxford Casual Shirt', note: 'Fast-moving weekend drop with contrast collar stand' },
+            { brand: 'The Souled Store', name: 'Cotton Linen Check Shirt', note: 'Breathable casual summer fit with membership pricing' },
+            { brand: 'March Tee', name: 'Supima Cotton Classic Shirt', note: 'Zero-logo minimalist craft with origin traceability' },
+            { brand: 'Bonkers Corner', name: 'Oversized Flannel Plaid Shirt', note: 'Gen-Z streetwear layering staple with relaxed drop shoulders' },
+            { brand: 'Bewakoof', name: 'Casual Checkered Slim Shirt', note: 'High volume value pricing with instant coupon unlocks' },
+            { brand: 'DaMENSCH', name: 'All-Day Performance Oxford Shirt', note: 'Anti-stain fluid repellent coating proof' },
+            { brand: 'Andamen', name: 'Handcrafted Luxury Check Shirt', note: 'Luxury Indian heritage fabric with horn buttons' },
+            { brand: 'Bombay Shirt Company', name: 'Custom Tailored Linen Shirt', note: 'Made-to-measure personalization with custom collar selection' }
+          ];
+          learnings = [
+            { title: 'Fabric Blend Transparency', detail: '8 of 8 shirt brands prominently display the fabric composition (e.g. 100% Cotton / Linen Blend) directly above the fold.' },
+            { title: 'Fit & Model Sizing Guide', detail: '7 of 8 brands state model height (6\'1") and wearing size (L) near the size selector to slash return rates.' },
+            { title: 'Pre-Washed & Anti-Shrink Callout', detail: '6 of 8 brands explicitly guarantee zero post-wash shrinkage in their primary product highlights.' }
           ];
         } else if (fullUrlLower.includes('cargo') || fullUrlLower.includes('pant') || fullUrlLower.includes('jean') || fullUrlLower.includes('trouser')) {
           category = 'Apparel - Bottomwear';

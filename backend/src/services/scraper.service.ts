@@ -373,13 +373,39 @@ export class ScraperService {
   private synthesizeFromUrl(rawUrl: string): { product: Product; brand: BrandStyle } {
     let slug = 'custom-product';
     let domain = 'store';
+    let parts: string[] = [];
     try {
       const parsed = new URL(rawUrl.startsWith('http') ? rawUrl : `https://${rawUrl}`);
       domain = parsed.hostname.replace(/^www\./, '').split('.')[0];
-      const parts = parsed.pathname.split('/').filter(Boolean);
-      slug = parts[parts.length - 1] || 'custom-product';
+      parts = parsed.pathname.split('/').filter(Boolean);
     } catch {
-      slug = rawUrl.replace(/[^a-zA-Z0-9-]/g, '-').toLowerCase();
+      parts = rawUrl.split('/').filter(Boolean);
+    }
+
+    const ignoredSegments = new Set([
+      'p', 'dp', 'products', 'product', 'item', 'items', 'photos', 'photo', 
+      'buy', 'c', 'gp', 'pd', 'shop', 'collection', 'collections', 'catalog',
+      'in', 'en', 'us', 'index', 'default'
+    ]);
+
+    const candidateParts = parts.filter(pt => {
+      const lower = pt.toLowerCase();
+      if (ignoredSegments.has(lower)) return false;
+      if (/^[a-z0-9]{1,8}$/i.test(pt) && (/\d/.test(pt) || pt.length <= 3)) return false;
+      if (/^\d+$/.test(pt)) return false;
+      return true;
+    });
+
+    if (candidateParts.length > 0) {
+      slug = candidateParts.reduce((best, curr) => {
+        const currWords = curr.split(/[-_]/).filter(Boolean).length;
+        const bestWords = best.split(/[-_]/).filter(Boolean).length;
+        if (currWords > bestWords) return curr;
+        if (currWords === bestWords && curr.length > best.length) return curr;
+        return best;
+      }, candidateParts[0]);
+    } else if (parts.length > 0) {
+      slug = parts[parts.length - 1] || parts[0];
     }
 
     const vendorMap: Record<string, string> = {
@@ -394,11 +420,19 @@ export class ScraperService {
       'wakefit': 'Wakefit',
       'bonkerscorner': 'Bonkers Corner',
       'marchtee': 'March Tee',
-      'bewakoof': 'Bewakoof'
+      'bewakoof': 'Bewakoof',
+      'meesho': 'Meesho D2C Select',
+      'amazon': 'Amazon Brand Direct',
+      'flipkart': 'Flipkart Assured',
+      'myntra': 'Myntra D2C Studio'
     };
     const vendor = vendorMap[domain.toLowerCase()] || (domain.charAt(0).toUpperCase() + domain.slice(1) + ' Official');
 
-    const cleanWords = slug.replace(/[-_]/g, ' ').split(' ').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1));
+    const cleanWords = slug.replace(/[-_]/g, ' ')
+      .replace(/\bpack\s+of\s+\d+\b/gi, '')
+      .split(' ')
+      .filter(Boolean)
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1));
     const title = cleanWords.join(' ') || 'Precision Engineered Essential';
     const slugLower = slug.toLowerCase();
 
@@ -441,6 +475,25 @@ export class ScraperService {
         'Bluetooth': 'v5.3 with Beast Mode 50ms Ultra-Low Latency',
         'Water Resistance': 'IPX5 Splash & Sweat Resistant',
         'Warranty': '1 Year Brand Direct Replacement Warranty'
+      };
+    } else if (slugLower.includes('shirt') || slugLower.includes('check') || slugLower.includes('polo') || slugLower.includes('formal') || slugLower.includes('flannel')) {
+      category = 'Apparel - Menswear';
+      price = fullUrlLower.includes('meesho') ? 599 : 1199;
+      compareAtPrice = fullUrlLower.includes('meesho') ? 1199 : 2299;
+      primaryColor = '#1e3a5f';
+      headingFont = 'Space Grotesk';
+      images = [
+        'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=800&auto=format&fit=crop&q=80'
+      ];
+      specs = {
+        'Fabric Weave': 'Breathable Combed Cotton Blend',
+        'Pattern Architecture': 'Classic Structured Plaid & Windowpane Check',
+        'Collar & Cuff': 'Reinforced Spread Collar with Buttoned Barrel Cuffs',
+        'Fit Profile': 'Smart Casual Tailored Regular Fit',
+        'Wash Care': 'Machine wash cold with like colors, warm iron',
+        'Authenticity': '100% Verified Quality Checked by Platform'
       };
     } else if (slugLower.includes('cargo') || slugLower.includes('pant') || slugLower.includes('jean') || slugLower.includes('trouser')) {
       category = 'Apparel';
