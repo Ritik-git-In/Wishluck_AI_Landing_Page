@@ -454,7 +454,7 @@ export class ScraperService {
 
     const fullUrlLower = ((rawUrl || '') + ' ' + slugLower).toLowerCase();
 
-    if (fullUrlLower.includes('earbud') || fullUrlLower.includes('earphone') || fullUrlLower.includes('headphone') || fullUrlLower.includes('audio') || fullUrlLower.includes('airpod') || fullUrlLower.includes('tws')) {
+    if (fullUrlLower.includes('earbud') || fullUrlLower.includes('earphone') || fullUrlLower.includes('headphone') || fullUrlLower.includes('audio') || fullUrlLower.includes('airpod') || fullUrlLower.includes('airdopes') || fullUrlLower.includes('tws') || fullUrlLower.includes('anc') || fullUrlLower.includes('speaker')) {
       category = 'Electronics';
       price = 1999;
       compareAtPrice = 4490;

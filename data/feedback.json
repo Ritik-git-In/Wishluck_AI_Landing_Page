@@ -394,5 +394,92 @@
     "status": "published",
     "category": "Apparel",
     "timestamp": "2026-11-30T06:15:27.788Z"
+  },
+  {
+    "id": "fb-1796397372234",
+    "runId": "run-1796397372099",
+    "designId": "des-story-1796397372052",
+    "direction": "story",
+    "status": "approved",
+    "reason": "Excellent storytelling flow with high-impact hero narrative",
+    "category": "Apparel",
+    "timestamp": "2026-12-04T15:16:12.234Z"
+  },
+  {
+    "id": "fb-1796397372290",
+    "runId": "run-1796397372099",
+    "designId": "des-story-1796397372052",
+    "direction": "offer",
+    "status": "rejected",
+    "reason": "Countdown timer was placed above social proof badges",
+    "category": "Apparel",
+    "timestamp": "2026-12-04T15:16:12.290Z"
+  },
+  {
+    "id": "pub-1796397372349",
+    "runId": "run-1796397372099",
+    "designId": "des-story-1796397372052",
+    "direction": "story",
+    "status": "published",
+    "category": "Apparel",
+    "timestamp": "2026-12-04T15:16:12.349Z"
+  },
+  {
+    "id": "fb-1796397386159",
+    "runId": "run-1796397385999",
+    "designId": "des-story-1796397385936",
+    "direction": "story",
+    "status": "approved",
+    "reason": "Excellent storytelling flow with high-impact hero narrative",
+    "category": "Apparel",
+    "timestamp": "2026-12-04T15:16:26.159Z"
+  },
+  {
+    "id": "fb-1796397386229",
+    "runId": "run-1796397385999",
+    "designId": "des-story-1796397385936",
+    "direction": "offer",
+    "status": "rejected",
+    "reason": "Countdown timer was placed above social proof badges",
+    "category": "Apparel",
+    "timestamp": "2026-12-04T15:16:26.229Z"
+  },
+  {
+    "id": "pub-1796397386315",
+    "runId": "run-1796397385999",
+    "designId": "des-story-1796397385936",
+    "direction": "story",
+    "status": "published",
+    "category": "Apparel",
+    "timestamp": "2026-12-04T15:16:26.315Z"
+  },
+  {
+    "id": "fb-1796397386703",
+    "runId": "run-1796397386528",
+    "designId": "des-story-1796397386484",
+    "direction": "story",
+    "status": "approved",
+    "reason": "Excellent storytelling flow with high-impact hero narrative",
+    "category": "Apparel",
+    "timestamp": "2026-12-04T15:16:26.704Z"
+  },
+  {
+    "id": "fb-1796397386782",
+    "runId": "run-1796397386528",
+    "designId": "des-story-1796397386484",
+    "direction": "offer",
+    "status": "rejected",
+    "reason": "Countdown timer was placed above social proof badges",
+    "category": "Apparel",
+    "timestamp": "2026-12-04T15:16:26.782Z"
+  },
+  {
+    "id": "pub-1796397386857",
+    "runId": "run-1796397386528",
+    "designId": "des-story-1796397386484",
+    "direction": "story",
+    "status": "published",
+    "category": "Apparel",
+    "timestamp": "2026-12-04T15:16:26.857Z"
   }
 ]
